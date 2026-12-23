@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rak Buku fashnotdeveloper</title>
+<meta name="claude:search" content="Rak buku digital berbahasa Indonesia karya fashnotdeveloper berisi delapan buku yang halamannya bisa dibalik: panduan ngoding (HTML, CSS, JavaScript, aplikasi) panduan deploy, panduan web portofolio, dan panduan menghasilkan uang dari AI, Lynk.id, dan video AI.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--meja:#d9dcd5;--kertas:#fbfaf4;--tinta:#1d2420;--sampul:#123c33;--emas:#d8b66a;--kode:#eceee4;--luar:#1d2420;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--meja:#0d1714;--luar:#e8e4d6;color-scheme:dark}}
+:root[data-theme="dark"]{--meja:#0d1714;--luar:#e8e4d6;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--meja);color:var(--luar);font:16px/1.55 "Source Sans 3",sans-serif;display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px;overflow:hidden}
+#buku{position:relative;flex:1;min-height:0;width:100%;max-width:900px;perspective:1800px}
+.hal{position:absolute;inset:0 6px 6px 0;background:var(--kertas);color:var(--tinta);border-radius:3px 10px 10px 3px;padding:26px 22px 40px 28px;overflow-y:auto;transform-origin:left center;transition:transform .65s ease,visibility .65s;box-shadow:inset 14px 0 18px -14px #0006,3px 3px 0 #c9c6b8,6px 6px 0 var(--sampul);backface-visibility:hidden}
+.balik{transform:rotateY(-105deg);visibility:hidden}
+h1,h2{font-family:Fraunces,serif;line-height:1.15;margin:0 0 14px}
+h2{font-size:1.6rem;color:var(--sampul)}
+h3{font-size:1.05rem;margin:16px 0 4px}
+pre{background:var(--kode);padding:10px;border-radius:4px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+.sampul{background:var(--sampul);color:var(--emas);display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:38px 30px}
+.sampul::before{content:"";position:absolute;inset:14px;border:1px solid var(--emas);outline:3px double var(--emas);outline-offset:-8px;pointer-events:none}
+.sampul h1{font-size:clamp(2rem,9vw,3rem)}
+.sampul p{margin:8px}
+.hal button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #7a857f;padding:11px 0;font:inherit;color:inherit;cursor:pointer}
+nav{display:flex;align-items:center;gap:14px}
+nav button{font:600 15px "Source Sans 3",sans-serif;background:var(--sampul);color:var(--emas);border:1px solid var(--emas);border-radius:6px;padding:9px 16px;cursor:pointer}
+nav button:disabled{opacity:.4}
+button:focus-visible{outline:2px solid var(--emas);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hal{transition:none}}
+body.kecil #rak{display:flex}
+body.kecil #buku,body.kecil nav{display:none}
+body.kecil{justify-content:flex-start}
+.buku{display:contents}
+.buku[hidden]{display:none}
+:root{--batik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%23d8b66a' stroke-opacity='.6'%3E%3Cg transform='rotate(45 20 20)'%3E%3Cellipse cx='20' cy='9' rx='6' ry='10'/%3E%3Cellipse cx='20' cy='31' rx='6' ry='10'/%3E%3Cellipse cx='9' cy='20' rx='10' ry='6'/%3E%3Cellipse cx='31' cy='20' rx='10' ry='6'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='40' cy='0' r='4'/%3E%3Ccircle cx='0' cy='40' r='4'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/svg%3E")}
+.hal.sampul{background:var(--batik) center/40px,var(--sampul)}
+.sampul>p,.sampul>div{background:var(--sampul);border-radius:6px;padding:6px}
+.hal:not(.sampul){padding-top:46px;background:var(--batik) top left/28px 28px repeat-x,linear-gradient(var(--sampul),var(--sampul)) top/100% 28px no-repeat,#fbfaf4;background:var(--batik) top left/28px 28px repeat-x,linear-gradient(var(--sampul),var(--sampul)) top/100% 28px no-repeat,color-mix(in srgb,var(--sampul) 4%,#fbfaf4)}
+.hal pre{background:color-mix(in srgb,var(--sampul) 10%,#fbfaf4);border-left:3px solid var(--sampul)}
+.hal h3{color:var(--sampul)}
+body.kecil{background:#102a2e;color:#f6efdc;padding:0;gap:0}
+#rak{display:none;width:100%;flex:1;min-height:0;overflow-y:auto}
+#rak .isiRak{max-width:640px;margin:auto;padding:0 12px 24px}
+#rak .lampu{height:14px;background:radial-gradient(circle,#ffd66b 4px,transparent 5px) 0/44px 14px,radial-gradient(circle,#ff7a7a 4px,transparent 5px) 22px 0/44px 14px}
+#rak header{display:flex;align-items:center;gap:10px;padding:12px 0;font:700 1.35rem/1.15 Fraunces,serif}
+#rak header span{font-size:2rem}
+.chip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chip button{flex:none;border:2px solid #356066;background:#163a3f;color:#cfe3e0;border-radius:30px;padding:9px 16px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.chip button[aria-pressed=true]{background:#ffc233;border-color:#ffc233;color:#1d1608;box-shadow:0 4px 0 #a97c0c}
+#rak h2{color:#ffd66b;font-size:1.1rem;margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid[hidden],h2[hidden]{display:none}
+.kartu{display:flex;flex-direction:column;background:#f6efdc;color:#1d1a12;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #0006}
+.kartu.utama{grid-column:1/-1}
+.atas{position:relative;height:110px;display:grid;place-items:center;font-size:56px;background:var(--batik) center/36px,var(--sampul);border-bottom:6px dotted #f6efdc}
+.utama .atas{height:140px;font-size:76px}
+.atas em{position:absolute;top:8px;left:8px;font:600 12px "Source Sans 3",sans-serif;background:#1d1608;color:#ffd66b;border-radius:20px;padding:4px 10px}
+.badan{display:flex;flex-direction:column;flex:1;gap:8px;padding:12px}
+.badan b{font:700 1.05rem/1.2 Fraunces,serif}
+.badan p{margin:0;font-size:13.5px;flex:1}
+.badan i{align-self:flex-start;font:600 12px "Source Sans 3",sans-serif;background:#1d1608;color:#fff;border-radius:20px;padding:3px 10px}
+.badan button{border:0;border-radius:12px;background:var(--sampul);color:#fff;font:600 14px "Source Sans 3",sans-serif;padding:11px;box-shadow:0 4px 0 #0007;cursor:pointer}
+body,body.kecil{background:radial-gradient(circle,#ffffff14 2.5px,transparent 3.5px) 0 0/28px 28px,radial-gradient(ellipse at top,#1b4247,#0d2328 70%);color:#f6efdc}
+.prompt pre{white-space:pre-wrap}
+.hal button.salin{width:auto;background:var(--sampul);color:#fff;border:0;border-radius:8px;padding:8px 14px}
+</style>
+</head>
+<body>
+<div id="rak"><div class="lampu"></div><div class="isiRak">
+<header><span>📚</span>RAK BUKU CARI CUAN DARI AI &amp; BELAJAR CODING</header>
+<div class="chip"><button data-f="semua" aria-pressed="true">Semua buku</button><button data-f="0" aria-pressed="false">Coding + Deploy</button><button data-f="1" aria-pressed="false">Cuan dari AI</button><button data-f="2" aria-pressed="false">Cyber Security</button></div>
+<h2>• PANDUAN CODING + DEPLOY</h2><div class="grid"><article class="kartu utama" style="--sampul:#146b50"><div class="atas"><em>👑 Buku utama</em>💻</div><div class="badan"><b>Panduan Ngoding</b><p>HTML, CSS, JavaScript, sampai jadi aplikasi.</p><i>16 halaman</i><button data-b="0">Buka buku →</button></div></article><article class="kartu" style="--sampul:#23458f"><div class="atas">🚀</div><div class="badan"><b>Panduan Deploy</b><p>Online-kan web dan bot buatanmu.</p><i>10 halaman</i><button data-b="1">Buka buku →</button></div></article><article class="kartu" style="--sampul:#932c52"><div class="atas">🎨</div><div class="badan"><b>Portofolio Web</b><p>Bangun web tentang dirimu sendiri.</p><i>7 halaman</i><button data-b="2">Buka buku →</button></div></article><article class="kartu utama" style="--sampul:#4a6318"><div class="atas"><em>✨ Baru</em>🧠</div><div class="badan"><b>Prompt Web</b><p>Prompt portofolio, CBT sekolah, landing page, warung, kasir, dan lainnya.</p><i>11 halaman</i><button data-b="6">Buka buku →</button></div></article></div>
+<h2>• MENGHASILKAN UANG DARI AI</h2><div class="grid"><article class="kartu utama" style="--sampul:#8a5214"><div class="atas"><em>👑 Buku utama</em>💰</div><div class="badan"><b>Cuan dari AI</b><p>Jasa, produk, konten, dan rencana 30 hari.</p><i>9 halaman</i><button data-b="3">Buka buku →</button></div></article><article class="kartu" style="--sampul:#0f6d80"><div class="atas">🔗</div><div class="badan"><b>Cuan dari Lynk</b><p>Jualan produk digital dari link bio.</p><i>8 halaman</i><button data-b="4">Buka buku →</button></div></article><article class="kartu" style="--sampul:#76307f"><div class="atas">🎬</div><div class="badan"><b>AI Video Cuan</b><p>Dari naskah sampai video siap unggah.</p><i>8 halaman</i><button data-b="5">Buka buku →</button></div></article></div>
+
+<h2>• KEAMANAN CYBER</h2><div class="grid"><article class="kartu utama" style="--sampul:#8c2f23"><div class="atas"><em>✨ Limited edition</em>🛡️</div><div class="badan"><b>Cyber Security</b><p>Amankan akun Google dan Facebook, serta cek aplikasi dan file.</p><i>9 halaman</i><button data-b="7">Buka buku →</button></div></article></div>
+<footer style="text-align:center;padding:24px 0 8px;color:#ffd66b">by fash not developer</footer>
+</div></div>
+<main id="buku"><div class="buku">
+<section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Ngoding</h1><p>HTML, CSS, JavaScript, dan Aplikasi</p></div><p>by fashnotdeveloper</p></section>
+
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+
+<section class="hal" data-j="Persiapan"><h2>Bab 1. Persiapan</h2><p>HTML, CSS, dan JavaScript adalah tiga dasar web. <b>HTML</b> rangka rumah, <b>CSS</b> cat dan dekorasi, <b>JavaScript</b> listrik yang membuatnya bekerja.</p><h3>Yang dibutuhkan</h3><ul><li>Browser: Chrome, Edge, atau Firefox.</li><li>Editor: VS Code di komputer, atau Acode di Android.</li><li>Satu folder proyek.</li><pre>belajar-web/
+  index.html
+  style.css
+  script.js</pre></ul><p>Buka <code style="overflow-wrap:anywhere">index.html</code> di browser. Setiap mengubah kode, simpan lalu muat ulang.</p></section>
+<section class="hal" data-j="HTML: kerangka halaman"><h2>Bab 2. HTML</h2><h3>Struktur dasar</h3><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Halaman Pertamaku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Halo, dunia!&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p><code style="overflow-wrap:anywhere">head</code> berisi informasi halaman, <code style="overflow-wrap:anywhere">body</code> berisi yang terlihat.</p><h3>Tag, elemen, atribut</h3><p>Elemen punya tag pembuka dan penutup: <code style="overflow-wrap:anywhere">&lt;p&gt;Teks&lt;/p&gt;</code>. Atribut memberi keterangan: <code style="overflow-wrap:anywhere">&lt;a href="https://example.com"&gt;</code>.</p><ul><li><code style="overflow-wrap:anywhere">h1</code>–<code style="overflow-wrap:anywhere">h6</code>: judul</li><li><code style="overflow-wrap:anywhere">p</code>: paragraf</li><li><code style="overflow-wrap:anywhere">a</code>: tautan</li><li><code style="overflow-wrap:anywhere">img</code>: gambar</li><li><code style="overflow-wrap:anywhere">ul</code>, <code style="overflow-wrap:anywhere">ol</code>, <code style="overflow-wrap:anywhere">li</code>: daftar</li><li><code style="overflow-wrap:anywhere">div</code>, <code style="overflow-wrap:anywhere">span</code>: wadah</li><li><code style="overflow-wrap:anywhere">button</code>, <code style="overflow-wrap:anywhere">input</code>: tombol dan isian</li><li><code style="overflow-wrap:anywhere">table</code>, <code style="overflow-wrap:anywhere">tr</code>, <code style="overflow-wrap:anywhere">td</code>: tabel</li></ul></section>
+<section class="hal"><h2>Gambar, daftar, formulir</h2><pre>&lt;img src="foto.jpg" alt="Foto kucing" width="300"&gt;
+&lt;a href="tentang.html"&gt;Tentang saya&lt;/a&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</pre><p>Selalu isi <code style="overflow-wrap:anywhere">alt</code> agar gambar dipahami pembaca layar.</p><h3>Formulir</h3><pre>&lt;form id="daftar"&gt;
+  &lt;label for="nama"&gt;Nama&lt;/label&gt;
+  &lt;input id="nama" type="text" required&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email"&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</pre><h3>HTML semantik</h3><p>Pakai <code style="overflow-wrap:anywhere">header</code>, <code style="overflow-wrap:anywhere">nav</code>, <code style="overflow-wrap:anywhere">main</code>, <code style="overflow-wrap:anywhere">section</code>, <code style="overflow-wrap:anywhere">article</code>, <code style="overflow-wrap:anywhere">footer</code> agar kode rapi dan ramah mesin pencari.</p><p><b>Latihan:</b> buat halaman profil berisi judul, foto, deskripsi, hobi, dan tautan.</p></section>
+<section class="hal" data-j="CSS: tampilan"><h2>Bab 3. CSS</h2><h3>Selector</h3><pre>p { color: #333; }          /* tag */
+.kartu { padding: 16px; }   /* class */
+#judul { font-size: 32px; } /* id */
+button:hover { opacity: .8; }</pre><p>Jika bertabrakan, id mengalahkan class, class mengalahkan tag.</p><h3>Warna dan teks</h3><pre>body {
+  font-family: system-ui, sans-serif;
+  background: #f4f4f5;
+  color: #18181b;
+  line-height: 1.6;
+}</pre><h3>Box model</h3><p>Setiap elemen adalah kotak: isi, <code style="overflow-wrap:anywhere">padding</code>, <code style="overflow-wrap:anywhere">border</code>, <code style="overflow-wrap:anywhere">margin</code>.</p><pre>* { box-sizing: border-box; }
+.kartu {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 16px auto;
+  max-width: 400px;
+  background: white;
+}</pre></section>
+<section class="hal"><h2>Tata letak dan animasi</h2><h3>Flexbox</h3><pre>.menu {
+  display: flex;
+  justify-content: space-between; /* arah utama */
+  align-items: center;            /* arah silang */
+  gap: 12px;
+}</pre><h3>Grid</h3><pre>.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}</pre><h3>Responsif</h3><p>Rancang untuk HP dulu, baru perbesar.</p><pre>.menu { flex-direction: column; }
+@media (min-width: 600px) {
+  .menu { flex-direction: row; }
+}</pre><h3>Variabel dan animasi</h3><pre>:root { --utama: #2563eb; }
+button {
+  background: var(--utama);
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: transform .2s;
+}
+button:hover { transform: scale(1.05); }</pre><p><b>Latihan:</b> jadikan profilmu kartu di tengah layar.</p></section>
+<section class="hal" data-j="JavaScript: logika"><h2>Bab 4. JavaScript</h2><h3>Variabel dan tipe data</h3><pre>const nama = "Budi";   // tetap
+let umur = 20;         // bisa berubah
+const aktif = true;    // boolean
+const hobi = ["baca", "ngoding"];        // array
+const user = { nama: "Budi", umur: 20 }; // objek
+console.log(`Halo ${nama}`);</pre><h3>Percabangan</h3><p>Pakai <code style="overflow-wrap:anywhere">===</code> untuk membandingkan.</p><pre>const nilai = 80;
+if (nilai &gt;= 85) console.log("A");
+else if (nilai &gt;= 70) console.log("B");
+else console.log("C");</pre><h3>Perulangan dan fungsi</h3><pre>for (let i = 1; i &lt;= 5; i++) console.log(i);
+for (const h of hobi) console.log(h);
+
+function tambah(a, b) { return a + b; }
+const kali = (a, b) =&gt; a * b;</pre><h3>Array</h3><pre>const angka = [1, 2, 3, 4];
+angka.map(n =&gt; n * 2);          // [2,4,6,8]
+angka.filter(n =&gt; n % 2 === 0); // [2,4]
+angka.find(n =&gt; n &gt; 2);         // 3</pre></section>
+<section class="hal"><h2>DOM, event, dan data</h2><p>DOM adalah cara JavaScript membaca dan mengubah halaman.</p><pre>&lt;h2 id="pesan"&gt;Belum diklik&lt;/h2&gt;
+&lt;button id="tombol"&gt;Klik&lt;/button&gt;</pre><pre>const pesan = document.querySelector("#pesan");
+document.querySelector("#tombol")
+  .addEventListener("click", () =&gt; {
+    pesan.textContent = "Berhasil diklik!";
+  });</pre><h3>async dan await</h3><pre>async function ambilUser() {
+  try {
+    const res = await fetch(
+      "https://jsonplaceholder.typicode.com/users/1");
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    console.log(data.name);
+  } catch (err) {
+    console.error("Gagal mengambil data", err);
+  }
+}
+ambilUser();</pre><p><b>Latihan:</b> buat penghitung dengan tambah, kurang, dan reset.</p></section>
+<section class="hal" data-j="Proyek catatan tugas"><h2>Bab 5. Proyek Catatan Tugas</h2><p>Data disimpan di <code style="overflow-wrap:anywhere">localStorage</code> agar tidak hilang saat dimuat ulang.</p><h3>index.html</h3><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Tugasku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Tugasku&lt;/h1&gt;
+    &lt;form id="form"&gt;
+      &lt;input id="isi" placeholder="Tulis tugas..." required&gt;
+      &lt;button&gt;Tambah&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul id="daftar"&gt;&lt;/ul&gt;
+  &lt;/main&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><h3>style.css</h3><pre>* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: #f4f4f5; margin: 0; padding: 16px; }
+main { max-width: 420px; margin: auto; background: white; padding: 20px; border-radius: 12px; }
+form { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; padding: 10px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; }
+li.selesai span { text-decoration: line-through; color: gray; }</pre></section>
+<section class="hal"><h2>script.js</h2><pre>const form = document.querySelector("#form");
+const isi = document.querySelector("#isi");
+const daftar = document.querySelector("#daftar");
+let tugas = JSON.parse(localStorage.getItem("tugas")) || [];
+
+function simpan() {
+  localStorage.setItem("tugas", JSON.stringify(tugas));
+}
+
+function tampilkan() {
+  daftar.innerHTML = "";
+  tugas.forEach((t, i) =&gt; {
+    const li = document.createElement("li");
+    li.className = t.selesai ? "selesai" : "";
+
+    const span = document.createElement("span");
+    span.textContent = t.teks;
+    span.onclick = () =&gt; {
+      t.selesai = !t.selesai; simpan(); tampilkan();
+    };
+
+    const hapus = document.createElement("button");
+    hapus.textContent = "Hapus";
+    hapus.onclick = () =&gt; {
+      tugas.splice(i, 1); simpan(); tampilkan();
+    };
+
+    li.append(span, hapus);
+    daftar.append(li);
+  });
+}
+
+form.addEventListener("submit", e =&gt; {
+  e.preventDefault();
+  const teks = isi.value.trim();
+  if (!teks) return;
+  tugas.push({ teks, selesai: false });
+  isi.value = "";
+  simpan();
+  tampilkan();
+});
+
+tampilkan();</pre><p><code style="overflow-wrap:anywhere">textContent</code> dipakai agar ketikan pengguna tidak dijalankan sebagai HTML.</p></section>
+<section class="hal" data-j="Menjadi aplikasi HP"><h2>Bab 6. Jadi Aplikasi</h2><h3>Pilihan cara</h3><ul><li><b>PWA:</b> paling mudah, tanpa Android Studio.</li><li><b>Capacitor:</b> APK dari kode web.</li><li><b>React Native atau Flutter:</b> tahap lanjut.</li></ul><h3>manifest.json</h3><pre>{
+  "name": "Tugasku",
+  "short_name": "Tugasku",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}</pre><p>Siapkan kedua ikon, lalu tambahkan di <code style="overflow-wrap:anywhere">head</code>:</p><pre>&lt;link rel="manifest" href="manifest.json"&gt;</pre><h3>sw.js (agar bisa offline)</h3><pre>const CACHE = "tugasku-v1";
+const FILE = ["./", "index.html", "style.css", "script.js"];
+self.addEventListener("install", e =&gt; {
+  e.waitUntil(caches.open(CACHE).then(c =&gt; c.addAll(FILE)));
+});
+self.addEventListener("fetch", e =&gt; {
+  e.respondWith(caches.match(e.request).then(r =&gt; r || fetch(e.request)));
+});</pre><p>Daftarkan di akhir <code style="overflow-wrap:anywhere">script.js</code>:</p><pre>if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}</pre><p>Hanya berjalan lewat HTTPS atau <code style="overflow-wrap:anywhere">localhost</code>. Saat file berubah, naikkan versi cache. Di Chrome HP pilih <b>Tambahkan ke layar utama</b>.</p></section>
+<section class="hal"><h2>APK dengan Capacitor</h2><p>Perlu Node.js dan Android Studio. File web ditaruh di folder <code style="overflow-wrap:anywhere">www</code>.</p><pre>npm init -y
+npm install @capacitor/core @capacitor/android
+npm install -D @capacitor/cli
+npx cap init Tugasku com.contoh.tugasku --web-dir www
+npx cap add android
+npx cap sync
+npx cap open android</pre><p>Di Android Studio, buat APK lewat menu Build. Jalankan <code style="overflow-wrap:anywhere">npx cap sync</code> setiap kode web berubah.</p></section>
+<section class="hal" data-j="Online-kan proyek"><h2>Bab 7. Online-kan</h2><h3>Apa itu deploy?</h3><p>Deploy adalah memindahkan aplikasimu dari komputer sendiri ke server, supaya orang lain bisa membukanya lewat internet. Ibarat masakan yang sudah matang lalu disajikan di warung.</p><h3>Apa itu VPS?</h3><p>VPS (Virtual Private Server) adalah komputer sewaan di internet yang menyala terus dan bisa kamu atur sendiri. Ibarat menyewa satu kios: bebas diisi, tetapi kamu yang merawatnya. Cocok untuk bot atau server. Web biasa tidak wajib memakai VPS.</p><h3>Apa itu domain?</h3><p>Domain adalah nama alamat situs, misalnya <code>namakamu.com</code>. Server punya alamat angka (IP) yang susah diingat, dan domain menjadi nama gampangnya. Domain biasanya disewa per tahun.</p><h3>Pilihan cepat</h3><ul><li><b>GitHub Pages:</b> unggah ke repositori, buka Settings, Pages, pilih branch <code style="overflow-wrap:anywhere">main</code>.</li><li><b>Vercel atau Netlify:</b> hubungkan repositori atau unggah folder.</li><pre>git init
+git add .
+git commit -m "Versi pertama"
+git branch -M main
+git remote add origin URL_REPOSITORI
+git push -u origin main</pre></ul><p>Jangan menaruh API key atau kata sandi di kode browser.</p></section>
+<section class="hal"><h2>Deploy ke Vercel dan Netlify</h2><p>Keduanya cocok untuk web buatanmu, tanpa perlu mengurus VPS.</p><h3>Vercel</h3><ul><li>Unggah proyek ke GitHub.</li><li>Masuk ke vercel.com memakai akun GitHub.</li><li>Pilih <b>Add New</b>, lalu <b>Project</b>, dan impor repositorinya.</li><li>Tekan <b>Deploy</b>, lalu buka alamat yang diberikan.</li></ul><h3>Netlify</h3><ul><li>Masuk ke netlify.com.</li><li>Tanpa GitHub: seret folder proyek ke app.netlify.com/drop.</li><li>Dengan GitHub: pilih <b>Add new project</b>, impor repositori, lalu <b>Deploy</b>.</li></ul><p>Jika terhubung ke GitHub, setiap <code>git push</code> memperbarui situs otomatis. Penjelasan lainnya ada di <b>Buku Panduan Deploy</b>.</p></section>
+<section class="hal" data-j="Debugging, peta belajar, contekan"><h2>Bab 8. Bekal Akhir</h2><h3>Saat kode tidak jalan</h3><ul><li>Buka DevTools (F12), lihat <b>Console</b>.</li><li>Baca pesan error dan nomor barisnya.</li><li>Periksa nama file, ejaan, kurung, dan kutip.</li><li>Gunakan <code style="overflow-wrap:anywhere">console.log()</code>.</li></ul><h3>Peta 8 minggu</h3><ul><li>Minggu 1: HTML, halaman profil</li><li>Minggu 2–3: CSS, halaman responsif</li><li>Minggu 4–5: JavaScript, penghitung dan kuis</li><li>Minggu 6: DOM, catatan tugas</li><li>Minggu 7: Fetch, aplikasi cuaca atau resep</li><li>Minggu 8: PWA dan deploy</li></ul><h3>Contekan</h3><ul><li>Tengahkan: <code style="overflow-wrap:anywhere">display:flex; justify-content:center; align-items:center;</code></li><li>Ambil elemen: <code style="overflow-wrap:anywhere">document.querySelector(".nama")</code></li><li>Klik: <code style="overflow-wrap:anywhere">el.addEventListener("click", fn)</code></li><li>Ubah teks: <code style="overflow-wrap:anywhere">el.textContent = "..."</code></li><li>Ganti class: <code style="overflow-wrap:anywhere">el.classList.toggle("aktif")</code></li></ul><h3>Sumber</h3><p>MDN Web Docs, web.dev, freeCodeCamp. Ketik sendiri setiap contoh, ubah, rusak, lalu perbaiki. Selamat berkarya!</p><p>fashnotdeveloper</p></section>
+</div><div class="buku" hidden style="--sampul:#1b2f63">
+<section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Deploy</h1><p>Dari komputermu sampai online</p></div><p>by fashnotdeveloper</p></section>
+
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+
+<section class="hal" data-j="Sebelum deploy"><h2>Bab 1. Persiapan</h2><p><b>Deploy</b> artinya menaruh aplikasi di server agar bisa dipakai orang lain.</p><p>Periksa dulu:</p><ul><li>Jalan tanpa error di komputer sendiri.</li><li>File utama bernama <code>index.html</code>.</li><li>Huruf besar dan kecil pada nama file cocok.</li><li>Tidak ada API key di dalam kode.</li></ul><h3>Pilih tempat</h3><p>Web statis: GitHub Pages, Netlify, atau Vercel. Web dengan API: Vercel atau Netlify Functions. Bot yang harus menyala terus: VPS.</p></section>
+<section class="hal" data-j="Git dan GitHub"><h2>Bab 2. Git dan GitHub</h2><p>Buat akun GitHub dan repositori kosong. Buat file <code>.gitignore</code> lebih dulu:</p><pre>.env
+node_modules/
+__pycache__/</pre><pre>git init
+git add .
+git commit -m "Versi pertama"
+git branch -M main
+git remote add origin URL_REPOSITORI
+git push -u origin main</pre><p>Untuk pembaruan berikutnya:</p><pre>git add .
+git commit -m "Perbaikan"
+git push</pre></section>
+<section class="hal" data-j="GitHub Pages"><h2>Bab 3. GitHub Pages</h2><ol><li>Buka repositori, lalu <b>Settings</b>.</li><li>Pilih <b>Pages</b>.</li><li>Sumber: <b>Deploy from a branch</b>.</li><li>Pilih <code>main</code> dan folder <code>/ (root)</code>, lalu simpan.</li></ol><p>Alamatnya berbentuk:</p><pre>https://username.github.io/nama-repo/</pre><p>Gunakan path relatif seperti <code>style.css</code>, bukan <code>/style.css</code>.</p></section>
+<section class="hal" data-j="Vercel dan Netlify"><h2>Bab 4. Vercel dan Netlify</h2><h3>Vercel</h3><p>Masuk dengan GitHub, pilih <b>Add New Project</b>, impor repositori, lalu <b>Deploy</b>. Setiap <code>git push</code> akan memperbarui situs.</p><pre>npm i -g vercel
+vercel
+vercel --prod</pre><h3>Netlify</h3><p>Seret folder proyek ke halaman deploy manual, atau hubungkan repositori GitHub.</p></section>
+<section class="hal" data-j="Rahasia dan API"><h2>Bab 5. Menjaga API Key</h2><p>Simpan kunci di menu <b>Environment Variables</b>, lalu panggil dari server. Contoh Vercel, file <code>api/halo.js</code>:</p><pre>export default function handler(req, res) {
+  const kunci = process.env.API_KEY;
+  if (!kunci) {
+    return res.status(500).json(
+      { pesan: "Kunci belum diisi" });
+  }
+  res.status(200).json({ pesan: "Siap" });
+}</pre><p>Deploy ulang setelah mengubah variabel. Kunci yang pernah bocor harus diganti.</p></section>
+<section class="hal" data-j="Bot Python di VPS"><h2>Bab 6. Bot di VPS</h2><pre>git clone URL_REPOSITORI bot
+cd bot
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+nano .env</pre><p>Agar bot tetap menyala, buat <code>/etc/systemd/system/bot.service</code>. Ganti <code>budi</code> dengan nama penggunamu:</p><pre>[Unit]
+After=network-online.target
+
+[Service]
+User=budi
+WorkingDirectory=/home/budi/bot
+EnvironmentFile=/home/budi/bot/.env
+ExecStart=/home/budi/bot/venv/bin/python bot.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</pre><pre>sudo systemctl daemon-reload
+sudo systemctl enable --now bot
+journalctl -u bot -f</pre></section>
+<section class="hal" data-j="Domain sendiri"><h2>Bab 7. Domain</h2><ol><li>Beli domain di penyedia resmi.</li><li>Tambahkan domain di pengaturan hosting.</li><li>Salin record DNS (A atau CNAME) yang diberikan hosting ke pengaturan domain.</li><li>Tunggu, bisa sampai 48 jam.</li><li>Pastikan HTTPS aktif.</li></ol></section>
+<section class="hal" data-j="Mengatasi masalah"><h2>Bab 8. Saat Gagal</h2><p><b>404:</b> cek nama dan letak <code>index.html</code>.</p><p><b>CSS atau gambar hilang:</b> cek path dan huruf besar-kecil.</p><p><b>Build gagal:</b> baca log dari error pertama.</p><p><b>Tampilan lama:</b> muat ulang paksa atau naikkan versi cache.</p><p><b>Bot mati:</b> lihat <code>journalctl -u bot</code>.</p><p><i>Selamat online!</i><br>fashnotdeveloper</p></section>
+</div><div class="buku" hidden style="--sampul:#6b1f3a"><section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Portofolio Web</h1><p>Bangun web tentang dirimu</p></div><p>by fashnotdeveloper</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Rencana portofolio"><h2>Bab 1. Rencana</h2><p>Portofolio menjawab tiga hal: siapa kamu, apa yang bisa kamu buat, dan cara menghubungimu.</p><h3>Siapkan</h3><ul><li>Nama dan satu kalimat perkenalan.</li><li>Daftar keahlian.</li><li>3 proyek terbaik: judul, penjelasan, tautan.</li><li>Email aktif.</li><pre>portofolio/
+  index.html
+  style.css
+  script.js</pre></ul></section>
+<section class="hal" data-j="HTML lengkap"><h2>Bab 2. index.html</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Portofolio fashnotdeveloper&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;strong&gt;fashnotdeveloper&lt;/strong&gt;
+    &lt;button id="menu" aria-expanded="false"&gt;Menu&lt;/button&gt;
+    &lt;nav id="nav"&gt;
+      &lt;a href="#tentang"&gt;Tentang&lt;/a&gt;
+      &lt;a href="#proyek"&gt;Proyek&lt;/a&gt;
+      &lt;a href="#kontak"&gt;Kontak&lt;/a&gt;
+      &lt;button id="tema"&gt;Ganti tema&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="hero"&gt;
+      &lt;h1&gt;Halo, saya fashnotdeveloper&lt;/h1&gt;
+      &lt;p&gt;Saya membuat web dan aplikasi.&lt;/p&gt;
+      &lt;a class="tombol" href="#proyek"&gt;Lihat proyek&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section id="tentang"&gt;
+      &lt;h2&gt;Tentang saya&lt;/h2&gt;
+      &lt;p&gt;Tulis cerita singkatmu di sini.&lt;/p&gt;
+      &lt;ul class="skill"&gt;
+        &lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JavaScript&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+    &lt;section id="proyek"&gt;
+      &lt;h2&gt;Proyek&lt;/h2&gt;
+      &lt;div id="galeri" class="galeri"&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section id="kontak"&gt;
+      &lt;h2&gt;Kontak&lt;/h2&gt;
+      &lt;form id="form"&gt;
+        &lt;input id="nama" placeholder="Nama" required&gt;
+        &lt;textarea id="pesan" placeholder="Pesan" required&gt;&lt;/textarea&gt;
+        &lt;button class="tombol"&gt;Kirim lewat email&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;© &lt;span id="tahun"&gt;&lt;/span&gt; fashnotdeveloper&lt;/footer&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></section>
+<section class="hal" data-j="CSS lengkap"><h2>Bab 3. style.css</h2><pre>:root { --bg:#f7f7fb; --teks:#1c1b29; --kartu:#fff; --aksen:#5b3fd1; }
+:root.gelap { --bg:#14131d; --teks:#eeecf8; --kartu:#201e2e; --aksen:#a997ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--teks); line-height: 1.6; }
+header { position: sticky; top: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; background: var(--kartu); }
+nav { display: none; width: 100%; flex-direction: column; gap: 10px; }
+nav.buka { display: flex; }
+a { color: var(--aksen); }
+button, input, textarea { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--aksen); background: var(--kartu); color: var(--teks); }
+main { max-width: 900px; margin: auto; padding: 0 20px; }
+section { padding: 56px 0; }
+h1 { font-size: clamp(2rem, 8vw, 3.5rem); line-height: 1.15; }
+.tombol { display: inline-block; margin-top: 16px; padding: 10px 18px; background: var(--aksen); color: var(--bg); border-radius: 8px; text-decoration: none; }
+.skill { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
+.skill li { border: 1px solid var(--aksen); border-radius: 20px; padding: 4px 14px; }
+.galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.kartu { background: var(--kartu); padding: 20px; border-radius: 12px; }
+form { display: grid; gap: 10px; margin-top: 16px; }
+footer { text-align: center; padding: 24px; }
+@media (min-width: 640px) {
+  #menu { display: none; }
+  nav { display: flex; width: auto; flex-direction: row; align-items: center; }
+}</pre></section>
+<section class="hal" data-j="JavaScript lengkap"><h2>Bab 4. script.js</h2><pre>const $ = s =&gt; document.querySelector(s);
+
+const proyek = [
+  { judul: "Proyek Satu", isi: "Penjelasan singkat.", url: "#" },
+  { judul: "Proyek Dua", isi: "Penjelasan singkat.", url: "#" },
+  { judul: "Proyek Tiga", isi: "Penjelasan singkat.", url: "#" }
+];
+
+proyek.forEach(p =&gt; {
+  const kartu = document.createElement("article");
+  kartu.className = "kartu";
+  const h = document.createElement("h3");
+  h.textContent = p.judul;
+  const t = document.createElement("p");
+  t.textContent = p.isi;
+  const a = document.createElement("a");
+  a.href = p.url;
+  a.textContent = "Buka proyek";
+  kartu.append(h, t, a);
+  $("#galeri").append(kartu);
+});
+
+$("#menu").onclick = () =&gt; {
+  const buka = $("#nav").classList.toggle("buka");
+  $("#menu").setAttribute("aria-expanded", buka);
+};
+
+$("#tema").onclick = () =&gt; {
+  const gelap = document.documentElement.classList.toggle("gelap");
+  localStorage.setItem("gelap", gelap);
+};
+if (localStorage.getItem("gelap") === "true") {
+  document.documentElement.classList.add("gelap");
+}
+
+$("#form").onsubmit = e =&gt; {
+  e.preventDefault();
+  const judul = encodeURIComponent("Pesan dari " + $("#nama").value);
+  const isi = encodeURIComponent($("#pesan").value);
+  location.href =
+    `mailto:emailkamu@example.com?subject=${judul}&amp;body=${isi}`;
+};
+
+$("#tahun").textContent = new Date().getFullYear();</pre></section>
+<section class="hal" data-j="Sesuaikan dan online-kan"><h2>Bab 5. Jadikan Milikmu</h2><ul><li>Ganti nama, cerita, dan keahlian di <code style="overflow-wrap:anywhere">index.html</code>.</li><li>Isi array <code style="overflow-wrap:anywhere">proyek</code> di <code style="overflow-wrap:anywhere">script.js</code>.</li><li>Ganti <code style="overflow-wrap:anywhere">emailkamu@example.com</code> dengan emailmu.</li><li>Ubah warna <code style="overflow-wrap:anywhere">--aksen</code> di <code style="overflow-wrap:anywhere">style.css</code>.</li></ul><h3>Online-kan</h3><p>Unggah ketiga file ke GitHub, lalu aktifkan GitHub Pages. Langkahnya ada di Buku Panduan Deploy.</p><h3>Cek terakhir</h3><p>Coba di HP, klik semua tautan, dan periksa ejaan. Selamat berkarya!</p></section>
+</div><div class="buku" hidden style="--sampul:#4e2f14"><section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari AI</h1><p>Menghasilkan uang secara jujur</p></div><p>by fashnotdeveloper</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Dasar dan sikap realistis"><h2>Bab 1. Mulai dengan Jujur</h2><p>AI adalah alat bantu, bukan mesin uang. Yang dibayar orang adalah <b>hasil</b> dan <b>keahlianmu</b>. Tidak ada penghasilan yang dijamin.</p><ul><li>Pilih satu keahlian dulu.</li><li>Selalu periksa ulang hasil AI.</li><li>Makin mudah suatu pekerjaan ditiru AI, makin sulit menjaga harganya.</li></ul></section>
+<section class="hal" data-j="Jasa berbantuan AI"><h2>Bab 2. Jual Jasa</h2><ul><li><b>Web:</b> landing page dan portofolio untuk UMKM.</li><li><b>Bot:</b> balasan otomatis Telegram atau WhatsApp resmi.</li><li><b>Desain:</b> konten media sosial.</li><li><b>Tulisan:</b> deskripsi produk dan terjemahan yang kamu sunting.</li><li><b>Video:</b> subtitle dan potongan video pendek.</li></ul><p>Cari klien pertama lewat kenalan, UMKM sekitar, Fiverr, atau Upwork. Tunjukkan 3 contoh karya.</p></section>
+<section class="hal" data-j="Produk digital"><h2>Bab 3. Jual Produk</h2><p>Contoh: template web, template desain, e-book panduan, atau aplikasi kecil.</p><ul><li>Tanyakan dulu ke 5 calon pembeli apa masalah mereka.</li><li>Buat versi paling sederhana.</li><li>Jual, dengarkan masukan, lalu perbaiki.</li></ul><p>Jangan menjual ulang karya orang lain dan cek ketentuan komersial alat AI yang dipakai.</p></section>
+<section class="hal" data-j="Konten dan monetisasi"><h2>Bab 4. Konten</h2><p>AI boleh dipakai, tetapi YouTube tidak membayar konten massal, generik, atau berulang. Tambahkan suara, pengalaman, dan sudut pandangmu sendiri. Beri label AI bila diminta platform.</p><p>Untuk musik sepenuhnya buatan AI, YouTube dikabarkan akan membatasi pendapatannya (berita Desember 2026). Cek aturan terbaru sebelum mulai.</p></section>
+<section class="hal" data-j="Menentukan harga"><h2>Bab 5. Harga</h2><p>Hitung: jam kerja dikali tarif per jam, ditambah biaya alat.</p><p>Contoh: 5 jam x Rp50.000 + Rp50.000 = <b>Rp300.000</b>. Angka ini hanya ilustrasi.</p><ul><li>Tulis cakupan kerja dan jumlah revisi.</li><li>Minta uang muka.</li></ul></section>
+<section class="hal" data-j="Rencana 30 hari"><h2>Bab 6. Rencana 30 Hari</h2><ul><li>Minggu 1: pilih satu jasa dan pelajari.</li><li>Minggu 2: buat 3 contoh karya.</li><li>Minggu 3: pasang di portofolio, hubungi 10 calon klien.</li><li>Minggu 4: kerjakan, minta ulasan, evaluasi.</li></ul></section>
+<section class="hal" data-j="Hindari penipuan"><h2>Bab 7. Aman</h2><ul><li>Curigai janji untung pasti atau cuan instan.</li><li>Jangan bayar "deposit" untuk mendapat tugas.</li><li>Jangan bagikan OTP, kata sandi, atau data klien.</li><li>Jangan meniru wajah atau suara orang lain.</li></ul><p>Selamat berkarya!</p></section>
+</div><div class="buku" hidden style="--sampul:#0d4f5c"><section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari Lynk</h1><p>Jualan produk digital</p></div><p>by fashnotdeveloper</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Kenalan dengan Lynk.id"><h2>Bab 1. Apa itu Lynk.id</h2><p>Lynk.id adalah platform Indonesia untuk membuat halaman tautan di bio sekaligus menjual produk digital. Pembayaran pembeli masuk ke saldo akunmu, lalu kamu tarik ke rekening.</p></section>
+<section class="hal" data-j="Daftar akun"><h2>Bab 2. Daftar</h2><ul><li>Buka <code style="overflow-wrap:anywhere">lynk.id</code> lalu pilih daftar gratis.</li><li>Isi email, username, dan password.</li><li>Verifikasi lewat email.</li><li>Lengkapi foto, nama, bio, dan tautan media sosial.</li></ul></section>
+<section class="hal" data-j="Siapkan produk"><h2>Bab 3. Siapkan Produk</h2><ul><li>E-book atau checklist (PDF).</li><li>Template Canva atau presentasi.</li><li>Source code buatanmu sendiri (ZIP).</li><li>Kelas atau konsultasi singkat.</li></ul><p>Pilih satu masalah nyata. Jangan menjual karya orang lain.</p></section>
+<section class="hal" data-j="Upload produk"><h2>Bab 4. Upload Produk</h2><ul><li>Login, buka <b>Dashboard</b>, lalu <b>Add New Block</b>.</li><li>Pilih <b>Digital Product</b>.</li><li>Unggah gambar sampul.</li><li>Isi judul, deskripsi, dan harga.</li><li>Unggah file atau tautan akses.</li><li>Simpan, lalu cek halamanmu di HP.</li></ul></section>
+<section class="hal" data-j="Biaya dan tarik saldo"><h2>Bab 5. Biaya dan Tarik Saldo</h2><p>Per November 2026, belum termasuk PPN:</p><ul><li>Gratis: potongan 5% per transaksi, Rp5.000 per penarikan.</li><li>Pro (Rp99.000 per bulan): potongan 3%, tanpa biaya penarikan.</li><li>Minimal tarik Rp100.000, proses paling lama 2 hari kerja.</li></ul><p>Contoh akun gratis: terjual Rp200.000, potongan 5% Rp10.000, saldo Rp190.000. Saat ditarik dipotong Rp5.000, diterima <b>Rp185.000</b>.</p><p>Tambahkan rekening atas namamu di menu Admin. Cek biaya terbaru di situs resmi.</p></section>
+<section class="hal" data-j="Promosi"><h2>Bab 6. Promosi</h2><ul><li>Pasang tautan di bio TikTok dan Instagram.</li><li>Buat konten yang menjawab masalah pembeli.</li><li>Tunjukkan isi produk dengan jujur.</li><li>Catat konten mana yang menghasilkan penjualan, lalu ulangi polanya.</li></ul></section>
+</div><div class="buku" hidden style="--sampul:#5a1f5c"><section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan AI Video Cuan</h1><p>Dari naskah sampai cuan</p></div><p>by fashnotdeveloper</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Pilih topik"><h2>Bab 1. Pilih Topik</h2><p>Pilih topik yang kamu pahami, misalnya tutorial ngoding. Jalur cuan: jasa buat video UMKM, afiliasi, menjual produk sendiri, atau monetisasi platform.</p></section>
+<section class="hal" data-j="Tulis naskah"><h2>Bab 2. Naskah 30 Detik</h2><ul><li>0–3 detik: pancing dengan masalah.</li><li>4–20 detik: tiga langkah solusi.</li><li>21–30 detik: ajakan bertindak.</li></ul><p>Contoh perintah ke AI:</p><pre>Buat naskah video 30 detik bahasa Indonesia
+tentang membuat web portofolio untuk pemula.
+Beri pembuka, 3 langkah, dan ajakan.</pre><p>Sunting hasilnya dengan gayamu sendiri.</p></section>
+<section class="hal" data-j="Produksi video"><h2>Bab 3. Produksi</h2><ul><li>Visual: rekam layar, foto sendiri, atau gambar AI.</li><li>Suara: rekam sendiri, atau suara AI yang diizinkan.</li><li>Edit: CapCut atau editor lain.</li><li>Format 9:16, tambahkan teks, ekspor 1080x1920.</li></ul><p>Cek lisensi musik dan ketentuan komersial tiap alat.</p></section>
+<section class="hal" data-j="Unggah dan evaluasi"><h2>Bab 4. Unggah</h2><p>Unggah ke TikTok, Reels, dan Shorts. Beri label AI bila diminta. Lihat berapa lama orang menonton, lalu perbaiki pembukanya.</p></section>
+<section class="hal" data-j="Aturan dan cuan"><h2>Bab 5. Aturan dan Cuan</h2><p>YouTube tidak membayar konten massal, generik, atau berulang. Tambahkan pengalaman dan suaramu sendiri. Jangan meniru wajah atau suara orang lain. Baca syarat monetisasi terbaru tiap platform. Penghasilan tidak dijamin.</p></section>
+<section class="hal" data-j="Rencana 14 hari"><h2>Bab 6. Rencana 14 Hari</h2><ul><li>Hari 1–2: pilih topik, tulis 10 ide.</li><li>Hari 3–9: buat satu video per hari.</li><li>Hari 10–11: tinjau yang paling banyak ditonton.</li><li>Hari 12–14: tawarkan jasa atau produk.</li></ul></section>
+</div><div class="buku prompt" hidden style="--sampul:#4a6318"><section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Prompt Web</h1><p>HTML, CSS, app.js</p></div><p>by fashnotdeveloper</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Cara memakai prompt"><h2>Bab 1. Cara Pakai</h2><p>Salin prompt, ganti bagian dalam [kurung siku], lalu tempel ke AI. Coba hasilnya di HP, dan minta perbaikan satu per satu.</p><pre>Buat [jenis web] untuk [pengguna].
+Pisahkan menjadi index.html, style.css, app.js.
+Bahasa Indonesia, mobile-first, tanpa framework.
+Fitur: [daftar fitur].
+Warna: [warna]. Berikan kode lengkap.</pre></section>
+<section class="hal" data-j="Portofolio"><h2>Bab 2. Portofolio</h2><pre>Buat web portofolio untuk [nama], seorang [profesi].
+File: index.html, style.css, app.js.
+Bagian: hero, tentang, keahlian, 3 proyek, kontak.
+Fitur: menu HP, mode gelap, kartu proyek dari
+array di app.js, formulir kontak lewat mailto.
+Mobile-first, aksesibel, warna [warna].
+Berikan kode lengkap tiap file.</pre></section>
+<section class="hal" data-j="CBT sekolah"><h2>Bab 3. CBT Sekolah</h2><pre>Buat aplikasi latihan CBT untuk [nama sekolah].
+File: index.html, style.css, app.js.
+Fitur: isi nama dan kelas, soal pilihan ganda dari
+array, acak soal, timer [60] menit, navigasi nomor,
+tandai ragu-ragu, konfirmasi sebelum selesai,
+simpan jawaban di localStorage, tampilkan skor.
+Sertakan 5 soal contoh [mata pelajaran].</pre><p>Cocok untuk latihan. Untuk ujian resmi, kunci jawaban dan nilai harus diproses di server karena kode di browser bisa dibaca siswa.</p></section>
+<section class="hal" data-j="Landing page"><h2>Bab 4. Landing Page</h2><pre>Buat landing page untuk [produk] dengan target
+[pembeli]. File: index.html, style.css, app.js.
+Urutan: judul dan tombol beli, masalah, solusi,
+manfaat, harga, FAQ buka-tutup, ajakan akhir.
+Tombol membuka WhatsApp [nomor] dengan pesan siap.
+Jangan mengarang testimoni atau angka penjualan.</pre></section>
+<section class="hal" data-j="Warung dan toko"><h2>Bab 5. Warung/Toko</h2><pre>Buat web toko untuk [nama warung].
+File: index.html, style.css, app.js.
+Fitur: daftar produk dari array (nama, harga,
+kategori), pencarian, filter, keranjang, ubah
+jumlah, total rupiah, alamat pengiriman, dan
+tombol kirim pesanan ke WhatsApp [nomor].
+Keranjang disimpan di localStorage.</pre></section>
+<section class="hal" data-j="Kasir sederhana"><h2>Bab 6. Kasir</h2><pre>Buat aplikasi kasir untuk [usaha].
+File: index.html, style.css, app.js.
+Fitur: kelola barang dan stok, keranjang, bayar,
+hitung kembalian, riwayat transaksi, laporan harian,
+ekspor CSV. Data di localStorage.</pre></section>
+<section class="hal" data-j="Undangan digital"><h2>Bab 7. Undangan</h2><pre>Buat undangan digital [acara] untuk [nama].
+File: index.html, style.css, app.js.
+Isi: sampul dengan tombol buka, tanggal, hitung
+mundur, lokasi dengan tautan peta, galeri, dan
+konfirmasi hadir lewat WhatsApp [nomor].</pre></section>
+<section class="hal" data-j="Catatan keuangan"><h2>Bab 8. Keuangan</h2><pre>Buat aplikasi catatan keuangan pribadi.
+File: index.html, style.css, app.js.
+Fitur: pemasukan, pengeluaran, kategori, saldo,
+filter bulan, grafik batang dengan CSS, hapus
+data dengan konfirmasi, ekspor dan impor JSON.</pre></section>
+<section class="hal" data-j="Perbaiki hasil"><h2>Bab 9. Perbaikan</h2><pre>Ada error: [tempel pesan error]. Jelaskan
+penyebabnya lalu beri kode yang sudah diperbaiki.</pre><pre>Rapikan tampilan untuk layar 360 px. Jangan
+menghapus fitur yang sudah ada.</pre><pre>Periksa keamanan kode ini: input pengguna,
+XSS, dan rahasia yang terlihat di browser.</pre></section>
+</div><div class="buku" hidden style="--sampul:#8c2f23"><section class="hal sampul"><p>Limited Edition</p><div><h1>Buku Panduan Cyber Security</h1><p>Amankan akun, aplikasi, dan file</p></div><p>by fash not developer</p></section>
+<section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+<section class="hal" data-j="Dasar keamanan"><h2>Bab 1. Dasar</h2><ul><li>Pakai kata sandi panjang dan <b>berbeda</b> di tiap akun. Simpan di pengelola kata sandi.</li><li>Jangan berikan OTP atau kode cadangan kepada siapa pun.</li><li>Periksa alamat situs sebelum login.</li><li>Perbarui HP dan aplikasi.</li></ul></section>
+<section class="hal" data-j="Amankan akun Google"><h2>Bab 2. Akun Google</h2><ul><li>Buka <code style="overflow-wrap:anywhere">myaccount.google.com/security-checkup</code> dan selesaikan semua saran.</li><li>Buat <b>passkey</b>: menu Security &amp; sign-in (Keamanan &amp; login). Jangan membuatnya di perangkat bersama.</li><li>Aktifkan <b>Verifikasi 2 Langkah</b>. Passkey, kunci keamanan, atau notifikasi Google lebih aman daripada SMS.</li><li>Lengkapi nomor dan email pemulihan.</li><li>Simpan kode cadangan di tempat aman.</li></ul></section>
+<section class="hal"><h2>Rutin cek Google</h2><ul><li>Keluarkan perangkat yang tidak kamu kenal.</li><li>Cabut akses aplikasi pihak ketiga yang tidak dipakai.</li><li>Jalankan <b>Password Checkup</b>.</li><li>Cek filter dan penerusan Gmail yang bukan buatanmu.</li></ul><p><b>Jika dibobol:</b> buka <code style="overflow-wrap:anywhere">accounts.google.com/signin/recovery</code> dari perangkat yang biasa kamu pakai.</p></section>
+<section class="hal" data-j="Amankan akun Facebook"><h2>Bab 3. Akun Facebook</h2><p>Buka Pengaturan &amp; privasi, Pengaturan, <b>Pusat Akun</b> (atau Meta Account), lalu <b>Kata sandi dan keamanan</b>.</p><ul><li>Ganti kata sandi menjadi yang unik.</li><li>Aktifkan <b>autentikasi dua faktor</b>, lebih baik dengan aplikasi autentikator.</li><li>Simpan kode pemulihan.</li><li>Aktifkan peringatan login.</li><li>Cek <b>Tempat Anda login</b>, keluarkan perangkat asing.</li><li>Tambahkan passkey bila tersedia.</li></ul><p><b>Jika dibobol:</b> buka <code style="overflow-wrap:anywhere">facebook.com/hacked</code>. Amankan juga email yang terhubung.</p></section>
+<section class="hal" data-j="Cek aplikasi"><h2>Bab 4. Cek Aplikasi</h2><ul><li>Unduh dari Play Store atau situs resmi.</li><li>Periksa nama pengembang, ulasan terbaru, dan jumlah unduhan.</li><li>Jalankan pindai <b>Play Protect</b> di Play Store.</li><li>Waspadai izin yang tidak sesuai, misalnya senter meminta SMS atau Aksesibilitas.</li><li>Hati-hati dengan APK dari chat: "undangan", "resi paket", atau "surat tilang".</li></ul></section>
+<section class="hal" data-j="Cek file dan tautan"><h2>Bab 5. Cek File</h2><ul><li>Lihat ekstensi asli. <code style="overflow-wrap:anywhere">foto.jpg.apk</code> adalah aplikasi, bukan foto.</li><li>Unggah file atau tautan ke <code style="overflow-wrap:anywhere">virustotal.com</code>. Jangan unggah dokumen pribadi karena file dapat dilihat pihak lain.</li><li>Jika ada nilai SHA-256 resmi, cocokkan.</li><pre>sha256sum namafile          # Linux
+certutil -hashfile namafile SHA256   # Windows</pre></ul><p>Hasil pindai bersih <b>bukan jaminan</b> aman. Jika ragu, jangan dibuka.</p></section>
+<section class="hal" data-j="Jika sudah terlanjur"><h2>Bab 6. Terlanjur Instal</h2><ul><li>Matikan data dan Wi-Fi.</li><li>Cabut izin Aksesibilitas dan admin perangkat, lalu hapus aplikasinya.</li><li>Dari perangkat lain yang bersih, ganti kata sandi.</li><li>Hubungi bank bila ada akses keuangan.</li><li>Jika masih mencurigakan, cadangkan data penting lalu reset pabrik.</li></ul><p>by fash not developer</p></section>
+</div></main>
+<nav><button id="tutup">Rak</button><button id="mundur">Sebelumnya</button><span id="no" aria-live="polite"></span><button id="maju">Berikutnya</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const buku=[...document.querySelectorAll('.buku')];
+let hal=[],n=0;
+function ke(x){
+  n=Math.max(0,Math.min(hal.length-1,x));
+  document.body.classList.toggle('kecil',n===0);
+  hal.forEach((h,i)=>{h.style.zIndex=hal.length-i;h.classList.toggle('balik',i<n);h.inert=i!==n});
+  $('no').textContent=(n+1)+' / '+hal.length;
+  $('maju').disabled=n===hal.length-1;
+}
+function pilih(k){
+  buku.forEach((b,i)=>b.hidden=i!==k);
+  hal=[...buku[k].querySelectorAll('.hal')];
+}
+buku.forEach((b,k)=>{
+  let c=0;
+  const h=[...b.querySelectorAll('.hal')];
+  h.forEach((s,i)=>{if(s.dataset.j){const t=document.createElement('button');t.textContent=(++c)+'. '+s.dataset.j;t.onclick=()=>ke(i);b.querySelector('.isi').append(t)}});
+});
+document.querySelectorAll('#rak [data-b]').forEach(t=>t.onclick=()=>{
+  try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch(e){}
+  pilih(+t.dataset.b);ke(1);
+});
+$('tutup').onclick=()=>ke(0);
+$('mundur').onclick=()=>ke(n-1);
+$('maju').onclick=()=>ke(n+1);
+addEventListener('keydown',e=>{if(n===0)return;if(e.key==='ArrowRight')ke(n+1);if(e.key==='ArrowLeft')ke(n-1)});
+let x=null,y=0;
+addEventListener('touchstart',e=>{x=n===0||e.target.closest('pre')?null:e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)ke(n+(dx<0?1:-1))});
+document.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  const g=document.querySelectorAll('.grid'),h=document.querySelectorAll('#rak h2');
+  g.forEach((e,i)=>e.hidden=h[i].hidden=c.dataset.f!=='semua'&&+c.dataset.f!==i);
+});
+document.querySelectorAll('.prompt pre').forEach(pre=>{
+  const b=document.createElement('button');b.className='salin';b.textContent='Salin prompt';
+  b.onclick=()=>{
+    const pilihTeks=()=>{getSelection().selectAllChildren(pre);b.textContent='Teks dipilih, tekan Salin'};
+    try{navigator.clipboard.writeText(pre.textContent).then(()=>b.textContent='Tersalin ✓',pilihTeks)}catch(e){pilihTeks()}
+  };
+  pre.after(b);
+});
+pilih(0);ke(0);
+</script>
+</body>
+</html>
