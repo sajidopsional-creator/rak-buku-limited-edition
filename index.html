@@ -1,0 +1,2697 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RAK BUKU PANDUAN BY FASH</title>
+  <!-- Google Fonts: Fredoka (judul & tombol) & Plus Jakarta Sans (bacaan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6EB;
+      --ink: #111111;
+      --purple: #7C3AED;
+      --paper: #FFFDF7;
+      --white: #FFFFFF;
+      --yellow: #FACC15;
+      --sampul: #10B981;
+      --shadow: 4px 4px 0 #111111;
+      --shadow-lg: 6px 6px 0 #111111;
+      --nav-h: 72px;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#11111118 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font: 600 15px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ================= VIEW PANELS ================= */
+    .view-panel {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 18px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ================= HEADER ================= */
+    .rak-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .rak-kicker {
+      margin: 0 0 2px;
+      font: 700 14px/1.2 "Fredoka", sans-serif;
+      color: var(--purple);
+      letter-spacing: 0.02em;
+    }
+
+    .rak-title {
+      margin: 0;
+      font: 700 clamp(1.75rem, 5.5vw, 2.5rem)/1.08 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .rak-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #27272a;
+    }
+
+    /* ================= FILTER PILL + DROPDOWN ================= */
+    .filter-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    #filterBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font: 700 14px/1 "Fredoka", sans-serif;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      white-space: nowrap;
+    }
+
+    #filterBtn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    #filterBtn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    #filterMenu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 220px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #filterMenu[hidden] {
+      display: none;
+    }
+
+    #filterMenu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font: 700 13.5px/1.2 "Fredoka", sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #filterMenu button:hover {
+      background: var(--bg-cream);
+      border-color: var(--ink);
+    }
+
+    #filterMenu button[aria-pressed="true"] {
+      background: var(--yellow);
+      border-color: var(--ink);
+    }
+
+    /* ================= GRID KARTU BALOK LEGO (2 KOLOM) ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 16px;
+      padding-top: 12px;
+    }
+
+    .kartu {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--sampul);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+    }
+
+    .kartu[hidden] {
+      display: none;
+    }
+
+    /* Tonjolan bergerigi (Studs) LEGO di atas kartu */
+    .studs {
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stud {
+      flex: 1;
+      height: 11px;
+      background: var(--sampul);
+      border: 3px solid var(--ink);
+      border-bottom: none;
+      border-radius: 7px 7px 0 0;
+      position: relative;
+    }
+
+    .stud::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      right: 4px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .kartu:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .kartu:active {
+      transform: translate(5px, 5px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .kartu:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .kartu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ikon-box {
+      width: 62px;
+      height: 62px;
+      aspect-ratio: 1 / 1;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ikon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font: 700 10.5px/1.2 "Fredoka", sans-serif;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .kat-chip {
+      align-self: flex-start;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font: 700 10.5px/1.3 "Fredoka", sans-serif;
+      margin-bottom: 7px;
+    }
+
+    .kartu-judul {
+      margin: 0 0 4px;
+      font: 700 clamp(1.05rem, 3.6vw, 1.3rem)/1.18 "Fredoka", sans-serif;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: inline-block;
+    }
+
+    .kartu-desk {
+      margin: 6px 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 10px;
+      padding: 6px 8px;
+      flex: 1;
+    }
+
+    .kartu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2.5px solid var(--ink);
+    }
+
+    .hal-badge {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+    }
+
+    .buka-hint {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font: 700 11.5px/1.2 "Fredoka", sans-serif;
+    }
+
+    .rak-footer {
+      text-align: center;
+      padding: 28px 0 8px;
+      font: 700 13.5px/1.4 "Fredoka", sans-serif;
+      color: #3f3f46;
+    }
+
+    /* ================= VIEW MAIN (PEMBACA BUKU) ================= */
+    #view-main {
+      padding: 12px 12px calc(var(--nav-h) + 20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .reader-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: calc(100vh - var(--nav-h) - 36px - env(safe-area-inset-bottom, 0px));
+    }
+
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .reader-book-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reader-book-logo {
+      width: 38px;
+      height: 38px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-cream);
+    }
+
+    .reader-book-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reader-book-title {
+      margin: 0;
+      font: 700 15px/1.15 "Fredoka", sans-serif;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-book-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #52525b;
+    }
+
+    #buku {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .buku {
+      display: contents;
+    }
+
+    .buku[hidden] {
+      display: none;
+    }
+
+    .hal {
+      display: none;
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 36px 20px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hal.active-page {
+      display: block;
+    }
+
+    .hal:not(.sampul)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: var(--sampul);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .hal.sampul {
+      background: var(--sampul);
+      color: var(--ink);
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .hal.sampul.active-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 360px;
+    }
+
+    .hal.sampul p {
+      display: inline-block;
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font: 700 13px/1.3 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hal.sampul h1 {
+      margin: 0 0 12px;
+      font: 700 clamp(1.9rem, 7vw, 3rem)/1.1 "Fredoka", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .hal h2 {
+      font: 700 clamp(1.35rem, 4.5vw, 1.75rem)/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .hal h3 {
+      font: 700 1.05rem/1.25 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin: 18px 0 6px;
+    }
+
+    .hal p, .hal li {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #18181b;
+    }
+
+    .hal ul, .hal ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+
+    .hal li {
+      margin-bottom: 5px;
+    }
+
+    .hal code {
+      background: #FEF08A;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    /* Blok Kode + Tombol Salin */
+    .code-block-wrap {
+      margin: 12px 0 16px;
+    }
+
+    .hal pre {
+      background: #18181B;
+      color: #F4F4F5;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      box-shadow: var(--shadow);
+      margin: 0 0 8px;
+      white-space: pre;
+    }
+
+    .prompt pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    button.salin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    button.salin:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Kotak Panduan Gabungan HP & PC */
+    .hp-pc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .hp-pc-box {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hp-pc-box.hp { background: #DCFCE7; }
+    .hp-pc-box.pc { background: #DBEAFE; }
+
+    .hp-pc-box h4 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hp-pc-box ol, .hp-pc-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    /* Daftar Isi tombol bab */
+    .isi {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .isi button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: 700 14.5px/1.3 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    .isi button:hover {
+      background: var(--yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .isi button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Navigasi Halaman di Dalam Reader */
+    .reader-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+    }
+
+    .reader-nav button {
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .reader-nav button#tutup {
+      background: var(--white);
+    }
+
+    .reader-nav button:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .reader-nav button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #no {
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      color: var(--ink);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    /* ================= VIEW RIWAYAT & INFO ================= */
+    .panel-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 16px;
+    }
+
+    .panel-card.kuning { background: #FEF08A; }
+    .panel-card.hijau { background: #DCFCE7; }
+    .panel-card.biru { background: #DBEAFE; }
+    .panel-card.pink { background: #FFE4E6; }
+
+    .panel-card h2 {
+      margin: 0 0 8px;
+      font: 700 1.2rem/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .panel-card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #18181b;
+    }
+
+    .panel-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-hapus-riwayat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EF4444;
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-hapus-riwayat:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .riwayat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .riwayat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .riwayat-logo {
+      width: 52px;
+      height: 52px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-cream);
+    }
+
+    .riwayat-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .riwayat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .riwayat-judul {
+      margin: 0 0 2px;
+      font: 700 15px/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .riwayat-waktu {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #52525b;
+    }
+
+    .btn-buka-lagi {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-buka-lagi:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--white);
+      border: 3px dashed var(--ink);
+      border-radius: 18px;
+    }
+
+    .empty-state .emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font: 700 1.15rem/1.2 "Fredoka", sans-serif;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #52525b;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-stat {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-stat .angka {
+      font: 700 1.5rem/1 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .info-stat .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #27272a;
+    }
+
+    .fitur-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .fitur-list li {
+      margin-bottom: 6px;
+    }
+
+    /* ================= BOTTOM NAVIGATION BAR ================= */
+    #bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: var(--bg-cream);
+      border-top: 3px solid var(--ink);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #bottom-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 4px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    #bottom-nav button .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    #bottom-nav button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    #bottom-nav button.active[data-tab="home"] { background: #FACC15; color: var(--ink); }
+    #bottom-nav button.active[data-tab="main"] { background: #22C55E; color: var(--ink); }
+    #bottom-nav button.active[data-tab="riwayat"] { background: #3B82F6; color: var(--white); }
+    #bottom-nav button.active[data-tab="info"] { background: #A855F7; color: var(--white); }
+
+    /* ================= RESPONSIVE HP KECIL ================= */
+    @media (max-width: 640px) {
+      .hp-pc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        gap: 22px 10px;
+      }
+      .kartu {
+        padding: 11px;
+      }
+      .ikon-box {
+        width: 52px;
+        height: 52px;
+      }
+      .badge {
+        font-size: 9.5px;
+        padding: 2px 7px;
+      }
+      .reader-nav {
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .reader-nav button {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+      #no {
+        font-size: 12px;
+      }
+    }
+
+    /* ================= SPLASH / INTRO OVERLAY (LEGO) ================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #FAF6EB;
+      background-image: radial-gradient(#11111118 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+      transition: opacity 0.65s ease,
+                  transform 0.65s ease,
+                  visibility 0.65s ease;
+    }
+
+    #intro-overlay.exit {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    #skipIntroBtn {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top, 16px));
+      right: 16px;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      z-index: 10000;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    #skipIntroBtn:hover {
+      background: var(--yellow);
+    }
+
+    #skipIntroBtn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .intro-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 22px;
+    }
+
+    .intro-logo-tile {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-48px) scale(0.8);
+      animation: legoDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .intro-logo-tile img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .intro-hero-frame {
+      width: min(340px, 88vw);
+      aspect-ratio: 16 / 10;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+      margin: 0 auto 20px;
+      opacity: 0;
+      transform: translateX(-110vw);
+      animation: slideLeftToRight 1.4s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+    }
+
+    .intro-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes slideLeftToRight {
+      0% {
+        opacity: 0;
+        transform: translateX(-110vw);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .intro-title {
+      margin: 0 0 8px;
+      font: 700 clamp(1.7rem, 6vw, 2.5rem)/1.1 "Fredoka", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+      animation: fadeSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .intro-sub {
+      margin: 0 0 22px;
+      font: 700 13.5px/1.3 "Fredoka", sans-serif;
+      color: var(--purple);
+      animation: fadeSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+
+    .intro-progress-wrap {
+      width: min(300px, 84vw);
+      height: 20px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .intro-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FFD600 0%, #7C3AED 100%);
+      border-radius: 999px;
+      animation: progressFill 5s linear forwards;
+    }
+
+    .intro-countdown {
+      margin: 12px 0 14px;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+      color: #27272a;
+    }
+
+    .intro-skip-inline {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font: 700 14px/1 "Fredoka", sans-serif;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    .intro-skip-inline:hover {
+      background: #fde047;
+    }
+
+    .intro-skip-inline:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    @keyframes legoDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-90px) scale(0.85) rotate(-4deg);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(8px) scale(1.04) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes introExit {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes kartuMasuk {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-header {
+      animation: fadeSlideDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-kartu {
+      animation: kartuMasuk 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .anim-panel {
+      animation: fadeSlideDown 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #intro-overlay,
+      #intro-overlay.exit,
+      .intro-logo-tile,
+      .intro-title,
+      .intro-sub,
+      .intro-progress-bar,
+      .anim-header,
+      .anim-kartu,
+      .anim-panel {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .intro-progress-bar {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SPLASH / INTRO OVERLAY ==================== -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Membuka Rak Buku Panduan by Fash">
+    <button id="skipIntroBtn" type="button">Lewati →</button>
+    <div class="intro-hero-frame">
+      <img src="https://i.ibb.co.com/bjK3hZqd/1798044031907.jpg" alt="Rak Buku Panduan by Fash" />
+    </div>
+    <h1 class="intro-title">RAK BUKU PANDUAN BY FASH</h1>
+    <p class="intro-sub">by fashnotdeveloper • 12 Buku Siap Baca</p>
+    <div class="intro-progress-wrap" aria-hidden="true">
+      <div class="intro-progress-bar"></div>
+    </div>
+    <p id="introCountdown" class="intro-countdown" aria-live="polite">Masuk otomatis dalam 5 detik</p>
+    <button id="skipIntroInlineBtn" type="button" class="intro-skip-inline">Lewati →</button>
+  </div>
+
+  <!-- ==================== TAB 1: HOME (RAK BUKU) ==================== -->
+  <section id="view-home" class="view-panel active" aria-label="Halaman Rak Buku">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Rak buku</p>
+          <h1 class="rak-title">RAK BUKU PANDUAN BY FASH</h1>
+          <p class="rak-sub">Tekan balok untuk melihat detail &amp; baca langsung.</p>
+        </div>
+        <div class="filter-wrap">
+          <button id="filterBtn" type="button" aria-expanded="false" aria-controls="filterMenu">
+            <span id="filterLabel">Semua produk</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="filterMenu" hidden>
+            <button type="button" data-f="semua" aria-pressed="true"><span>Semua buku</span><span>12</span></button>
+            <button type="button" data-f="coding" aria-pressed="false"><span>Coding + Deploy</span><span>4</span></button>
+            <button type="button" data-f="ai" aria-pressed="false"><span>Cuan dari AI</span><span>3</span></button>
+            <button type="button" data-f="cyber" aria-pressed="false"><span>Cyber Security</span><span>2</span></button>
+            <button type="button" data-f="bot" aria-pressed="false"><span>Bot WA, Discord, Tele</span><span>3</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid" id="gridRak">
+        <!-- 1. Panduan Ngoding -->
+        <button type="button" class="kartu" data-b="0" data-kat="coding" style="--sampul:#10B981">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg" alt="Panduan Ngoding" /></div>
+            <span class="badge">👑 Buku utama</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Ngoding</h2>
+          <p class="kartu-desk">HTML, CSS, JavaScript, sampai jadi aplikasi.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">16 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 2. Panduan Deploy -->
+        <button type="button" class="kartu" data-b="1" data-kat="coding" style="--sampul:#3B82F6">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/j9s2rfgD/1798041643952.jpg" alt="Panduan Deploy" /></div>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Deploy</h2>
+          <p class="kartu-desk">Online-kan web dan bot buatanmu dari HP/PC.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">10 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 3. Portofolio Web -->
+        <button type="button" class="kartu" data-b="2" data-kat="coding" style="--sampul:#EC4899">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/spT8dBcF/1798041669047.jpg" alt="Portofolio Web" /></div>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Portofolio Web</h2>
+          <p class="kartu-desk">Bangun web tentang dirimu sendiri.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 4. Prompt Web -->
+        <button type="button" class="kartu" data-b="6" data-kat="coding" style="--sampul:#84CC16">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/39q9Lfyy/1798041647096.jpg" alt="Prompt Web" /></div>
+            <span class="badge">✨ Baru</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Prompt Web</h2>
+          <p class="kartu-desk">Prompt portofolio, CBT, landing page, warung, kasir.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">11 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 5. Cuan dari AI -->
+        <button type="button" class="kartu" data-b="3" data-kat="ai" style="--sampul:#F59E0B">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/RkKmgyW9/1798041630193.jpg" alt="Cuan dari AI" /></div>
+            <span class="badge">👑 Buku utama</span>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Cuan dari AI</h2>
+          <p class="kartu-desk">Jasa, produk, konten, dan rencana 30 hari.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">9 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 6. Cuan dari Lynk -->
+        <button type="button" class="kartu" data-b="4" data-kat="ai" style="--sampul:#06B6D4">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/x8BjFpLV/1798041674037.jpg" alt="Cuan dari Lynk" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Cuan dari Lynk</h2>
+          <p class="kartu-desk">Jualan produk digital dari link bio.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 7. AI Video Cuan -->
+        <button type="button" class="kartu" data-b="5" data-kat="ai" style="--sampul:#A855F7">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/mVPcXcR3/1798041658581.jpg" alt="AI Video Cuan" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">AI Video Cuan</h2>
+          <p class="kartu-desk">Dari naskah sampai video siap unggah.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 8. Cyber Security -->
+        <button type="button" class="kartu" data-b="7" data-kat="cyber" style="--sampul:#EF4444">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/C3M5GS9M/1798041652923.jpg" alt="Cyber Security" /></div>
+            <span class="badge">✨ Limited</span>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Cyber Security</h2>
+          <p class="kartu-desk">Amankan akun Google/FB, phishing, file, dan darurat.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">11 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 9. Bug Hunter -->
+        <button type="button" class="kartu" data-b="8" data-kat="cyber" style="--sampul:#F97316">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/ZzkvjZd7/1798042468293.jpg" alt="Bug Hunter" /></div>
+            <span class="badge">✨ Baru • Etis</span>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Bug Hunter</h2>
+          <p class="kartu-desk">Bug hunting legal, alat HP/PC, recon, dan template laporan.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 10. Bot WhatsApp -->
+        <button type="button" class="kartu" data-b="9" data-kat="bot" style="--sampul:#22C55E">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/N6HzRCjs/1798042929064.jpg" alt="Bot WhatsApp" /></div>
+            <span class="badge">✨ Baru</span>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot WhatsApp</h2>
+          <p class="kartu-desk">Pasang bot WA dengan Node.js &amp; Pairing Code dari HP/PC.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 11. Bot Discord -->
+        <button type="button" class="kartu" data-b="10" data-kat="bot" style="--sampul:#6366F1">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/3mTyFN6b/1798043150455.jpg" alt="Bot Discord" /></div>
+            <span class="badge">✨ Baru</span>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot Discord</h2>
+          <p class="kartu-desk">Buat bot Discord dari Developer Portal sampai online 24 jam.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+
+        <!-- 12. Bot Telegram -->
+        <button type="button" class="kartu" data-b="11" data-kat="bot" style="--sampul:#0EA5E9">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/MkXdkGcc/1798042933567.jpg" alt="Bot Telegram" /></div>
+            <span class="badge">✨ Baru</span>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot Telegram</h2>
+          <p class="kartu-desk">Bikin bot Telegram pakai BotFather &amp; Python/Node.js.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Baca →</span>
+          </div>
+        </button>
+      </div>
+
+      <footer class="rak-footer">by fashnotdeveloper</footer>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MAIN (PEMBACA BUKU) ==================== -->
+  <section id="view-main" class="view-panel" aria-label="Pembaca Buku">
+    <div class="reader-wrap">
+      <div class="reader-topbar">
+        <div class="reader-book-info">
+          <div class="reader-book-logo">
+            <img id="readerLogo" src="https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg" alt="Logo buku" />
+          </div>
+          <div style="min-width:0">
+            <h2 id="readerTitle" class="reader-book-title">Panduan Ngoding</h2>
+            <p id="readerSub" class="reader-book-sub">Coding + Deploy</p>
+          </div>
+        </div>
+        <button type="button" class="btn-buka-lagi" id="btnDaftarIsi">Daftar Isi</button>
+      </div>
+
+      <main id="buku">
+        <!-- BUKU 0: Panduan Ngoding -->
+        <div class="buku" style="--sampul:#10B981">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Ngoding</h1><p>HTML, CSS, JavaScript, dan Aplikasi</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Persiapan (HP &amp; PC)">
+            <h2>Bab 1. Persiapan</h2>
+            <p>HTML, CSS, dan JavaScript adalah tiga dasar web. <b>HTML</b> rangka rumah, <b>CSS</b> cat dan dekorasi, <b>JavaScript</b> listrik yang membuatnya bekerja.</p>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol>
+                  <li>Instal editor <b>Acode</b> (Android) atau <b>Spck Editor</b>.</li>
+                  <li>Buat satu folder proyek bernama <code>belajar-web</code>.</li>
+                  <li>Klik tombol <b>Play / Preview</b> di editor untuk melihat hasil di Chrome.</li>
+                </ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol>
+                  <li>Instal <b>VS Code</b> dari <code>code.visualstudio.com</code>.</li>
+                  <li>Buat folder <code>belajar-web</code> lalu buka di VS Code.</li>
+                  <li>Gunakan ekstensi <b>Live Server</b> atau buka <code>index.html</code> di Chrome/Edge.</li>
+                </ol>
+              </div>
+            </div>
+            <pre>belajar-web/
+  index.html
+  style.css
+  script.js</pre>
+            <p>Setiap mengubah kode, simpan lalu muat ulang browser.</p>
+          </section>
+          <section class="hal" data-j="HTML: kerangka halaman">
+            <h2>Bab 2. HTML</h2>
+            <h3>Struktur dasar</h3>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Halaman Pertamaku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Halo, dunia!&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            <p><code>head</code> berisi informasi halaman, <code>body</code> berisi yang terlihat.</p>
+            <h3>Tag populer</h3>
+            <ul>
+              <li><code>h1</code>–<code>h6</code>: judul, <code>p</code>: paragraf, <code>a</code>: tautan, <code>img</code>: gambar</li>
+              <li><code>ul</code>, <code>ol</code>, <code>li</code>: daftar, <code>div</code>, <code>span</code>: wadah</li>
+              <li><code>button</code>, <code>input</code>: tombol dan isian, <code>table</code>, <code>tr</code>, <code>td</code>: tabel</li>
+            </ul>
+          </section>
+          <section class="hal">
+            <h2>Gambar, daftar, formulir</h2>
+            <pre>&lt;img src="foto.jpg" alt="Foto kucing" width="300"&gt;
+&lt;a href="tentang.html"&gt;Tentang saya&lt;/a&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</pre>
+            <p>Selalu isi <code>alt</code> agar gambar dipahami pembaca layar.</p>
+            <h3>Formulir</h3>
+            <pre>&lt;form id="daftar"&gt;
+  &lt;label for="nama"&gt;Nama&lt;/label&gt;
+  &lt;input id="nama" type="text" required&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email"&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</pre>
+            <h3>HTML semantik</h3>
+            <p>Pakai <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code> agar kode rapi.</p>
+          </section>
+          <section class="hal" data-j="CSS: tampilan">
+            <h2>Bab 3. CSS</h2>
+            <h3>Selector</h3>
+            <pre>p { color: #333; }          /* tag */
+.kartu { padding: 16px; }   /* class */
+#judul { font-size: 32px; } /* id */
+button:hover { opacity: .8; }</pre>
+            <p>Jika bertabrakan: id mengalahkan class, class mengalahkan tag.</p>
+            <h3>Box model</h3>
+            <pre>* { box-sizing: border-box; }
+.kartu {
+  padding: 20px;
+  border: 2px solid #111;
+  border-radius: 12px;
+  margin: 16px auto;
+  max-width: 400px;
+  background: white;
+}</pre>
+          </section>
+          <section class="hal">
+            <h2>Tata letak dan animasi</h2>
+            <h3>Flexbox</h3>
+            <pre>.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}</pre>
+            <h3>Grid</h3>
+            <pre>.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}</pre>
+            <h3>Responsif</h3>
+            <pre>.menu { flex-direction: column; }
+@media (min-width: 600px) {
+  .menu { flex-direction: row; }
+}</pre>
+          </section>
+          <section class="hal" data-j="JavaScript: logika">
+            <h2>Bab 4. JavaScript</h2>
+            <pre>const nama = "Budi";
+let umur = 20;
+const hobi = ["baca", "ngoding"];
+console.log(`Halo ${nama}`);
+
+function tambah(a, b) { return a + b; }
+const kali = (a, b) =&gt; a * b;</pre>
+            <h3>Array modern</h3>
+            <pre>const angka = [1, 2, 3, 4];
+angka.map(n =&gt; n * 2);          // [2,4,6,8]
+angka.filter(n =&gt; n % 2 === 0); // [2,4]
+angka.find(n =&gt; n &gt; 2);         // 3</pre>
+          </section>
+          <section class="hal">
+            <h2>DOM, event, dan fetch</h2>
+            <pre>const pesan = document.querySelector("#pesan");
+document.querySelector("#tombol")
+  .addEventListener("click", () =&gt; {
+    pesan.textContent = "Berhasil diklik!";
+  });</pre>
+            <pre>async function ambilUser() {
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    console.log(data.name);
+  } catch (err) {
+    console.error("Gagal mengambil data", err);
+  }
+}</pre>
+          </section>
+          <section class="hal" data-j="Proyek catatan tugas">
+            <h2>Bab 5. Proyek Catatan Tugas</h2>
+            <p>Data disimpan di <code>localStorage</code> agar tidak hilang saat dimuat ulang.</p>
+            <h3>index.html</h3>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Tugasku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Tugasku&lt;/h1&gt;
+    &lt;form id="form"&gt;
+      &lt;input id="isi" placeholder="Tulis tugas..." required&gt;
+      &lt;button&gt;Tambah&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul id="daftar"&gt;&lt;/ul&gt;
+  &lt;/main&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </section>
+          <section class="hal">
+            <h2>script.js</h2>
+            <pre>const form = document.querySelector("#form");
+const isi = document.querySelector("#isi");
+const daftar = document.querySelector("#daftar");
+let tugas = JSON.parse(localStorage.getItem("tugas")) || [];
+
+function simpan() {
+  localStorage.setItem("tugas", JSON.stringify(tugas));
+}
+
+function tampilkan() {
+  daftar.innerHTML = "";
+  tugas.forEach((t, i) =&gt; {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = t.teks;
+    span.onclick = () =&gt; { t.selesai = !t.selesai; simpan(); tampilkan(); };
+    const hapus = document.createElement("button");
+    hapus.textContent = "Hapus";
+    hapus.onclick = () =&gt; { tugas.splice(i, 1); simpan(); tampilkan(); };
+    li.append(span, hapus);
+    daftar.append(li);
+  });
+}
+
+form.addEventListener("submit", e =&gt; {
+  e.preventDefault();
+  const teks = isi.value.trim();
+  if (!teks) return;
+  tugas.push({ teks, selesai: false });
+  isi.value = "";
+  simpan();
+  tampilkan();
+});
+
+tampilkan();</pre>
+          </section>
+          <section class="hal" data-j="Menjadi aplikasi HP">
+            <h2>Bab 6. Jadi Aplikasi</h2>
+            <ul>
+              <li><b>PWA:</b> paling mudah, tanpa Android Studio.</li>
+              <li><b>Capacitor:</b> APK dari kode web.</li>
+              <li><b>React Native atau Flutter:</b> tahap lanjut.</li>
+            </ul>
+            <h3>manifest.json</h3>
+            <pre>{
+  "name": "Tugasku",
+  "short_name": "Tugasku",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb"
+}</pre>
+          </section>
+          <section class="hal">
+            <h2>APK dengan Capacitor</h2>
+            <p>Perlu Node.js dan Android Studio. File web ditaruh di folder <code>www</code>.</p>
+            <pre>npm init -y
+npm install @capacitor/core @capacitor/android
+npm install -D @capacitor/cli
+npx cap init Tugasku com.contoh.tugasku --web-dir www
+npx cap add android
+npx cap sync
+npx cap open android</pre>
+          </section>
+          <section class="hal" data-j="Online-kan proyek">
+            <h2>Bab 7. Online-kan</h2>
+            <p><b>Deploy</b> memindahkan aplikasimu dari komputer ke server agar bisa dibuka lewat internet. Gunakan <b>GitHub Pages</b>, <b>Vercel</b>, atau <b>Netlify</b> untuk web statis, dan <b>VPS</b> untuk bot 24 jam.</p>
+            <pre>git init
+git add .
+git commit -m "Versi pertama"
+git branch -M main
+git remote add origin URL_REPOSITORI
+git push -u origin main</pre>
+          </section>
+          <section class="hal">
+            <h2>Deploy ke Vercel dan Netlify</h2>
+            <ul>
+              <li><b>Vercel:</b> masuk dengan GitHub → Add New → Project → impor repo → Deploy.</li>
+              <li><b>Netlify:</b> seret folder proyek ke <code>app.netlify.com/drop</code> atau hubungkan GitHub.</li>
+            </ul>
+          </section>
+          <section class="hal" data-j="Debugging &amp; peta belajar">
+            <h2>Bab 8. Bekal Akhir</h2>
+            <ul>
+              <li>Minggu 1: HTML, halaman profil</li>
+              <li>Minggu 2–3: CSS, halaman responsif</li>
+              <li>Minggu 4–5: JavaScript, penghitung dan kuis</li>
+              <li>Minggu 6: DOM, catatan tugas</li>
+              <li>Minggu 7: Fetch, aplikasi cuaca atau resep</li>
+              <li>Minggu 8: PWA dan deploy</li>
+            </ul>
+            <p>Selamat berkarya! — <b>fashnotdeveloper</b></p>
+          </section>
+        </div>
+
+        <!-- BUKU 1: Panduan Deploy -->
+        <div class="buku" hidden style="--sampul:#3B82F6">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Deploy</h1><p>Dari komputermu sampai online</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Sebelum deploy">
+            <h2>Bab 1. Persiapan</h2>
+            <p><b>Deploy</b> artinya menaruh aplikasi di server agar bisa dipakai orang lain.</p>
+            <ul>
+              <li>Pastikan jalan tanpa error di perangkat sendiri.</li>
+              <li>File utama bernama <code>index.html</code>.</li>
+              <li>Huruf besar/kecil pada nama file cocok.</li>
+              <li>Tidak ada API key di dalam kode browser.</li>
+            </ul>
+          </section>
+          <section class="hal" data-j="Git dan GitHub">
+            <h2>Bab 2. Git dan GitHub</h2>
+            <pre>.env
+node_modules/
+__pycache__/</pre>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol>
+                  <li>Buka repositori di Chrome → <b>Add file → Upload files</b> → <b>Commit changes</b>.</li>
+                  <li>Atau pakai Termux: <code>pkg install git</code>.</li>
+                </ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol>
+                  <li>Buka Terminal / Git Bash di dalam folder proyek.</li>
+                  <li>Jalankan perintah unggah pertama di bawah.</li>
+                </ol>
+              </div>
+            </div>
+            <pre>git init
+git add .
+git commit -m "Versi pertama"
+git branch -M main
+git remote add origin URL_REPOSITORI
+git push -u origin main</pre>
+          </section>
+          <section class="hal" data-j="GitHub Pages">
+            <h2>Bab 3. GitHub Pages</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol>
+                  <li>Aktifkan <b>Situs desktop</b> di browser jika menu sempit.</li>
+                  <li>Repositori → <b>Settings → Pages</b> → pilih branch <code>main</code> &amp; <code>/ (root)</code> → <b>Save</b>.</li>
+                </ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol>
+                  <li>Buka tab <b>Settings → Pages</b>.</li>
+                  <li>Pilih <b>Deploy from a branch</b> → <code>main</code> &amp; <code>/ (root)</code> → <b>Save</b>.</li>
+                </ol>
+              </div>
+            </div>
+            <pre>https://username.github.io/nama-repo/</pre>
+          </section>
+          <section class="hal" data-j="Vercel dan Netlify">
+            <h2>Bab 4. Vercel dan Netlify</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol>
+                  <li><b>Vercel:</b> login di <code>vercel.com</code> pakai GitHub → impor repo → <b>Deploy</b>.</li>
+                  <li><b>Netlify:</b> upload ZIP folder di <code>app.netlify.com/drop</code>.</li>
+                </ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol>
+                  <li>Seret folder ke Netlify Drop atau gunakan Vercel CLI di terminal:</li>
+                </ol>
+              </div>
+            </div>
+            <pre>npm i -g vercel
+vercel
+vercel --prod</pre>
+          </section>
+          <section class="hal" data-j="Rahasia dan API">
+            <h2>Bab 5. Menjaga API Key</h2>
+            <p>Simpan kunci di menu <b>Environment Variables</b>, lalu panggil dari server.</p>
+            <pre>export default function handler(req, res) {
+  const kunci = process.env.API_KEY;
+  if (!kunci) return res.status(500).json({ pesan: "Kunci belum diisi" });
+  res.status(200).json({ pesan: "Siap" });
+}</pre>
+          </section>
+          <section class="hal" data-j="Bot Python di VPS">
+            <h2>Bab 6. Bot di VPS</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol><li>Instal <b>Termux</b> atau <b>JuiceSSH</b>, lalu ketik <code>ssh user@IP_VPS</code>.</li></ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol><li>Buka Terminal / PowerShell, lalu ketik <code>ssh user@IP_VPS</code>.</li></ol>
+              </div>
+            </div>
+            <pre>git clone URL_REPOSITORI bot
+cd bot
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+nano .env</pre>
+          </section>
+          <section class="hal" data-j="Domain sendiri">
+            <h2>Bab 7. Domain</h2>
+            <ol>
+              <li>Beli domain di penyedia resmi.</li>
+              <li>Tambahkan domain di pengaturan hosting.</li>
+              <li>Salin record DNS (A atau CNAME) ke pengaturan domain.</li>
+              <li>Pastikan HTTPS aktif.</li>
+            </ol>
+          </section>
+          <section class="hal" data-j="Mengatasi masalah">
+            <h2>Bab 8. Saat Gagal</h2>
+            <p><b>404:</b> cek nama dan letak <code>index.html</code>.</p>
+            <p><b>CSS hilang:</b> cek path dan huruf besar-kecil.</p>
+            <p><b>Bot mati:</b> lihat <code>journalctl -u bot</code>.</p>
+          </section>
+        </div>
+
+        <!-- BUKU 2: Portofolio Web -->
+        <div class="buku" hidden style="--sampul:#EC4899">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Portofolio Web</h1><p>Bangun web tentang dirimu</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Rencana portofolio">
+            <h2>Bab 1. Rencana</h2>
+            <p>Siapkan nama, satu kalimat perkenalan, daftar keahlian, 3 proyek terbaik, dan email aktif.</p>
+            <pre>portofolio/
+  index.html
+  style.css
+  script.js</pre>
+          </section>
+          <section class="hal" data-j="HTML lengkap">
+            <h2>Bab 2. index.html</h2>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Portofolio fashnotdeveloper&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;strong&gt;fashnotdeveloper&lt;/strong&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="hero"&gt;
+      &lt;h1&gt;Halo, saya fashnotdeveloper&lt;/h1&gt;
+      &lt;p&gt;Saya membuat web dan aplikasi.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section id="proyek"&gt;&lt;div id="galeri"&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </section>
+          <section class="hal" data-j="CSS lengkap">
+            <h2>Bab 3. style.css</h2>
+            <pre>:root { --bg:#f7f7fb; --teks:#1c1b29; --aksen:#5b3fd1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--teks); line-height: 1.6; }
+.galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }</pre>
+          </section>
+          <section class="hal" data-j="JavaScript lengkap">
+            <h2>Bab 4. script.js</h2>
+            <pre>const proyek = [
+  { judul: "Proyek Satu", isi: "Penjelasan singkat.", url: "#" },
+  { judul: "Proyek Dua", isi: "Penjelasan singkat.", url: "#" },
+  { judul: "Proyek Tiga", isi: "Penjelasan singkat.", url: "#" }
+];
+const galeri = document.querySelector("#galeri");
+proyek.forEach(p =&gt; {
+  const kartu = document.createElement("article");
+  kartu.innerHTML = `&lt;h3&gt;${p.judul}&lt;/h3&gt;&lt;p&gt;${p.isi}&lt;/p&gt;`;
+  galeri.append(kartu);
+});</pre>
+          </section>
+          <section class="hal" data-j="Sesuaikan dan online-kan">
+            <h2>Bab 5. Jadikan Milikmu</h2>
+            <ul>
+              <li>Ganti nama, cerita, dan keahlian di <code>index.html</code>.</li>
+              <li>Isi array <code>proyek</code> di <code>script.js</code>.</li>
+              <li>Unggah ke GitHub dan aktifkan GitHub Pages.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- BUKU 3: Cuan dari AI -->
+        <div class="buku" hidden style="--sampul:#F59E0B">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari AI</h1><p>Menghasilkan uang secara jujur</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Mulai dengan Jujur"><h2>Bab 1. Mulai dengan Jujur</h2><p>AI adalah alat bantu, bukan mesin uang. Yang dibayar orang adalah <b>hasil</b> dan <b>keahlianmu</b>. Tidak ada penghasilan yang dijamin.</p></section>
+          <section class="hal" data-j="Jual Jasa"><h2>Bab 2. Jual Jasa</h2><ul><li><b>Web:</b> landing page dan portofolio untuk UMKM.</li><li><b>Bot:</b> balasan otomatis Telegram atau WhatsApp resmi.</li><li><b>Desain &amp; Video:</b> konten media sosial dan subtitle.</li></ul></section>
+          <section class="hal" data-j="Jual Produk"><h2>Bab 3. Jual Produk</h2><p>Template web, template desain, e-book panduan, atau aplikasi kecil. Tanyakan dulu ke 5 calon pembeli apa masalah mereka.</p></section>
+          <section class="hal" data-j="Konten"><h2>Bab 4. Konten</h2><p>Tambahkan suara, pengalaman, dan sudut pandangmu sendiri. Beri label AI bila diminta platform.</p></section>
+          <section class="hal" data-j="Harga"><h2>Bab 5. Harga</h2><p>Hitung: jam kerja × tarif per jam + biaya alat. Contoh: 5 jam × Rp50.000 + Rp50.000 = <b>Rp300.000</b>.</p></section>
+          <section class="hal" data-j="Rencana 30 Hari"><h2>Bab 6. Rencana 30 Hari</h2><ul><li>Minggu 1: pilih satu jasa dan pelajari.</li><li>Minggu 2: buat 3 contoh karya.</li><li>Minggu 3: pasang di portofolio, hubungi 10 calon klien.</li><li>Minggu 4: kerjakan, minta ulasan, evaluasi.</li></ul></section>
+          <section class="hal" data-j="Aman"><h2>Bab 7. Aman</h2><p>Curigai janji untung pasti, jangan bayar deposit untuk tugas, dan jangan bagikan OTP/kata sandi.</p></section>
+        </div>
+
+        <!-- BUKU 4: Cuan dari Lynk -->
+        <div class="buku" hidden style="--sampul:#06B6D4">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari Lynk</h1><p>Jualan produk digital</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Apa itu Lynk.id"><h2>Bab 1. Apa itu Lynk.id</h2><p>Platform Indonesia untuk membuat halaman tautan di bio sekaligus menjual produk digital.</p></section>
+          <section class="hal" data-j="Daftar"><h2>Bab 2. Daftar</h2><p>Buka <code>lynk.id</code>, daftar gratis, verifikasi email, lalu lengkapi profil dan bio.</p></section>
+          <section class="hal" data-j="Siapkan Produk"><h2>Bab 3. Siapkan Produk</h2><ul><li>E-book atau checklist (PDF)</li><li>Template Canva atau presentasi</li><li>Source code buatan sendiri (ZIP)</li></ul></section>
+          <section class="hal" data-j="Upload Produk"><h2>Bab 4. Upload Produk</h2><p>Login → Dashboard → <b>Add New Block</b> → <b>Digital Product</b> → isi detail, harga, dan file akses → Simpan.</p></section>
+          <section class="hal" data-j="Biaya dan Tarik Saldo"><h2>Bab 5. Biaya dan Tarik Saldo</h2><ul><li>Gratis: potongan 5% per transaksi, Rp5.000 per penarikan.</li><li>Pro: potongan 3%, tanpa biaya penarikan.</li><li>Minimal tarik Rp100.000.</li></ul></section>
+          <section class="hal" data-j="Promosi"><h2>Bab 6. Promosi</h2><p>Pasang link di bio TikTok &amp; Instagram, buat konten yang menjawab masalah pembeli.</p></section>
+        </div>
+
+        <!-- BUKU 5: AI Video Cuan -->
+        <div class="buku" hidden style="--sampul:#A855F7">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan AI Video Cuan</h1><p>Dari naskah sampai cuan</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Pilih Topik"><h2>Bab 1. Pilih Topik</h2><p>Pilih topik yang kamu pahami, misalnya tutorial ngoding, tips AI, atau jasa video UMKM.</p></section>
+          <section class="hal" data-j="Naskah 30 Detik"><h2>Bab 2. Naskah 30 Detik</h2><pre>Buat naskah video 30 detik bahasa Indonesia
+tentang membuat web portofolio untuk pemula.
+Beri pembuka, 3 langkah, dan ajakan.</pre></section>
+          <section class="hal" data-j="Produksi (HP &amp; PC)">
+            <h2>Bab 3. Produksi</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ul><li>Rekam layar bawaan HP, edit di <b>CapCut</b>.</li><li>Tambahkan teks &amp; suara berlisensi.</li></ul></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ul><li>Rekam layar dengan <b>OBS Studio</b>, edit di <b>CapCut Desktop</b> atau <b>DaVinci Resolve</b>.</li></ul></div>
+            </div>
+            <p>Format <b>9:16</b>, ekspor <b>1080x1920</b>.</p>
+          </section>
+          <section class="hal" data-j="Unggah"><h2>Bab 4. Unggah</h2><p>Unggah ke TikTok, Reels, dan Shorts. Beri label AI bila diminta.</p></section>
+          <section class="hal" data-j="Aturan dan Cuan"><h2>Bab 5. Aturan dan Cuan</h2><p>Tambahkan pengalaman dan suaramu sendiri. Jangan meniru wajah atau suara orang lain.</p></section>
+          <section class="hal" data-j="Rencana 14 Hari"><h2>Bab 6. Rencana 14 Hari</h2><p>Hari 1–2 tulis 10 ide, hari 3–9 buat 1 video/hari, hari 10–14 evaluasi dan tawarkan jasa/produk.</p></section>
+        </div>
+
+        <!-- BUKU 6: Prompt Web -->
+        <div class="buku prompt" hidden style="--sampul:#84CC16">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Prompt Web</h1><p>HTML, CSS, app.js</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Cara memakai prompt"><h2>Bab 1. Cara Pakai</h2><pre>Buat [jenis web] untuk [pengguna].
+Pisahkan menjadi index.html, style.css, app.js.
+Bahasa Indonesia, mobile-first, tanpa framework.
+Fitur: [daftar fitur].
+Warna: [warna]. Berikan kode lengkap.</pre></section>
+          <section class="hal" data-j="Portofolio"><h2>Bab 2. Portofolio</h2><pre>Buat web portofolio untuk [nama], seorang [profesi].
+File: index.html, style.css, app.js.
+Bagian: hero, tentang, keahlian, 3 proyek, kontak.</pre></section>
+          <section class="hal" data-j="CBT sekolah"><h2>Bab 3. CBT Sekolah</h2><pre>Buat aplikasi latihan CBT untuk [nama sekolah].
+Fitur: isi nama dan kelas, soal pilihan ganda, acak soal,
+timer [60] menit, navigasi nomor, tandai ragu-ragu, simpan di localStorage.</pre></section>
+          <section class="hal" data-j="Landing page"><h2>Bab 4. Landing Page</h2><pre>Buat landing page untuk [produk] dengan target [pembeli].
+Urutan: judul, masalah, solusi, manfaat, harga, FAQ, tombol WhatsApp [nomor].</pre></section>
+          <section class="hal" data-j="Warung dan toko"><h2>Bab 5. Warung/Toko</h2><pre>Buat web toko untuk [nama warung].
+Fitur: daftar produk, pencarian, filter, keranjang, total rupiah, kirim ke WA [nomor].</pre></section>
+          <section class="hal" data-j="Kasir sederhana"><h2>Bab 6. Kasir</h2><pre>Buat aplikasi kasir untuk [usaha].
+Fitur: kelola stok, keranjang, bayar, kembalian, riwayat, laporan harian, ekspor CSV.</pre></section>
+          <section class="hal" data-j="Undangan digital"><h2>Bab 7. Undangan</h2><pre>Buat undangan digital [acara] untuk [nama].
+Isi: sampul, tanggal, hitung mundur, peta lokasi, galeri, RSVP WhatsApp [nomor].</pre></section>
+          <section class="hal" data-j="Catatan keuangan"><h2>Bab 8. Keuangan</h2><pre>Buat aplikasi catatan keuangan pribadi.
+Fitur: pemasukan, pengeluaran, kategori, saldo, filter bulan, grafik batang CSS.</pre></section>
+          <section class="hal" data-j="Perbaiki hasil"><h2>Bab 9. Perbaikan</h2><pre>Ada error: [tempel pesan error]. Jelaskan penyebabnya lalu beri kode yang sudah diperbaiki.</pre></section>
+        </div>
+
+        <!-- BUKU 7: Cyber Security -->
+        <div class="buku" hidden style="--sampul:#EF4444">
+          <section class="hal sampul"><p>Limited Edition</p><div><h1>Buku Panduan Cyber Security</h1><p>Amankan akun, aplikasi, file, dan data</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Dasar Keamanan"><h2>Bab 1. Dasar Keamanan</h2><ul><li>Gunakan kata sandi panjang (12+ karakter) dan berbeda di tiap akun.</li><li>Aktifkan Passkey &amp; 2FA dengan aplikasi autentikator.</li><li>Jangan pernah membagikan OTP kepada siapa pun.</li></ul></section>
+          <section class="hal" data-j="Amankan Akun Google"><h2>Bab 2. Amankan Akun Google</h2><ul><li>Buka <code>myaccount.google.com/security-checkup</code>.</li><li>Buat <b>passkey</b> &amp; aktifkan Verifikasi 2 Langkah.</li><li>Lengkapi nomor/email pemulihan dan simpan kode cadangan.</li></ul></section>
+          <section class="hal"><h2>Rutin Cek Akun Google</h2><ul><li>Keluarkan perangkat asing di menu <i>Your devices</i>.</li><li>Cabut akses aplikasi pihak ketiga yang tidak dipakai.</li><li>Cek filter &amp; penerusan Gmail tersembunyi.</li></ul></section>
+          <section class="hal" data-j="Amankan Akun Facebook"><h2>Bab 3. Amankan Akun Facebook</h2><p>Buka Pengaturan → <b>Pusat Akun</b> → <b>Kata sandi dan keamanan</b>. Aktifkan 2FA, peringatan login, dan keluarkan perangkat asing.</p></section>
+          <section class="hal" data-j="Phishing &amp; Wi-Fi Publik"><h2>Bab 4. Phishing &amp; Wi-Fi Publik</h2><p>Periksa alamat situs sebelum login. Hindari login m-banking di Wi-Fi umum tanpa VPN terpercaya.</p></section>
+          <section class="hal" data-j="Cek Aplikasi &amp; Izin (HP &amp; PC)">
+            <h2>Bab 5. Cek Aplikasi &amp; Izin</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ol><li>Unduh hanya dari Play Store/App Store resmi.</li><li>Pindai rutin dengan <b>Play Protect</b>.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Unduh dari situs resmi pengembang.</li><li>Aktifkan antivirus bawaan &amp; perbarui OS.</li></ol></div>
+            </div>
+          </section>
+          <section class="hal" data-j="Cek File &amp; Tautan (HP &amp; PC)">
+            <h2>Bab 6. Cek File &amp; Tautan</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ol><li>Cek ekstensi asli file (waspadai <code>.jpg.apk</code>).</li><li>Pindai di <code>virustotal.com</code>.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Aktifkan <i>File name extensions</i> di File Explorer.</li><li>Cocokkan SHA-256 di terminal.</li></ol></div>
+            </div>
+            <pre>certutil -hashfile namafile SHA256   # Windows
+sha256sum namafile                  # Linux / Termux HP</pre>
+          </section>
+          <section class="hal" data-j="Backup &amp; Pemulihan"><h2>Bab 7. Backup &amp; Pemulihan</h2><p>Terapkan aturan <b>3-2-1</b>: 3 salinan data, 2 media berbeda, 1 di luar lokasi (cloud).</p></section>
+          <section class="hal" data-j="Langkah Darurat"><h2>Bab 8. Langkah Darurat</h2><ol><li>Matikan Wi-Fi &amp; data seluler.</li><li>Cabut izin Aksesibilitas &amp; hapus aplikasi asing.</li><li>Ganti kata sandi dari perangkat bersih &amp; hubungi bank.</li></ol></section>
+        </div>
+
+        <!-- BUKU 8: Bug Hunter -->
+        <div class="buku prompt" hidden style="--sampul:#F97316">
+          <section class="hal sampul"><p>✨ Baru • Etis</p><div><h1>Buku Panduan Bug Hunter</h1><p>Legal, aman, dan bertanggung jawab</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Aturan Main Bug Hunting"><h2>Bab 1. Aturan Main</h2><p>Hanya uji target yang memiliki izin tertulis atau program bug bounty resmi (<i>in-scope</i>). Terapkan etika <i>Responsible Disclosure</i>.</p></section>
+          <section class="hal" data-j="Persiapan Alat (HP &amp; PC)">
+            <h2>Bab 2. Persiapan Alat</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ul><li>Kiwi Browser / Firefox Nightly</li><li>Termux (<code>curl</code>, <code>python</code>)</li></ul></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ul><li>Chrome/Firefox DevTools (F12)</li><li>Burp Suite Community / OWASP ZAP</li></ul></div>
+            </div>
+          </section>
+          <section class="hal" data-j="Alur Recon Aman"><h2>Bab 3. Alur Recon Aman</h2><ol><li>Baca scope &amp; aturan.</li><li>Recon pasif (tech stack, robots.txt).</li><li>Inspeksi request HTTP di DevTools.</li><li>Uji dengan akun milik sendiri.</li></ol></section>
+          <section class="hal" data-j="Jenis Bug Populer"><h2>Bab 4. Jenis Bug Populer</h2><ul><li><b>IDOR:</b> ubah ID pada URL dengan 2 akun uji milik sendiri.</li><li><b>XSS dasar:</b> cek input yang tidak di-escape.</li><li><b>Broken Access Control:</b> cek akses halaman admin.</li></ul></section>
+          <section class="hal" data-j="Template Laporan Bug">
+            <h2>Bab 5. Template Laporan Bug</h2>
+            <pre>Judul: [Jenis Bug] pada [Fitur/Endpoint]
+Severity: [Low / Medium / High / Critical]
+
+Langkah Reproduksi:
+1. Login sebagai akun uji A.
+2. Buka [URL/Endpoint].
+3. Ubah parameter [nama] menjadi [nilai].
+
+Rekomendasi Perbaikan:
+[Validasi izin di sisi server.]</pre>
+          </section>
+          <section class="hal" data-j="Platform Latihan"><h2>Bab 6. Platform Latihan</h2><ul><li>PortSwigger Web Security Academy</li><li>HackerOne, Bugcrowd, Intigriti</li></ul></section>
+        </div>
+
+        <!-- BUKU 9: Bot WhatsApp -->
+        <div class="buku prompt" hidden style="--sampul:#22C55E">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot WhatsApp</h1><p>Node.js &amp; Pairing Code dari HP/PC</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Persiapan &amp; Aturan Aman"><h2>Bab 1. Persiapan &amp; Aturan Aman</h2><ul><li>Gunakan nomor WhatsApp cadangan untuk eksperimen bot.</li><li>Hindari spam/blast agar nomor tidak dibanned.</li></ul></section>
+          <section class="hal" data-j="Instalasi Node.js (HP &amp; PC)">
+            <h2>Bab 2. Instalasi Node.js</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP (Termux)</h4><ol><li>Instal Termux dari F-Droid.</li><li>Jalankan <code>pkg install nodejs git -y</code>.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Instal Node.js LTS dari <code>nodejs.org</code>.</li><li>Cek di terminal dengan <code>node -v</code>.</li></ol></div>
+            </div>
+            <pre>pkg update &amp;&amp; pkg upgrade -y
+pkg install nodejs git -y
+node -v</pre>
+          </section>
+          <section class="hal" data-j="Kode Dasar Bot WA">
+            <h2>Bab 3. Kode Dasar Bot WA</h2>
+            <pre>const { default: makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
+const pino = require('pino');
+
+async function mulaiBot() {
+  const { state, saveCreds } = await useMultiFileAuthState('sesi_wa');
+  const sock = makeWASocket({ logger: pino({ level: 'silent' }), auth: state });
+  sock.ev.on('creds.update', saveCreds);
+  sock.ev.on('messages.upsert', async ({ messages }) =&gt; {
+    const msg = messages[0];
+    if (!msg.message || msg.key.fromMe) return;
+    const from = msg.key.remoteJid;
+    const teks = (msg.message.conversation || '').trim().toLowerCase();
+    if (teks === '!halo') await sock.sendMessage(from, { text: 'Halo! Bot WA aktif.' });
+  });
+}
+mulaiBot();</pre>
+          </section>
+          <section class="hal" data-j="Jalankan Bot WA"><h2>Bab 4. Jalankan Bot WA</h2><pre>mkdir bot-wa &amp;&amp; cd bot-wa
+npm init -y
+npm install @whiskeysockets/baileys pino
+node index.js</pre></section>
+          <section class="hal" data-j="Jalan 24 Jam"><h2>Bab 5. Jalan 24 Jam</h2><pre>npm install -g pm2
+pm2 start index.js --name bot-wa
+pm2 save</pre></section>
+        </div>
+
+        <!-- BUKU 10: Bot Discord -->
+        <div class="buku prompt" hidden style="--sampul:#6366F1">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot Discord</h1><p>Developer Portal sampai online 24 jam</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Developer Portal"><h2>Bab 1. Developer Portal</h2><p>Buka <code>discord.com/developers/applications</code> → New Application → tab Bot → Reset Token → aktifkan <b>Message Content Intent</b>.</p></section>
+          <section class="hal" data-j="Undang Bot ke Server"><h2>Bab 2. Undang Bot ke Server</h2><p>Masuk ke OAuth2 → URL Generator → centang <code>bot</code> &amp; <code>applications.commands</code> → buka URL.</p></section>
+          <section class="hal" data-j="Instalasi discord.js (HP &amp; PC)">
+            <h2>Bab 3. Instalasi discord.js</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP (Termux)</h4><ol><li>Pastikan Node.js terpasang.</li><li>Instal <code>discord.js</code> &amp; <code>dotenv</code>.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Buka folder di VS Code.</li><li>Jalankan perintah di bawah.</li></ol></div>
+            </div>
+            <pre>mkdir bot-discord &amp;&amp; cd bot-discord
+npm init -y
+npm install discord.js dotenv</pre>
+          </section>
+          <section class="hal" data-j="Kode Dasar Bot Discord">
+            <h2>Bab 4. Kode Dasar Bot Discord</h2>
+            <pre>require('dotenv').config();
+const { Client, GatewayIntentBits } = require('discord.js');
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
+client.once('ready', () =&gt; console.log(`Online: ${client.user.tag}`));
+client.on('messageCreate', m =&gt; { if (!m.author.bot &amp;&amp; m.content === '!ping') m.reply('Pong!'); });
+client.login(process.env.DISCORD_TOKEN);</pre>
+          </section>
+          <section class="hal" data-j="Deploy 24 Jam"><h2>Bab 5. Deploy 24 Jam</h2><p>Simpan token di <code>.env</code> dan jangan unggah ke GitHub. Gunakan VPS + PM2 agar online 24 jam.</p></section>
+        </div>
+
+        <!-- BUKU 11: Bot Telegram -->
+        <div class="buku prompt" hidden style="--sampul:#0EA5E9">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot Telegram</h1><p>BotFather &amp; Python / Node.js</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Buat Bot di @BotFather"><h2>Bab 1. Buat Bot di @BotFather</h2><p>Cari <b>@BotFather</b> (centang biru) di Telegram → kirim <code>/newbot</code> → beri nama &amp; username berakhiran <code>bot</code> → simpan token.</p></section>
+          <section class="hal" data-j="Persiapan Python (HP &amp; PC)">
+            <h2>Bab 2. Persiapan Python</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP (Termux)</h4><ol><li>Jalankan <code>pkg install python -y</code>.</li><li>Instal library bot Telegram.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Instal Python dari <code>python.org</code>.</li><li>Jalankan <code>pip</code> di terminal.</li></ol></div>
+            </div>
+            <pre>pip install python-telegram-bot</pre>
+          </section>
+          <section class="hal" data-j="Kode Dasar Python">
+            <h2>Bab 3. Kode Dasar Python</h2>
+            <pre>import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN = os.getenv("BOT_TOKEN", "TEMPEL_TOKEN")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Halo! Bot Telegram aktif.")
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.run_polling()</pre>
+          </section>
+          <section class="hal" data-j="Alternatif Node.js">
+            <h2>Bab 4. Alternatif Node.js</h2>
+            <pre>const { Telegraf } = require('telegraf');
+const bot = new Telegraf(process.env.BOT_TOKEN);
+bot.start(ctx =&gt; ctx.reply('Halo! Bot Telegram Node.js aktif.'));
+bot.launch();</pre>
+          </section>
+          <section class="hal" data-j="Tips Aman"><h2>Bab 5. Tips Aman</h2><p>Jika token bocor, segera kirim <code>/revoke</code> ke <b>@BotFather</b> untuk mengganti token baru.</p></section>
+        </div>
+      </main>
+
+      <!-- Navigasi Halaman Reader -->
+      <div class="reader-nav" aria-label="Navigasi halaman buku">
+        <button id="tutup" type="button">← Rak</button>
+        <button id="mundur" type="button">Sebelumnya</button>
+        <span id="no" aria-live="polite">1 / 1</span>
+        <button id="maju" type="button">Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RIWAYAT ==================== -->
+  <section id="view-riwayat" class="view-panel" aria-label="Riwayat Baca">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Catatan baca</p>
+          <h1 class="rak-title">Riwayat Baca</h1>
+          <p class="rak-sub">Buku yang terakhir kamu buka tersimpan otomatis di perangkat ini.</p>
+        </div>
+        <button id="hapusRiwayatBtn" type="button" class="btn-hapus-riwayat" hidden>🗑️ Hapus riwayat</button>
+      </header>
+
+      <div id="riwayatList" class="riwayat-list"></div>
+
+      <div id="riwayatKosong" class="empty-state">
+        <div class="emoji">📚</div>
+        <h3>Belum ada riwayat baca</h3>
+        <p>Tekan salah satu balok buku di tab Home untuk mulai membaca.</p>
+        <button type="button" class="btn-buka-lagi" id="keHomeDariRiwayat">Ke halaman Home →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: INFO ==================== -->
+  <section id="view-info" class="view-panel" aria-label="Informasi Aplikasi">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Tentang aplikasi</p>
+          <h1 class="rak-title">Info Rak Buku</h1>
+          <p class="rak-sub">Ringkasan koleksi 12 buku panduan bergaya Neo-Brutalism LEGO.</p>
+        </div>
+      </header>
+
+      <div class="panel-card kuning">
+        <h2>RAK BUKU PANDUAN BY FASH</h2>
+        <p>Kumpulan <b>12 buku panduan praktis</b> berbahasa Indonesia yang terbagi ke dalam <b>4 kategori</b> utama. Semua materi dirancang agar mudah dibaca langsung dari <b>HP (360px+) maupun PC</b> tanpa perlu login atau keranjang beli.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-stat" style="background:#DCFCE7">
+          <div class="angka">4 Buku</div>
+          <div class="label">Coding + Deploy</div>
+        </div>
+        <div class="info-stat" style="background:#FEF08A">
+          <div class="angka">3 Buku</div>
+          <div class="label">Cuan dari AI</div>
+        </div>
+        <div class="info-stat" style="background:#FFE4E6">
+          <div class="angka">2 Buku</div>
+          <div class="label">Cyber Security</div>
+        </div>
+        <div class="info-stat" style="background:#DBEAFE">
+          <div class="angka">3 Buku</div>
+          <div class="label">Bot WA, Discord, Tele</div>
+        </div>
+      </div>
+
+      <div class="panel-card biru">
+        <h2>Fitur Unggulan</h2>
+        <ul class="fitur-list">
+          <li><b>Langsung buka &amp; baca:</b> klik balok buku untuk membuka pembaca penuh dengan daftar isi interaktif.</li>
+          <li><b>Panduan HP &amp; PC:</b> langkah simpel yang menggabungkan alur Termux/Acode dan VS Code/Terminal.</li>
+          <li><b>Tombol Salin:</b> setiap blok kode dan prompt memiliki tombol salin cepat dengan feedback <i>Tersalin ✓</i>.</li>
+          <li><b>Riwayat otomatis:</b> tersimpan rapi di <code>localStorage</code> perangkatmu.</li>
+        </ul>
+      </div>
+
+      <div class="panel-card pink">
+        <h2>Kredit</h2>
+        <p>Disusun &amp; dirancang <b>by fashnotdeveloper</b>.</p>
+        <p>Gunakan seluruh panduan coding, bot, dan keamanan siber secara bijak, legal, dan bertanggung jawab.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="bottom-nav" aria-label="Navigasi utama">
+    <div class="bottom-nav-inner">
+      <button type="button" data-tab="home" class="active">
+        <span class="ico" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </button>
+      <button type="button" data-tab="main">
+        <span class="ico" aria-hidden="true">📖</span>
+        <span>Main</span>
+      </button>
+      <button type="button" data-tab="riwayat">
+        <span class="ico" aria-hidden="true">🕒</span>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" data-tab="info">
+        <span class="ico" aria-hidden="true">ℹ️</span>
+        <span>Info</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = id => document.getElementById(id);
+
+      const KEY_RIWAYAT = 'rak_buku_fash_riwayat_v1';
+      const KEY_TERAKHIR = 'rak_buku_fash_terakhir_v1';
+
+      const views = {
+        home: $('view-home'),
+        main: $('view-main'),
+        riwayat: $('view-riwayat'),
+        info: $('view-info')
+      };
+
+      const bukuEls = [...document.querySelectorAll('#buku .buku')];
+      const metaBuku = {
+        0:  { id: 0,  judul: 'Panduan Ngoding', kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg' },
+        1:  { id: 1,  judul: 'Panduan Deploy',  kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/j9s2rfgD/1798041643952.jpg' },
+        2:  { id: 2,  judul: 'Portofolio Web',  kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/spT8dBcF/1798041669047.jpg' },
+        3:  { id: 3,  judul: 'Cuan dari AI',    kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/RkKmgyW9/1798041630193.jpg' },
+        4:  { id: 4,  judul: 'Cuan dari Lynk',  kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/x8BjFpLV/1798041674037.jpg' },
+        5:  { id: 5,  judul: 'AI Video Cuan',   kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/mVPcXcR3/1798041658581.jpg' },
+        6:  { id: 6,  judul: 'Prompt Web',      kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/39q9Lfyy/1798041647096.jpg' },
+        7:  { id: 7,  judul: 'Cyber Security',  kat: 'Cyber Security',        logo: 'https://i.ibb.co.com/C3M5GS9M/1798041652923.jpg' },
+        8:  { id: 8,  judul: 'Bug Hunter',      kat: 'Cyber Security',        logo: 'https://i.ibb.co.com/ZzkvjZd7/1798042468293.jpg' },
+        9:  { id: 9,  judul: 'Bot WhatsApp',    kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/N6HzRCjs/1798042929064.jpg' },
+        10: { id: 10, judul: 'Bot Discord',     kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/3mTyFN6b/1798043150455.jpg' },
+        11: { id: 11, judul: 'Bot Telegram',    kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/MkXdkGcc/1798042933567.jpg' }
+      };
+
+      let bukuAktif = 0;
+      let hal = [];
+      let n = 0;
+
+      // ---- Animasi Masuk (#intro-overlay) 5 detik + fade-out 0.65s ----
+      const introOverlay = $('intro-overlay');
+      const introCountdown = $('introCountdown');
+      let introClosed = false;
+      let sisaDetik = 5;
+      let introTimer = null;
+      let countdownInterval = null;
+
+      function jalankanAnimasiHome() {
+        const header = document.querySelector('#view-home .rak-header');
+        if (header) {
+          header.classList.remove('anim-header');
+          void header.offsetWidth;
+          header.classList.add('anim-header');
+        }
+        const kartuTerlihat = [...document.querySelectorAll('#gridRak .kartu')].filter(c => !c.hidden);
+        kartuTerlihat.forEach((card, i) => {
+          card.classList.remove('anim-kartu');
+          card.style.setProperty('--d', `${Math.min(i * 45, 450)}ms`);
+          void card.offsetWidth;
+          card.classList.add('anim-kartu');
+        });
+      }
+
+      function tutupIntro() {
+        if (introClosed || !introOverlay) return;
+        introClosed = true;
+        if (introTimer) clearTimeout(introTimer);
+        if (countdownInterval) clearInterval(countdownInterval);
+        introOverlay.classList.add('exit');
+        jalankanAnimasiHome();
+        setTimeout(() => {
+          introOverlay.style.display = 'none';
+        }, 680);
+      }
+
+      if (introOverlay) {
+        introOverlay.addEventListener('click', e => e.stopPropagation());
+      }
+      const skipTop = $('skipIntroBtn');
+      if (skipTop) {
+        skipTop.addEventListener('click', e => {
+          e.stopPropagation();
+          tutupIntro();
+        });
+      }
+      const skipInline = $('skipIntroInlineBtn');
+      if (skipInline) {
+        skipInline.addEventListener('click', e => {
+          e.stopPropagation();
+          tutupIntro();
+        });
+      }
+
+      countdownInterval = setInterval(() => {
+        sisaDetik -= 1;
+        if (introCountdown) {
+          introCountdown.textContent = sisaDetik > 0
+            ? `Masuk otomatis dalam ${sisaDetik} detik`
+            : 'Membuka rak buku...';
+        }
+        if (sisaDetik <= 0) clearInterval(countdownInterval);
+      }, 1000);
+      introTimer = setTimeout(tutupIntro, 5000);
+
+      // ---- Riwayat Baca (localStorage) ----
+      function ambilRiwayat() {
+        try {
+          const raw = localStorage.getItem(KEY_RIWAYAT);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function catatRiwayat(idx) {
+        const info = metaBuku[idx];
+        if (!info) return;
+        try {
+          localStorage.setItem(KEY_TERAKHIR, String(idx));
+          const list = ambilRiwayat().filter(item => item.id !== idx);
+          list.unshift({ id: info.id, judul: info.judul, logo: info.logo, waktu: Date.now() });
+          localStorage.setItem(KEY_RIWAYAT, JSON.stringify(list.slice(0, 20)));
+        } catch (e) {}
+      }
+
+      function formatWaktu(ts) {
+        try {
+          return new Date(ts).toLocaleString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return 'Baru saja';
+        }
+      }
+
+      function renderRiwayat() {
+        const list = ambilRiwayat();
+        const wadah = $('riwayatList');
+        const kosong = $('riwayatKosong');
+        const btnHapus = $('hapusRiwayatBtn');
+        if (!wadah || !kosong || !btnHapus) return;
+        wadah.innerHTML = '';
+
+        if (!list.length) {
+          kosong.hidden = false;
+          btnHapus.hidden = true;
+          return;
+        }
+
+        kosong.hidden = true;
+        btnHapus.hidden = false;
+
+        list.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'riwayat-item';
+          el.innerHTML = `
+            <div class="riwayat-logo">
+              <img src="${item.logo}" alt="${item.judul}" />
+            </div>
+            <div class="riwayat-meta">
+              <h3 class="riwayat-judul">${item.judul}</h3>
+              <p class="riwayat-waktu">Terakhir dibuka: ${formatWaktu(item.waktu)}</p>
+            </div>
+            <button type="button" class="btn-buka-lagi">Buka lagi</button>
+          `;
+          const btnLagi = el.querySelector('.btn-buka-lagi');
+          if (btnLagi) btnLagi.addEventListener('click', () => bukaBuku(item.id));
+          wadah.append(el);
+        });
+      }
+
+      // ---- Navigasi Tab ----
+      function setTab(tab) {
+        Object.entries(views).forEach(([k, el]) => {
+          if (!el) return;
+          const aktif = k === tab;
+          el.classList.toggle('active', aktif);
+          if (aktif) {
+            el.classList.remove('anim-panel');
+            void el.offsetWidth;
+            el.classList.add('anim-panel');
+          }
+        });
+        document.querySelectorAll('#bottom-nav button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        if (tab === 'riwayat') renderRiwayat();
+        if (tab === 'home') jalankanAnimasiHome();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // ---- Pembaca Buku ----
+      function pilih(k) {
+        if (!bukuEls[k]) return false;
+        bukuAktif = k;
+        bukuEls.forEach((b, i) => (b.hidden = i !== k));
+        hal = [...bukuEls[k].querySelectorAll('.hal')];
+        const info = metaBuku[k];
+        if (info) {
+          if ($('readerTitle')) $('readerTitle').textContent = info.judul;
+          if ($('readerSub')) $('readerSub').textContent = info.kat;
+          if ($('readerLogo') && info.logo) $('readerLogo').src = info.logo;
+        }
+        return true;
+      }
+
+      function ke(x) {
+        if (!hal.length) return;
+        n = Math.max(0, Math.min(hal.length - 1, x));
+        hal.forEach((h, i) => h.classList.toggle('active-page', i === n));
+        if ($('no')) $('no').textContent = (n + 1) + ' / ' + hal.length;
+        if ($('mundur')) $('mundur').disabled = n === 0;
+        if ($('maju')) $('maju').disabled = n === hal.length - 1;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function bukaBuku(k) {
+        if (!pilih(k)) return;
+        catatRiwayat(k);
+        setTab('main');
+        ke(1);
+      }
+
+      // Bangun Daftar Isi otomatis dari [data-j]
+      bukuEls.forEach(b => {
+        const wadahIsi = b.querySelector('.isi');
+        if (!wadahIsi) return;
+        let c = 0;
+        [...b.querySelectorAll('.hal')].forEach((s, i) => {
+          if (s.dataset.j) {
+            const t = document.createElement('button');
+            t.type = 'button';
+            t.textContent = ++c + '. ' + s.dataset.j;
+            t.addEventListener('click', () => ke(i));
+            wadahIsi.append(t);
+          }
+        });
+      });
+
+      // Tombol Salin di setiap blok kode (<pre>)
+      document.querySelectorAll('#buku pre').forEach(pre => {
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'salin';
+        btn.textContent = '📋 Salin';
+        btn.addEventListener('click', () => {
+          const teks = pre.textContent;
+          const fallbackCopy = () => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = teks;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch (err) {}
+            btn.textContent = 'Tersalin ✓';
+            setTimeout(() => (btn.textContent = '📋 Salin'), 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(teks).then(() => {
+              btn.textContent = 'Tersalin ✓';
+              setTimeout(() => (btn.textContent = '📋 Salin'), 1600);
+            }, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      // Klik kartu balok buku (pakai closest('[data-b]'))
+      const gridRak = $('gridRak');
+      if (gridRak) {
+        gridRak.addEventListener('click', e => {
+          const card = e.target.closest('[data-b]');
+          if (!card) return;
+          bukaBuku(+card.dataset.b);
+        });
+      }
+
+      // Navigasi Bottom Bar
+      document.querySelectorAll('#bottom-nav [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          if (tab === 'main') {
+            let terakhir = bukuAktif;
+            try {
+              const s = localStorage.getItem(KEY_TERAKHIR);
+              if (s !== null && bukuEls[+s]) terakhir = +s;
+            } catch (e) {}
+            if (pilih(terakhir)) {
+              setTab('main');
+              ke(n === 0 ? 1 : n);
+            }
+          } else {
+            setTab(tab);
+          }
+        });
+      });
+
+      // Kontrol Reader
+      if ($('tutup')) $('tutup').addEventListener('click', () => setTab('home'));
+      if ($('btnDaftarIsi')) $('btnDaftarIsi').addEventListener('click', () => ke(1));
+      if ($('mundur')) $('mundur').addEventListener('click', () => ke(n - 1));
+      if ($('maju')) $('maju').addEventListener('click', () => ke(n + 1));
+
+      // Kontrol Riwayat
+      if ($('hapusRiwayatBtn')) {
+        $('hapusRiwayatBtn').addEventListener('click', () => {
+          try { localStorage.removeItem(KEY_RIWAYAT); } catch (e) {}
+          renderRiwayat();
+        });
+      }
+      if ($('keHomeDariRiwayat')) {
+        $('keHomeDariRiwayat').addEventListener('click', () => setTab('home'));
+      }
+
+      // Keyboard panah kiri/kanan saat di reader
+      window.addEventListener('keydown', e => {
+        if (!views.main || !views.main.classList.contains('active')) return;
+        if (e.key === 'ArrowRight') ke(n + 1);
+        if (e.key === 'ArrowLeft') ke(n - 1);
+      });
+
+      // Filter dropdown berbentuk pil
+      const filterBtn = $('filterBtn');
+      const filterMenu = $('filterMenu');
+      const filterLabel = $('filterLabel');
+      const labelMap = {
+        semua: 'Semua produk',
+        coding: 'Coding + Deploy',
+        ai: 'Cuan dari AI',
+        cyber: 'Cyber Security',
+        bot: 'Bot WA, Discord, Tele'
+      };
+
+      if (filterBtn && filterMenu) {
+        filterBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          const buka = filterMenu.hidden;
+          filterMenu.hidden = !buka;
+          filterBtn.setAttribute('aria-expanded', String(buka));
+        });
+
+        window.addEventListener('click', () => {
+          filterMenu.hidden = true;
+          filterBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        filterMenu.querySelectorAll('[data-f]').forEach(c => {
+          c.addEventListener('click', e => {
+            e.stopPropagation();
+            const kat = c.dataset.f;
+            filterMenu.querySelectorAll('[data-f]').forEach(el => el.setAttribute('aria-pressed', String(el === c)));
+            if (filterLabel) filterLabel.textContent = labelMap[kat] || 'Semua produk';
+            document.querySelectorAll('#gridRak .kartu').forEach(card => {
+              card.hidden = kat !== 'semua' && card.dataset.kat !== kat;
+            });
+            jalankanAnimasiHome();
+            filterMenu.hidden = true;
+            filterBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Inisialisasi awal
+      pilih(0);
+      ke(1);
+      setTab('home');
+    });
+  </script>
+</body>
+</html>
