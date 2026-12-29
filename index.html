@@ -1,0 +1,3444 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RAK BUKU PANDUAN BY FASH</title>
+  <!-- Google Fonts: Fredoka (judul & tombol) & Plus Jakarta Sans (bacaan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6EB;
+      --ink: #111111;
+      --purple: #7C3AED;
+      --paper: #FFFDF7;
+      --white: #FFFFFF;
+      --yellow: #FACC15;
+      --sampul: #10B981;
+      --shadow: 4px 4px 0 #111111;
+      --shadow-lg: 6px 6px 0 #111111;
+      --nav-h: 72px;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#11111118 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font: 600 15px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ================= RESPONSIF & TOUCH-FRIENDLY GLOBAL ================= */
+    button,
+    a.nokos-link-btn,
+    .kartu,
+    .pill-btn,
+    .tool-chip,
+    .cs-mode-btn,
+    .cs-ctrl-btn,
+    .cs-nav-btn,
+    .cs-btn-back,
+    .cs-toc-item,
+    .html-tab-btn,
+    .btn-buka-lagi,
+    .btn-hapus-riwayat,
+    #skipIntroBtn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    button:active:not(:disabled),
+    a.nokos-link-btn:active,
+    .kartu:active,
+    .pill-btn:active,
+    .tool-chip:active,
+    .cs-mode-btn:active,
+    .cs-ctrl-btn:active,
+    .cs-nav-btn:active:not(:disabled),
+    .html-tab-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111 !important;
+    }
+
+    /* ================= VIEW PANELS ================= */
+    .view-panel,
+    .cs-view-panel {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 18px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .view-panel.active,
+    .cs-view-panel.active {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    /* ================= HEADER ================= */
+    .rak-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .rak-kicker {
+      margin: 0 0 2px;
+      font: 700 14px/1.2 "Fredoka", sans-serif;
+      color: var(--purple);
+      letter-spacing: 0.02em;
+    }
+
+    .rak-title {
+      margin: 0;
+      font: 700 clamp(1.7rem, 5.5vw, 2.4rem)/1.08 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .rak-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #27272a;
+    }
+
+    /* ================= FILTER PILLS ================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding: 4px 2px 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      background: #FEF08A;
+    }
+
+    .pill-btn.active {
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .pill-count {
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    /* ================= GRID KARTU BALOK LEGO ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 16px;
+      padding-top: 12px;
+    }
+
+    .kartu {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--sampul);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+
+    .kartu[hidden] {
+      display: none;
+    }
+
+    .studs {
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stud {
+      flex: 1;
+      height: 11px;
+      background: var(--sampul);
+      border: 3px solid var(--ink);
+      border-bottom: none;
+      border-radius: 7px 7px 0 0;
+      position: relative;
+    }
+
+    .stud::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      right: 4px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .kartu:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .kartu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ikon-box {
+      width: 60px;
+      height: 60px;
+      aspect-ratio: 1 / 1;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .ikon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font: 700 10.5px/1.2 "Fredoka", sans-serif;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .kat-chip {
+      align-self: flex-start;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font: 700 10.5px/1.3 "Fredoka", sans-serif;
+      margin-bottom: 7px;
+    }
+
+    .kartu-judul {
+      margin: 0 0 4px;
+      font: 700 clamp(1.05rem, 3.6vw, 1.28rem)/1.18 "Fredoka", sans-serif;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: inline-block;
+    }
+
+    .kartu-desk {
+      margin: 6px 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 10px;
+      padding: 6px 8px;
+      flex: 1;
+    }
+
+    .kartu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2.5px solid var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .hal-badge {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+    }
+
+    .buka-hint {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font: 700 11.5px/1.2 "Fredoka", sans-serif;
+    }
+
+    .rak-footer {
+      text-align: center;
+      padding: 28px 0 8px;
+      font: 700 13.5px/1.4 "Fredoka", sans-serif;
+      color: #3f3f46;
+    }
+
+    /* ================= VIEW MAIN (PEMBACA BUKU) ================= */
+    #view-main {
+      padding: 12px 12px calc(var(--nav-h) + 22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .reader-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: calc(100vh - var(--nav-h) - 36px - env(safe-area-inset-bottom, 0px));
+    }
+
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .reader-book-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reader-book-logo {
+      width: 38px;
+      height: 38px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-cream);
+    }
+
+    .reader-book-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reader-book-title {
+      margin: 0;
+      font: 700 15px/1.15 "Fredoka", sans-serif;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-book-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #52525b;
+    }
+
+    #buku {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .buku {
+      display: contents;
+    }
+
+    .buku[hidden] {
+      display: none;
+    }
+
+    .hal {
+      display: none;
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 36px 20px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hal.active-page {
+      display: block;
+    }
+
+    .hal:not(.sampul)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: var(--sampul);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .hal.sampul {
+      background: var(--sampul);
+      color: var(--ink);
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .hal.sampul.active-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 360px;
+    }
+
+    .hal.sampul p {
+      display: inline-block;
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font: 700 13px/1.3 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hal.sampul h1 {
+      margin: 0 0 12px;
+      font: 700 clamp(1.9rem, 7vw, 3rem)/1.1 "Fredoka", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .hal h2 {
+      font: 700 clamp(1.35rem, 4.5vw, 1.75rem)/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .hal h3 {
+      font: 700 1.05rem/1.25 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin: 18px 0 6px;
+    }
+
+    .hal p, .hal li {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #18181b;
+    }
+
+    .hal ul, .hal ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+
+    .hal li {
+      margin-bottom: 5px;
+    }
+
+    .hal code {
+      background: #FEF08A;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .code-block-wrap {
+      margin: 12px 0 16px;
+    }
+
+    .hal pre {
+      background: #18181B;
+      color: #F4F4F5;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      box-shadow: var(--shadow);
+      margin: 0 0 8px;
+      white-space: pre;
+    }
+
+    .prompt pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    button.salin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .hp-pc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .hp-pc-box {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hp-pc-box.hp { background: #DCFCE7; }
+    .hp-pc-box.pc { background: #DBEAFE; }
+
+    .hp-pc-box h4 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hp-pc-box ol, .hp-pc-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .isi {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .isi button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: 700 14.5px/1.3 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .isi button:hover {
+      background: var(--yellow);
+    }
+
+    .reader-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+    }
+
+    .reader-nav button {
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reader-nav button#tutup {
+      background: var(--white);
+    }
+
+    .reader-nav button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #no {
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      color: var(--ink);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    /* ================= VIEW RIWAYAT & INFO ================= */
+    .panel-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 16px;
+    }
+
+    .panel-card.kuning { background: #FEF08A; }
+    .panel-card.pink { background: #FFE4E6; }
+
+    .panel-card h2 {
+      margin: 0 0 8px;
+      font: 700 1.2rem/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .panel-card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #18181b;
+    }
+
+    .panel-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-hapus-riwayat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EF4444;
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .riwayat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .riwayat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .riwayat-logo {
+      width: 52px;
+      height: 52px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-cream);
+    }
+
+    .riwayat-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .riwayat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .riwayat-judul {
+      margin: 0 0 2px;
+      font: 700 15px/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .riwayat-waktu {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #52525b;
+    }
+
+    .btn-buka-lagi {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--white);
+      border: 3px dashed var(--ink);
+      border-radius: 18px;
+    }
+
+    .empty-state .emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font: 700 1.15rem/1.2 "Fredoka", sans-serif;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #52525b;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-stat {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-stat .angka {
+      font: 700 1.45rem/1 "Fredoka", sans-serif;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .info-stat .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #27272a;
+    }
+
+    /* ================= BOTTOM NAVIGATION BAR ================= */
+    #bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 999;
+      background: var(--bg-cream);
+      border-top: 3px solid var(--ink);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #bottom-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 4px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    #bottom-nav button .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    #bottom-nav button.active[data-tab="home"] { background: #FACC15; color: var(--ink); }
+    #bottom-nav button.active[data-tab="main"] { background: #22C55E; color: var(--ink); }
+    #bottom-nav button.active[data-tab="riwayat"] { background: #3B82F6; color: var(--white); }
+    #bottom-nav button.active[data-tab="info"] { background: #A855F7; color: var(--white); }
+
+    /* ================= SPLASH / INTRO OVERLAY (5 DETIK FULL-SCREEN) ================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      background-color: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 16px max(28px, env(safe-area-inset-bottom, 28px));
+      text-align: center;
+      overflow: hidden;
+      pointer-events: auto;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #intro-overlay.exit {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .intro-hero-full {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      border: none;
+      border-radius: 0;
+      z-index: 0;
+      display: block;
+    }
+
+    .intro-bottom-overlay {
+      position: relative;
+      z-index: 10;
+      width: min(380px, 92vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(250, 246, 235, 0.94);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    #skipIntroBtn {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top, 16px));
+      right: 16px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    #skipIntroBtn:hover {
+      background: var(--white);
+    }
+
+    .intro-progress-wrap {
+      width: 100%;
+      height: 18px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .intro-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FFD600 0%, #7C3AED 100%);
+      border-radius: 999px;
+      animation: progressFill 5s linear forwards;
+    }
+
+    .intro-countdown {
+      margin: 0;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* ================= CYBER SECURITY LIBRARY 30 BAB ================= */
+    .cs-reader-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cs-sidebar {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: sticky;
+      top: 14px;
+      max-height: calc(100vh - var(--nav-h) - 40px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cs-sidebar-top {
+      padding: 14px;
+      border-bottom: 3px solid var(--ink);
+      background: #FEF08A;
+    }
+
+    .cs-btn-back {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .cs-book-title {
+      font: 700 16px/1.15 "Fredoka", sans-serif;
+      color: var(--ink);
+    }
+
+    .cs-book-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #3f3f46;
+      margin: 2px 0 10px;
+    }
+
+    .cs-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cs-mode-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .cs-mode-btn.active {
+      background: var(--ink);
+      color: var(--yellow);
+    }
+
+    .cs-mode-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: #27272a;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .cs-progress-wrap { margin-top: 10px; }
+
+    .cs-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font: 700 11px/1 "Fredoka", sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .cs-progress-track {
+      height: 10px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cs-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #10B981;
+      transition: width 0.2s ease;
+    }
+
+    .cs-search-wrap {
+      padding: 10px 12px;
+      border-bottom: 2.5px solid var(--ink);
+      background: var(--bg-cream);
+    }
+
+    .cs-search-wrap input {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      font: 600 12.5px/1.2 "Plus Jakarta Sans", sans-serif;
+      outline: none;
+    }
+
+    .cs-toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cs-toc-part {
+      font: 700 10.5px/1.2 "Fredoka", sans-serif;
+      color: var(--purple);
+      padding: 8px 6px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cs-toc-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      text-align: left;
+      font: 700 12px/1.25 "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .cs-toc-item:hover {
+      background: var(--bg-cream);
+      border-color: var(--ink);
+    }
+
+    .cs-toc-item.active {
+      background: #10B981;
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .cs-toc-num {
+      font: 700 10.5px/1 "Fredoka", sans-serif;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 2px 5px;
+      flex-shrink: 0;
+    }
+
+    .cs-toc-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cs-toc-bm {
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .cs-main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cs-topbar {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cs-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cs-mobile-menu-btn {
+      display: none;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .cs-crumb {
+      font: 700 14px/1.2 "Fredoka", sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cs-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cs-ctrl-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .cs-ctrl-btn.bookmarked {
+      background: var(--yellow);
+    }
+
+    .cs-article {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-lg);
+      font-size: var(--cs-font-size, 15.5px);
+    }
+
+    .cs-part-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .cs-article h1 {
+      font: 700 clamp(1.35rem, 4vw, 1.9rem)/1.2 "Fredoka", sans-serif;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .cs-mode-pill {
+      display: inline-block;
+      margin-left: 8px;
+      font: 700 10.5px/1 "Fredoka", sans-serif;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #F97316;
+      color: var(--white);
+      vertical-align: middle;
+    }
+
+    .cs-mode-pill.is-inti {
+      background: #10B981;
+      color: var(--ink);
+    }
+
+    .cs-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font: 700 11.5px/1.2 "Fredoka", sans-serif;
+      color: #52525b;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .cs-visual-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .cs-visual-head {
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 7px 12px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cs-canvas-wrap {
+      padding: 10px;
+      background: #141414;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .cs-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: 2px solid #2A2A2A;
+      border-radius: 8px;
+    }
+
+    .cs-analogy {
+      padding: 12px 14px;
+      background: #FEF08A;
+      color: var(--ink);
+      font-size: 0.92em;
+    }
+
+    .cs-analogy strong.lbl {
+      display: block;
+      font: 700 11.5px/1.2 "Fredoka", sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .cs-article h2 {
+      font: 700 1.2em/1.25 "Fredoka", sans-serif;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--ink);
+    }
+
+    .cs-article p { margin: 0 0 12px; }
+    .cs-article ul, .cs-article ol { margin: 8px 0 14px; padding-left: 20px; }
+    .cs-article li { margin-bottom: 5px; }
+    .cs-article code {
+      background: #FEF08A;
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+
+    .cs-article .callout {
+      background: #DBEAFE;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .cs-article .callout.warn { background: #FEE2E2; }
+    .cs-article .callout.tip { background: #DCFCE7; }
+
+    .cs-article .callout-title {
+      font: 700 12px/1.2 "Fredoka", sans-serif;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .cs-article .inti-card {
+      background: #DCFCE7;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .cs-article .inti-card h3 {
+      margin: 0 0 8px;
+      font: 700 13.5px/1.2 "Fredoka", sans-serif;
+    }
+
+    .cs-article .code-wrap {
+      margin: 12px 0 16px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #18181B;
+    }
+
+    .cs-article .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #27272A;
+      color: #F4F4F5;
+      font: 700 11.5px/1 "Fredoka", sans-serif;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .cs-article .btn-copy {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font: 700 11px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+    }
+
+    .cs-article pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: #F4F4F5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      line-height: 1.5;
+    }
+
+    .cs-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cs-nav-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cs-nav-btn.next { text-align: right; }
+    .cs-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cs-nav-btn small { font: 700 11px/1 "Fredoka", sans-serif; color: var(--purple); }
+    .cs-nav-btn strong { font: 700 13px/1.2 "Fredoka", sans-serif; }
+
+    .cs-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 110;
+    }
+    .cs-backdrop.open { display: block; }
+
+    /* ================= TOOLS KEAMANAN ================= */
+    .tool-box {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 16px;
+    }
+
+    .tool-label {
+      display: block;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-input,
+    .tool-textarea {
+      flex: 1;
+      min-width: 210px;
+      padding: 11px 13px;
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      font: 600 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      outline: none;
+    }
+
+    .tool-textarea {
+      width: 100%;
+      min-height: 200px;
+      resize: vertical;
+    }
+
+    .tool-btn-primary {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font: 700 13.5px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .tool-btn-sec {
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 7px;
+      margin-top: 10px;
+      padding-bottom: 4px;
+      align-items: center;
+    }
+
+    .tool-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tool-chip {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: 700 11.5px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+    }
+
+    .tool-chip:hover,
+    .tool-chip.active {
+      background: var(--yellow);
+    }
+
+    .tool-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #DCFCE7;
+      font: 700 12.5px/1.3 "Fredoka", sans-serif;
+      display: none;
+    }
+
+    .tool-status.show { display: block; }
+    .tool-status.err { background: #FEE2E2; }
+
+    .url-verdict-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .url-score-box {
+      background: var(--bg-cream);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .url-score-num { font: 700 2.4rem/1 "Fredoka", sans-serif; }
+
+    .url-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #10B981;
+      color: var(--ink);
+      font: 700 12px/1 "Fredoka", sans-serif;
+    }
+
+    .url-badge.warn { background: #FACC15; }
+    .url-badge.danger { background: #EF4444; color: var(--white); }
+
+    .url-meter {
+      height: 14px;
+      background: var(--bg-cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .url-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #10B981;
+      transition: width 0.25s ease;
+    }
+
+    .url-parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .url-part-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: break-all;
+    }
+
+    .url-part-card small {
+      display: block;
+      font: 700 10px/1 "Fredoka", sans-serif;
+      color: var(--purple);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .url-flag-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .url-flag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #DCFCE7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .url-flag-item.warn { background: #FEF08A; }
+    .url-flag-item.danger { background: #FEE2E2; }
+
+    .url-flag-tag {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font: 700 10.5px/1 "Fredoka", sans-serif;
+      white-space: nowrap;
+    }
+
+    .html-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .html-tab-btn {
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 9px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+    }
+
+    .html-tab-btn.active {
+      background: #0D9488;
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tool-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tool-stat-pill {
+      background: var(--bg-cream);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font: 700 11.5px/1 "Fredoka", sans-serif;
+    }
+
+    .tag-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag-stat-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .tag-stat-box strong {
+      display: block;
+      font: 700 1.4rem/1 "Fredoka", sans-serif;
+    }
+
+    .tag-stat-box span {
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+    }
+
+    .sandbox-frame {
+      width: 100%;
+      min-height: 260px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .nokos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .nokos-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nokos-card h3 {
+      margin: 0 0 6px;
+      font: 700 16px/1.2 "Fredoka", sans-serif;
+    }
+
+    .nokos-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .nokos-tag {
+      font: 700 10.5px/1 "Fredoka", sans-serif;
+      padding: 3px 8px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg-cream);
+    }
+
+    .nokos-tag.is-id {
+      background: #4F46E5;
+      color: var(--white);
+    }
+
+    .nokos-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .nokos-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nokos-link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .cs-toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom, 0px));
+      right: 16px;
+      z-index: 2000;
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2.5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 4px 4px 0 var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cs-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 820px) {
+      .cs-reader-shell {
+        grid-template-columns: 1fr;
+      }
+      .cs-sidebar {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        bottom: calc(var(--nav-h) + 12px);
+        width: min(300px, 86vw);
+        max-height: none;
+        z-index: 120;
+        transform: translateX(-115%);
+        transition: transform 0.22s ease;
+      }
+      .cs-sidebar.open {
+        transform: translateX(0);
+      }
+      .cs-mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hp-pc-grid { grid-template-columns: 1fr; }
+      .url-verdict-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .grid { gap: 22px 10px; }
+      .kartu { padding: 11px; }
+      .ikon-box { width: 50px; height: 50px; font-size: 24px; }
+      .badge { font-size: 9.5px; padding: 2px 7px; }
+      .reader-nav { gap: 6px; padding: 6px 8px; }
+      .reader-nav button { font-size: 12px; padding: 8px 10px; }
+      #no { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== SPLASH / INTRO OVERLAY (5 DETIK FULL-SCREEN) ==================== -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Membuka Rak Buku Panduan by Fash">
+    <img class="intro-hero-full" src="https://i.ibb.co.com/xS474JG8/20261229164810496.jpg" alt="Rak Buku Panduan by Fash" onerror="this.src='https://placehold.co/1080x1920/FACC15/111111?text=RAK+BUKU+FASH'" />
+    <button id="skipIntroBtn" type="button">Lewati →</button>
+    <div class="intro-bottom-overlay">
+      <div class="intro-progress-wrap" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <p id="introCountdown" class="intro-countdown" aria-live="polite">Masuk otomatis dalam 5 detik</p>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 1: HOME (RAK BUKU) ==================== -->
+  <section id="view-home" class="view-panel active" aria-label="Halaman Rak Buku">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Rak buku digital</p>
+          <h1 class="rak-title">RAK BUKU PANDUAN BY FASH</h1>
+          <p class="rak-sub">Tekan balok untuk melihat detail &amp; baca langsung tanpa keranjang beli.</p>
+        </div>
+      </header>
+
+      <!-- Filter Kategori Berbentuk Pil (Scroll Horizontal Mulus di HP) -->
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter kategori">
+        <button type="button" class="pill-btn active" data-f="semua">Semua buku <span class="pill-count">17</span></button>
+        <button type="button" class="pill-btn" data-f="coding">Coding + Deploy <span class="pill-count">5</span></button>
+        <button type="button" class="pill-btn" data-f="ai">Cuan dari AI <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="cyber">Cyber Security <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="bot">Bot WA, Discord, Tele <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="tools">Tools Keamanan <span class="pill-count">3</span></button>
+      </div>
+
+      <!-- Grid Kartu Balok LEGO -->
+      <div class="grid" id="gridRak">
+        <!-- 1. Panduan Ngoding -->
+        <button type="button" class="kartu" data-b="0" data-kat="coding" style="--sampul:#10B981">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg" alt="Panduan Ngoding" onerror="this.src='https://placehold.co/120x120/10B981/FFFFFF?text=CODE'" /></div>
+            <span class="badge">👑 Buku utama</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Ngoding</h2>
+          <p class="kartu-desk">HTML, CSS, JavaScript, sampai jadi aplikasi.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">16 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 2. Panduan Deploy -->
+        <button type="button" class="kartu" data-b="1" data-kat="coding" style="--sampul:#3B82F6">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/j9s2rfgD/1798041643952.jpg" alt="Panduan Deploy" onerror="this.src='https://placehold.co/120x120/3B82F6/FFFFFF?text=DEP'" /></div>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Deploy</h2>
+          <p class="kartu-desk">Online-kan web dan bot buatanmu dari HP/PC.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">10 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 3. Portofolio Web -->
+        <button type="button" class="kartu" data-b="2" data-kat="coding" style="--sampul:#EC4899">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/spT8dBcF/1798041669047.jpg" alt="Portofolio Web" onerror="this.src='https://placehold.co/120x120/EC4899/FFFFFF?text=WEB'" /></div>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Portofolio Web</h2>
+          <p class="kartu-desk">Bangun web tentang dirimu sendiri.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 4. Prompt Web -->
+        <button type="button" class="kartu" data-b="6" data-kat="coding" style="--sampul:#84CC16">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/39q9Lfyy/1798041647096.jpg" alt="Prompt Web" onerror="this.src='https://placehold.co/120x120/84CC16/111111?text=AI'" /></div>
+            <span class="badge">✨ Baru</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Prompt Web</h2>
+          <p class="kartu-desk">Prompt portofolio, CBT, landing page, warung, kasir.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">11 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 5. Domain Free 1 Tahun -->
+        <div class="kartu" data-kat="coding" style="--sampul:#14B8A6; cursor:default;">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box">🌐</div>
+            <span class="badge">🎁 Gratis 1 Thn</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Domain Free 1 Tahun</h2>
+          <p class="kartu-desk">Domain free 1 tahun.</p>
+          <div class="kartu-foot">
+            <a class="nokos-link-btn" href="https://localhost.cc/invite/qjipm" target="_blank" rel="noopener noreferrer">Buka Link ↗</a>
+            <button type="button" class="tool-btn-sec" data-copy-domain="https://localhost.cc/invite/qjipm">Salin Link</button>
+          </div>
+        </div>
+
+        <!-- 6. Cuan dari AI -->
+        <button type="button" class="kartu" data-b="3" data-kat="ai" style="--sampul:#F59E0B">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/RkKmgyW9/1798041630193.jpg" alt="Cuan dari AI" onerror="this.src='https://placehold.co/120x120/F59E0B/111111?text=AI'" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Cuan dari AI</h2>
+          <p class="kartu-desk">Jual jasa, produk digital, dan konten secara jujur.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">9 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 7. Cuan dari Lynk -->
+        <button type="button" class="kartu" data-b="4" data-kat="ai" style="--sampul:#06B6D4">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/x8BjFpLV/1798041674037.jpg" alt="Cuan dari Lynk" onerror="this.src='https://placehold.co/120x120/06B6D4/FFFFFF?text=LYNK'" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Cuan dari Lynk</h2>
+          <p class="kartu-desk">Jualan e-book, template, dan source code di Lynk.id.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 8. AI Video Cuan -->
+        <button type="button" class="kartu" data-b="5" data-kat="ai" style="--sampul:#A855F7">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/mVPcXcR3/1798041658581.jpg" alt="AI Video Cuan" onerror="this.src='https://placehold.co/120x120/A855F7/FFFFFF?text=VID'" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">AI Video Cuan</h2>
+          <p class="kartu-desk">Dari naskah 30 detik sampai upload &amp; monetisasi.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 9. Cyber Security (Buku Ringkas) -->
+        <button type="button" class="kartu" data-b="7" data-kat="cyber" style="--sampul:#EF4444">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/C3M5GS9M/1798041652923.jpg" alt="Cyber Security" onerror="this.src='https://placehold.co/120x120/EF4444/FFFFFF?text=SEC'" /></div>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Cyber Security</h2>
+          <p class="kartu-desk">Amankan akun Google, Facebook, file, dan data.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">11 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 10. Bug Hunter -->
+        <button type="button" class="kartu" data-b="8" data-kat="cyber" style="--sampul:#F97316">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/ZzkvjZd7/1798042468293.jpg" alt="Bug Hunter" onerror="this.src='https://placehold.co/120x120/F97316/FFFFFF?text=BUG'" /></div>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Bug Hunter</h2>
+          <p class="kartu-desk">Panduan etis bug bounty dari recon sampai laporan.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">8 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 11. Cyber Security Library (30 Bab Dual-Mode) -->
+        <button type="button" class="kartu" data-special="cslib" data-kat="cyber" style="--sampul:#7C3AED">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/sv5VfmWG/20261229164830039.jpg" alt="Cyber Security Library" onerror="this.src='https://placehold.co/120x120/7C3AED/FFFFFF?text=CS+LIB'" /></div>
+            <span class="badge">🔥 30 BAB</span>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Cyber Security Library</h2>
+          <p class="kartu-desk">Reader 30 Bab • Dual-Mode LENGKAP/INTI, Canvas 2x DPI, Analogi, Search &amp; Bookmark.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">30 Bab</span>
+            <span class="buka-hint">Buka Library →</span>
+          </div>
+        </button>
+
+        <!-- 12. Bot WhatsApp -->
+        <button type="button" class="kartu" data-b="9" data-kat="bot" style="--sampul:#22C55E">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/N6HzRCjs/1798042929064.jpg" alt="Bot WhatsApp" onerror="this.src='https://placehold.co/120x120/22C55E/FFFFFF?text=WA'" /></div>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot WhatsApp</h2>
+          <p class="kartu-desk">Node.js &amp; Baileys dari HP (Termux) atau PC.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 13. Bot Discord -->
+        <button type="button" class="kartu" data-b="10" data-kat="bot" style="--sampul:#6366F1">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/3mTyFN6b/1798043150455.jpg" alt="Bot Discord" onerror="this.src='https://placehold.co/120x120/6366F1/FFFFFF?text=DC'" /></div>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot Discord</h2>
+          <p class="kartu-desk">Developer Portal, discord.js, sampai online 24 jam.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 14. Bot Telegram -->
+        <button type="button" class="kartu" data-b="11" data-kat="bot" style="--sampul:#0EA5E9">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/MkXdkGcc/1798042933567.jpg" alt="Bot Telegram" onerror="this.src='https://placehold.co/120x120/0EA5E9/FFFFFF?text=TG'" /></div>
+          </div>
+          <span class="kat-chip">Bot WA, Discord, Tele</span>
+          <h2 class="kartu-judul">Bot Telegram</h2>
+          <p class="kartu-desk">BotFather &amp; kode dasar Python maupun Node.js.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">7 hal</span>
+            <span class="buka-hint">Buka buku →</span>
+          </div>
+        </button>
+
+        <!-- 15. Tool 01: Cek Link Aman -->
+        <button type="button" class="kartu" data-special="urltool" data-kat="tools" style="--sampul:#EA580C">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/chDqzt6q/20261229165031235.jpg" alt="Cek Link Aman" onerror="this.src='https://placehold.co/120x120/EA580C/FFFFFF?text=URL'" /></div>
+            <span class="badge">TOOL 01</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Cek Link Aman</h2>
+          <p class="kartu-desk">Analisis heuristik phishing offline &amp; skor risiko 0–100.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">Offline</span>
+            <span class="buka-hint">Buka Tool →</span>
+          </div>
+        </button>
+
+        <!-- 16. Tool 02: Tarik HTML -->
+        <button type="button" class="kartu" data-special="htmltool" data-kat="tools" style="--sampul:#0D9488">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/7FRBGLD/20261229165008783.jpg" alt="Tarik HTML" onerror="this.src='https://placehold.co/120x120/0D9488/FFFFFF?text=HTML'" /></div>
+            <span class="badge">TOOL 02</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Tarik HTML</h2>
+          <p class="kartu-desk">Tarik URL, Paste Manual, inspeksi tag &amp; preview sandbox.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">Sandbox</span>
+            <span class="buka-hint">Buka Tool →</span>
+          </div>
+        </button>
+
+        <!-- 17. Tool 03: Nokos & Temp SMS -->
+        <button type="button" class="kartu" data-special="nokostool" data-kat="tools" style="--sampul:#4F46E5">
+          <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box"><img src="https://i.ibb.co.com/dw3D0T2g/20261229165048523.jpg" alt="Nokos &amp; Temp SMS" onerror="this.src='https://placehold.co/120x120/4F46E5/FFFFFF?text=SMS'" /></div>
+            <span class="badge">TOOL 03</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Nokos &amp; Temp SMS</h2>
+          <p class="kartu-desk">Direktori nomor virtual publik (+62 &amp; global).</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">Direktori</span>
+            <span class="buka-hint">Buka Tool →</span>
+          </div>
+        </button>
+      </div>
+
+      <footer class="rak-footer">
+        RAK BUKU PANDUAN BY FASH • by fashnotdeveloper
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MAIN (PEMBACA BUKU) ==================== -->
+  <section id="view-main" class="view-panel" aria-label="Pembaca Buku">
+    <div class="reader-wrap">
+      <div class="reader-topbar">
+        <div class="reader-book-info">
+          <div class="reader-book-logo"><img id="readerLogo" src="https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg" alt="Logo Buku" /></div>
+          <div style="min-width:0;">
+            <h2 class="reader-book-title" id="readerTitle">Panduan Ngoding</h2>
+            <p class="reader-book-sub" id="readerSub">Coding + Deploy</p>
+          </div>
+        </div>
+        <button type="button" class="btn-buka-lagi" id="btnDaftarIsi">Daftar Isi</button>
+      </div>
+
+      <main id="buku">
+        <!-- BUKU 0: Panduan Ngoding -->
+        <div class="buku" style="--sampul:#10B981">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Ngoding</h1><p>HTML, CSS, JavaScript, dan Aplikasi</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Persiapan (HP &amp; PC)">
+            <h2>Bab 1. Persiapan</h2>
+            <p>HTML, CSS, dan JavaScript adalah tiga dasar web. <b>HTML</b> rangka rumah, <b>CSS</b> cat dan dekorasi, <b>JavaScript</b> listrik yang membuatnya bekerja.</p>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp">
+                <h4>📱 Dari HP</h4>
+                <ol>
+                  <li>Instal editor <b>Acode</b> (Android) atau <b>Spck Editor</b>.</li>
+                  <li>Buat satu folder proyek bernama <code>belajar-web</code>.</li>
+                  <li>Klik tombol <b>Play / Preview</b> di editor untuk melihat hasil di Chrome.</li>
+                </ol>
+              </div>
+              <div class="hp-pc-box pc">
+                <h4>💻 Dari PC</h4>
+                <ol>
+                  <li>Instal <b>VS Code</b> dari <code>code.visualstudio.com</code>.</li>
+                  <li>Buat folder <code>belajar-web</code> lalu buka di VS Code.</li>
+                  <li>Gunakan ekstensi <b>Live Server</b> atau buka <code>index.html</code> di Chrome/Edge.</li>
+                </ol>
+              </div>
+            </div>
+            <pre>belajar-web/
+  index.html
+  style.css
+  script.js</pre>
+            <p>Setiap mengubah kode, simpan lalu muat ulang browser.</p>
+          </section>
+          <section class="hal" data-j="HTML: kerangka halaman">
+            <h2>Bab 2. HTML</h2>
+            <h3>Struktur dasar</h3>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Halaman Pertamaku&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Halo, dunia!&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            <p><code>head</code> berisi informasi halaman, <code>body</code> berisi yang terlihat.</p>
+          </section>
+          <section class="hal" data-j="CSS: tampilan">
+            <h2>Bab 3. CSS</h2>
+            <pre>* { box-sizing: border-box; }
+.kartu {
+  padding: 20px;
+  border: 2px solid #111;
+  border-radius: 12px;
+  background: white;
+}</pre>
+          </section>
+          <section class="hal" data-j="JavaScript: logika">
+            <h2>Bab 4. JavaScript</h2>
+            <pre>const nama = "Budi";
+console.log(`Halo ${nama}`);
+const kali = (a, b) =&gt; a * b;</pre>
+          </section>
+          <section class="hal" data-j="Proyek catatan tugas">
+            <h2>Bab 5. Proyek Catatan Tugas</h2>
+            <p>Gunakan <code>localStorage</code> agar data tidak hilang saat halaman dimuat ulang.</p>
+            <pre>let tugas = JSON.parse(localStorage.getItem("tugas")) || [];
+function simpan() {
+  localStorage.setItem("tugas", JSON.stringify(tugas));
+}</pre>
+          </section>
+          <section class="hal" data-j="Deploy &amp; Langkah Akhir">
+            <h2>Bab 6. Online-kan Proyek</h2>
+            <pre>git init
+git add .
+git commit -m "Versi pertama"
+git branch -M main
+git remote add origin URL_REPOSITORI
+git push -u origin main</pre>
+            <p>Selamat berkarya! — <b>fashnotdeveloper</b></p>
+          </section>
+        </div>
+
+        <!-- BUKU 1: Panduan Deploy -->
+        <div class="buku" hidden style="--sampul:#3B82F6">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Panduan Deploy</h1><p>Dari komputermu sampai online</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Git dan GitHub (HP &amp; PC)">
+            <h2>Bab 1. Git dan GitHub</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ol><li>Upload file di GitHub lewat Chrome atau gunakan Termux: <code>pkg install git</code>.</li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Buka Terminal / Git Bash di dalam folder proyek.</li></ol></div>
+            </div>
+            <pre>git init
+git add .
+git commit -m "Versi pertama"
+git push -u origin main</pre>
+          </section>
+          <section class="hal" data-j="Vercel &amp; Netlify">
+            <h2>Bab 2. Vercel dan Netlify</h2>
+            <pre>npm i -g vercel
+vercel
+vercel --prod</pre>
+          </section>
+          <section class="hal" data-j="Bot di VPS">
+            <h2>Bab 3. Bot di VPS</h2>
+            <pre>ssh user@IP_VPS
+git clone URL_REPOSITORI bot
+cd bot
+npm install -g pm2
+pm2 start index.js --name bot</pre>
+          </section>
+        </div>
+
+        <!-- BUKU 2: Portofolio Web -->
+        <div class="buku" hidden style="--sampul:#EC4899">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Portofolio Web</h1><p>Bangun web tentang dirimu</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Rencana Portofolio"><h2>Bab 1. Rencana</h2><p>Siapkan nama, perkenalan singkat, daftar keahlian, 3 proyek terbaik, dan kontak aktif.</p></section>
+          <section class="hal" data-j="Template HTML"><h2>Bab 2. Template HTML</h2><pre>&lt;header&gt;&lt;strong&gt;fashnotdeveloper&lt;/strong&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;h1&gt;Halo, saya fashnotdeveloper&lt;/h1&gt;
+  &lt;p&gt;Saya membuat web dan aplikasi.&lt;/p&gt;
+&lt;/main&gt;</pre></section>
+        </div>
+
+        <!-- BUKU 3: Cuan dari AI -->
+        <div class="buku" hidden style="--sampul:#F59E0B">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari AI</h1><p>Menghasilkan uang secara jujur</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Jual Jasa &amp; Produk"><h2>Bab 1. Jual Jasa &amp; Produk</h2><ul><li>Web landing page UMKM</li><li>Bot Telegram/WA resmi</li><li>Template web &amp; e-book panduan</li></ul></section>
+          <section class="hal" data-j="Menghitung Harga"><h2>Bab 2. Harga</h2><p>Rumus sederhana: <b>jam kerja × tarif per jam + biaya alat</b>.</p></section>
+        </div>
+
+        <!-- BUKU 4: Cuan dari Lynk -->
+        <div class="buku" hidden style="--sampul:#06B6D4">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan Cuan dari Lynk</h1><p>Jualan produk digital</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Upload Produk di Lynk.id"><h2>Bab 1. Upload Produk</h2><p>Login ke <code>lynk.id</code> → Dashboard → <b>Add New Block</b> → <b>Digital Product</b> → isi detail, harga, dan file akses.</p></section>
+        </div>
+
+        <!-- BUKU 5: AI Video Cuan -->
+        <div class="buku" hidden style="--sampul:#A855F7">
+          <section class="hal sampul"><p>Edisi 2026</p><div><h1>Buku Panduan AI Video Cuan</h1><p>Dari naskah sampai cuan</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Produksi (HP &amp; PC)">
+            <h2>Bab 1. Produksi Video</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP</h4><ul><li>Rekam layar bawaan, edit di <b>CapCut</b>.</li></ul></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ul><li>Rekam pakai <b>OBS Studio</b>, edit di <b>CapCut Desktop</b>.</li></ul></div>
+            </div>
+            <p>Gunakan format vertikal <b>9:16</b> (1080×1920) untuk TikTok, Reels, dan Shorts.</p>
+          </section>
+        </div>
+
+        <!-- BUKU 6: Prompt Web -->
+        <div class="buku prompt" hidden style="--sampul:#84CC16">
+          <section class="hal sampul"><p>Edisi Terbatas</p><div><h1>Buku Prompt Web</h1><p>HTML, CSS, app.js</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Template Prompt Umum"><h2>Bab 1. Cara Pakai</h2><pre>Buat [jenis web] untuk [pengguna].
+Pisahkan menjadi index.html, style.css, app.js.
+Bahasa Indonesia, mobile-first, tanpa framework.
+Fitur: [daftar fitur]. Berikan kode lengkap.</pre></section>
+          <section class="hal" data-j="Prompt CBT &amp; Kasir"><h2>Bab 2. CBT &amp; Kasir</h2><pre>Buat aplikasi latihan CBT mobile-first lengkap dengan timer, acak soal, navigasi nomor, dan penyimpanan localStorage.</pre></section>
+        </div>
+
+        <!-- BUKU 7: Cyber Security -->
+        <div class="buku" hidden style="--sampul:#EF4444">
+          <section class="hal sampul"><p>Limited Edition</p><div><h1>Buku Panduan Cyber Security</h1><p>Amankan akun, aplikasi, file, dan data</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Dasar Keamanan Akun"><h2>Bab 1. Dasar Keamanan</h2><ul><li>Gunakan password panjang (12+ karakter) &amp; unik.</li><li>Aktifkan Passkey &amp; 2FA dengan autentikator.</li><li>Jangan bagikan OTP kepada siapa pun.</li></ul></section>
+          <section class="hal" data-j="Cek File &amp; Hash (HP &amp; PC)">
+            <h2>Bab 2. Cek File &amp; Hash</h2>
+            <pre>certutil -hashfile namafile SHA256   # Windows
+sha256sum namafile                  # Linux / Termux HP</pre>
+          </section>
+        </div>
+
+        <!-- BUKU 8: Bug Hunter -->
+        <div class="buku prompt" hidden style="--sampul:#F97316">
+          <section class="hal sampul"><p>✨ Baru • Etis</p><div><h1>Buku Panduan Bug Hunter</h1><p>Legal, aman, dan bertanggung jawab</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Aturan Main &amp; Scope"><h2>Bab 1. Aturan Main</h2><p>Hanya uji target yang memiliki izin tertulis atau program bug bounty resmi (<i>in-scope</i>).</p></section>
+          <section class="hal" data-j="Template Laporan Bug"><h2>Bab 2. Template Laporan</h2><pre>Judul: [Jenis Bug] pada [Fitur/Endpoint]
+Severity: [Low / Medium / High / Critical]
+Langkah Reproduksi:
+1. Login sebagai akun uji.
+2. Buka [URL/Endpoint].</pre></section>
+        </div>
+
+        <!-- BUKU 9: Bot WhatsApp -->
+        <div class="buku prompt" hidden style="--sampul:#22C55E">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot WhatsApp</h1><p>Node.js &amp; Baileys dari HP/PC</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Instalasi (HP &amp; PC)">
+            <h2>Bab 1. Instalasi Node.js</h2>
+            <div class="hp-pc-grid">
+              <div class="hp-pc-box hp"><h4>📱 Dari HP (Termux)</h4><ol><li><code>pkg install nodejs git -y</code></li></ol></div>
+              <div class="hp-pc-box pc"><h4>💻 Dari PC</h4><ol><li>Instal Node.js LTS dari <code>nodejs.org</code>.</li></ol></div>
+            </div>
+            <pre>mkdir bot-wa &amp;&amp; cd bot-wa
+npm init -y
+npm install @whiskeysockets/baileys pino</pre>
+          </section>
+        </div>
+
+        <!-- BUKU 10: Bot Discord -->
+        <div class="buku prompt" hidden style="--sampul:#6366F1">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot Discord</h1><p>Developer Portal sampai online 24 jam</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="Instalasi discord.js">
+            <h2>Bab 1. Instalasi discord.js</h2>
+            <pre>mkdir bot-discord &amp;&amp; cd bot-discord
+npm init -y
+npm install discord.js dotenv</pre>
+          </section>
+        </div>
+
+        <!-- BUKU 11: Bot Telegram -->
+        <div class="buku prompt" hidden style="--sampul:#0EA5E9">
+          <section class="hal sampul"><p>✨ Baru</p><div><h1>Buku Panduan Bot Telegram</h1><p>BotFather &amp; Python / Node.js</p></div><p>by fashnotdeveloper</p></section>
+          <section class="hal"><h2>Daftar Isi</h2><div class="isi"></div></section>
+          <section class="hal" data-j="BotFather &amp; Python">
+            <h2>Bab 1. Buat Bot di @BotFather</h2>
+            <p>Kirim <code>/newbot</code> ke <b>@BotFather</b> lalu simpan token.</p>
+            <pre>pip install python-telegram-bot</pre>
+          </section>
+        </div>
+      </main>
+
+      <!-- Navigasi Halaman Reader -->
+      <div class="reader-nav" aria-label="Navigasi halaman buku">
+        <button id="tutup" type="button">← Rak</button>
+        <button id="mundur" type="button">Sebelumnya</button>
+        <span id="no" aria-live="polite">1 / 1</span>
+        <button id="maju" type="button">Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RIWAYAT ==================== -->
+  <section id="view-riwayat" class="view-panel" aria-label="Riwayat Baca">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Catatan baca</p>
+          <h1 class="rak-title">Riwayat Baca</h1>
+          <p class="rak-sub">Buku yang terakhir kamu buka tersimpan otomatis di perangkat ini.</p>
+        </div>
+        <button id="hapusRiwayatBtn" type="button" class="btn-hapus-riwayat" hidden>🗑️ Hapus riwayat</button>
+      </header>
+
+      <div id="riwayatList" class="riwayat-list"></div>
+
+      <div id="riwayatKosong" class="empty-state">
+        <div class="emoji">📚</div>
+        <h3>Belum ada riwayat baca</h3>
+        <p>Tekan salah satu balok buku di tab Home untuk mulai membaca.</p>
+        <button type="button" class="btn-buka-lagi" id="keHomeDariRiwayat">Ke halaman Home →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: INFO ==================== -->
+  <section id="view-info" class="view-panel" aria-label="Informasi Aplikasi">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Tentang aplikasi</p>
+          <h1 class="rak-title">Info Rak Buku</h1>
+          <p class="rak-sub">Ringkasan koleksi buku, library 30 bab, dan tools keamanan.</p>
+        </div>
+      </header>
+
+      <div class="panel-card kuning">
+        <h2>RAK BUKU PANDUAN BY FASH</h2>
+        <p>Kumpulan <b>12+ buku panduan praktis</b>, <b>Cyber Security Library 30 Bab (Dual-Mode)</b>, <b>Domain Free 1 Tahun</b>, serta <b>3 Tools Keamanan Interaktif</b> bergaya Neo-Brutalism LEGO.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-stat" style="background:#DCFCE7">
+          <div class="angka">4 Buku + 1</div>
+          <div class="label">Coding, Deploy &amp; Domain Free</div>
+        </div>
+        <div class="info-stat" style="background:#FEF08A">
+          <div class="angka">3 Buku</div>
+          <div class="label">Cuan dari AI</div>
+        </div>
+        <div class="info-stat" style="background:#FFE4E6">
+          <div class="angka">2 Buku + 30 Bab</div>
+          <div class="label">Cyber Security Library</div>
+        </div>
+        <div class="info-stat" style="background:#DBEAFE">
+          <div class="angka">3 Buku + 3 Tools</div>
+          <div class="label">Bot &amp; Tools Keamanan</div>
+        </div>
+      </div>
+
+      <div class="panel-card pink">
+        <h2>Kredit</h2>
+        <p>Disusun &amp; dirancang <b>by fashnotdeveloper</b>.</p>
+        <p>Gunakan seluruh panduan coding, bot, dan keamanan siber secara bijak, legal, dan bertanggung jawab.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW SPECIAL: CYBER SECURITY LIBRARY 30 BAB ==================== -->
+  <section id="view-cslib" class="cs-view-panel" aria-label="Cyber Security Library 30 Bab">
+    <div class="cs-backdrop" id="cs-backdrop"></div>
+    <div class="cs-reader-shell">
+      <aside class="cs-sidebar" id="cs-sidebar" aria-label="Daftar Isi 30 Bab">
+        <div class="cs-sidebar-top">
+          <button type="button" class="cs-btn-back" id="cs-back-shelf">← Kembali ke Rak</button>
+          <div class="cs-book-title">CYBER SECURITY LIBRARY</div>
+          <div class="cs-book-sub">30 BAB • DUAL MODE EDITION</div>
+          <div class="cs-mode-tabs">
+            <button type="button" class="cs-mode-btn active" id="cs-tab-lengkap">LENGKAP</button>
+            <button type="button" class="cs-mode-btn" id="cs-tab-inti">INTI</button>
+          </div>
+          <div class="cs-mode-note" id="cs-mode-note">Menampilkan ilustrasi, analogi, materi lengkap &amp; kode.</div>
+          <div class="cs-progress-wrap">
+            <div class="cs-progress-label">
+              <span>PROGRES</span>
+              <span id="cs-progress-text">1 / 30</span>
+            </div>
+            <div class="cs-progress-track">
+              <div class="cs-progress-fill" id="cs-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cs-search-wrap">
+          <input type="text" id="cs-toc-search" placeholder="Cari bab atau kata kunci..." />
+        </div>
+        <div class="cs-toc-list" id="cs-toc-list"></div>
+      </aside>
+
+      <div class="cs-main">
+        <div class="cs-topbar">
+          <div class="cs-topbar-left">
+            <button type="button" class="cs-mobile-menu-btn" id="cs-mobile-menu">☰ BAB</button>
+            <div class="cs-crumb" id="cs-crumb">Bab 1</div>
+          </div>
+          <div class="cs-controls">
+            <button type="button" class="cs-ctrl-btn" id="cs-font-dec" title="Perkecil Teks">A-</button>
+            <button type="button" class="cs-ctrl-btn" id="cs-font-inc" title="Perbesar Teks">A+</button>
+            <button type="button" class="cs-ctrl-btn" id="cs-bookmark" title="Simpan Bookmark">★</button>
+          </div>
+        </div>
+        <article class="cs-article" id="cs-article"></article>
+        <div class="cs-nav-row">
+          <button type="button" class="cs-nav-btn" id="cs-prev">
+            <small>← Sebelumnya</small>
+            <strong id="cs-prev-title">Awal Buku</strong>
+          </button>
+          <button type="button" class="cs-nav-btn next" id="cs-next">
+            <small>Berikutnya →</small>
+            <strong id="cs-next-title">Bab 2</strong>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW SPECIAL: TOOL 01 CEK LINK AMAN ==================== -->
+  <section id="view-urltool" class="cs-view-panel" aria-label="Tool Cek Link Aman">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Tools Keamanan • Tool 01</p>
+          <h1 class="rak-title">Cek Link Aman</h1>
+          <p class="rak-sub">Analisis heuristik URL &amp; deteksi indikasi phishing 100% lokal di browser.</p>
+        </div>
+        <button type="button" class="tool-btn-sec" data-back-rak="true">← Rak Buku</button>
+      </header>
+
+      <div class="tool-box">
+        <label class="tool-label" for="cs-url-input">Masukkan URL yang ingin diperiksa</label>
+        <div class="tool-row">
+          <input class="tool-input" type="text" id="cs-url-input" placeholder="https://contoh.com/login" />
+          <button type="button" class="tool-btn-primary" id="cs-btn-scan-url">Periksa URL</button>
+        </div>
+        <div class="tool-chips">
+          <span style="font:700 11.5px/1 Fredoka,sans-serif;flex-shrink:0;">Contoh:</span>
+          <button type="button" class="tool-chip" data-url-sample="https://www.wikipedia.org/wiki/Computer_security">Aman (HTTPS)</button>
+          <button type="button" class="tool-chip" data-url-sample="http://secure-login-dana-verify.account.update.xyz/claim-hadiah?id=free">Mencurigakan (Phishing)</button>
+          <button type="button" class="tool-chip" data-url-sample="http://192.168.1.50/update/app-installer.apk">Berbasis IP (.apk)</button>
+        </div>
+      </div>
+
+      <div class="tool-box" id="cs-url-result" style="display:none;">
+        <div class="url-verdict-grid">
+          <div class="url-score-box">
+            <div class="url-score-num" id="cs-url-score">0</div>
+            <div style="font:700 11px/1.2 Fredoka,sans-serif;margin-top:4px;">SKOR RISIKO / 100</div>
+            <div class="url-badge" id="cs-url-badge">AMAN</div>
+          </div>
+          <div>
+            <div style="font:700 14px/1.2 Fredoka,sans-serif;margin-bottom:4px;">Ringkasan Analisis Heuristik</div>
+            <p id="cs-url-desc" style="margin:0;font-size:13.5px;"></p>
+            <div class="url-meter"><div class="url-meter-fill" id="cs-url-meter"></div></div>
+          </div>
+        </div>
+        <div class="url-parts-grid" id="cs-url-parts"></div>
+        <div class="tool-label">Rincian Pemeriksaan</div>
+        <ul class="url-flag-list" id="cs-url-flags"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW SPECIAL: TOOL 02 TARIK HTML ==================== -->
+  <section id="view-htmltool" class="cs-view-panel" aria-label="Tool Tarik HTML">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Tools Keamanan • Tool 02</p>
+          <h1 class="rak-title">Tarik HTML</h1>
+          <p class="rak-sub">Ambil kode sumber HTML, inspeksi tag risiko, &amp; preview sandbox aman.</p>
+        </div>
+        <button type="button" class="tool-btn-sec" data-back-rak="true">← Rak Buku</button>
+      </header>
+
+      <div class="tool-box">
+        <div class="html-tabs">
+          <button type="button" class="html-tab-btn active" id="cs-html-tab-fetch">Tarik dari URL</button>
+          <button type="button" class="html-tab-btn" id="cs-html-tab-paste">Paste HTML Manual</button>
+        </div>
+
+        <div id="cs-html-fetch-panel">
+          <label class="tool-label" for="cs-html-url">URL Target</label>
+          <div class="tool-row">
+            <input class="tool-input" type="text" id="cs-html-url" placeholder="https://example.com" />
+            <button type="button" class="tool-btn-primary" id="cs-btn-fetch-html">Tarik HTML</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;">
+            <input type="checkbox" id="cs-html-proxy" checked style="width:16px;height:16px;" />
+            <span>Gunakan fallback CORS proxy publik (<code>api.allorigins.win</code>) jika diblokir CORS.</span>
+          </label>
+        </div>
+
+        <div id="cs-html-paste-panel" style="display:none;">
+          <label class="tool-label" for="cs-html-paste">Tempel Kode HTML Mentah</label>
+          <textarea class="tool-textarea" id="cs-html-paste" placeholder="<!DOCTYPE html><html><body><h1>Halo</h1></body></html>"></textarea>
+          <div style="margin-top:10px;">
+            <button type="button" class="tool-btn-primary" id="cs-btn-load-paste">Muat ke Viewer</button>
+          </div>
+        </div>
+        <div class="tool-status" id="cs-html-status"></div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-stats-row">
+          <span class="tool-stat-pill">Baris: <strong id="cs-html-lines">0</strong></span>
+          <span class="tool-stat-pill">Karakter: <strong id="cs-html-chars">0</strong></span>
+          <span class="tool-stat-pill">Ukuran: <strong id="cs-html-size">0 KB</strong></span>
+        </div>
+        <div class="tool-row" style="margin-bottom:10px;">
+          <button type="button" class="tool-btn-sec" id="cs-btn-copy-html">Salin Kode</button>
+          <button type="button" class="tool-btn-sec" id="cs-btn-dl-html">Unduh .html</button>
+          <button type="button" class="tool-btn-sec" id="cs-btn-inspect-html">Inspeksi Tag</button>
+          <button type="button" class="tool-btn-sec" id="cs-btn-preview-html">Preview Sandbox</button>
+        </div>
+        <textarea class="tool-textarea" id="cs-html-output" readonly placeholder="Hasil kode HTML akan tampil di sini..."></textarea>
+        <div id="cs-html-inspect-panel" style="display:none;margin-top:14px;">
+          <div class="tool-label">Hasil Inspeksi Tag &amp; Indikator Risiko</div>
+          <div class="tag-stats-grid" id="cs-html-tags"></div>
+        </div>
+        <div id="cs-html-sandbox-panel" style="display:none;margin-top:14px;">
+          <div class="tool-label">Preview Sandbox Aman (<code>sandbox=""</code> — Script Dimatikan)</div>
+          <iframe class="sandbox-frame" id="cs-html-frame" sandbox="" title="Preview HTML Sandbox"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW SPECIAL: TOOL 03 NOKOS & TEMP SMS ==================== -->
+  <section id="view-nokostool" class="cs-view-panel" aria-label="Tool Nokos dan Temp SMS">
+    <div class="container">
+      <header class="rak-header">
+        <div class="header-text">
+          <p class="rak-kicker">Tools Keamanan • Tool 03</p>
+          <h1 class="rak-title">Nokos &amp; Temp SMS</h1>
+          <p class="rak-sub">Direktori layanan nomor virtual publik gratis (+62 &amp; global).</p>
+        </div>
+        <button type="button" class="tool-btn-sec" data-back-rak="true">← Rak Buku</button>
+      </header>
+
+      <div class="tool-box" style="background:#FEE2E2;">
+        <div style="font:700 13.5px/1.2 Fredoka,sans-serif;margin-bottom:4px;">⚠️ Peringatan Keamanan Shared Inbox</div>
+        <p style="margin:0;font-size:13px;">Semua layanan di bawah menggunakan kotak masuk publik. Siapa saja dapat membaca SMS yang masuk. Gunakan hanya untuk testing/akun sementara—jangan pernah untuk akun utama, bank, pemulihan sandi, atau 2FA.</p>
+      </div>
+
+      <div class="tool-chips" style="margin-bottom:14px;">
+        <button type="button" class="tool-chip active" data-nokos-filter="all">SEMUA</button>
+        <button type="button" class="tool-chip" data-nokos-filter="id">ADA +62 (INDONESIA)</button>
+        <button type="button" class="tool-chip" data-nokos-filter="noreg">TANPA DAFTAR</button>
+      </div>
+
+      <div class="nokos-grid" id="cs-nokos-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="cs-toast" id="cs-toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="bottom-nav" aria-label="Navigasi utama">
+    <div class="bottom-nav-inner">
+      <button type="button" data-tab="home" class="active">
+        <span class="ico" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </button>
+      <button type="button" data-tab="main">
+        <span class="ico" aria-hidden="true">📖</span>
+        <span>Main</span>
+      </button>
+      <button type="button" data-tab="riwayat">
+        <span class="ico" aria-hidden="true">🕒</span>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" data-tab="info">
+        <span class="ico" aria-hidden="true">ℹ️</span>
+        <span>Info</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = id => document.getElementById(id);
+
+      const KEY_RIWAYAT = 'rak_buku_fash_riwayat_v1';
+      const KEY_TERAKHIR = 'rak_buku_fash_terakhir_v1';
+
+      const views = {
+        home: $('view-home'),
+        main: $('view-main'),
+        riwayat: $('view-riwayat'),
+        info: $('view-info'),
+        cslib: $('view-cslib'),
+        urltool: $('view-urltool'),
+        htmltool: $('view-htmltool'),
+        nokostool: $('view-nokostool')
+      };
+
+      const bukuEls = [...document.querySelectorAll('#buku .buku')];
+      const metaBuku = {
+        0:  { id: 0,  judul: 'Panduan Ngoding', kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg' },
+        1:  { id: 1,  judul: 'Panduan Deploy',  kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/j9s2rfgD/1798041643952.jpg' },
+        2:  { id: 2,  judul: 'Portofolio Web',  kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/spT8dBcF/1798041669047.jpg' },
+        3:  { id: 3,  judul: 'Cuan dari AI',    kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/RkKmgyW9/1798041630193.jpg' },
+        4:  { id: 4,  judul: 'Cuan dari Lynk',  kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/x8BjFpLV/1798041674037.jpg' },
+        5:  { id: 5,  judul: 'AI Video Cuan',   kat: 'Cuan dari AI',          logo: 'https://i.ibb.co.com/mVPcXcR3/1798041658581.jpg' },
+        6:  { id: 6,  judul: 'Prompt Web',      kat: 'Coding + Deploy',       logo: 'https://i.ibb.co.com/39q9Lfyy/1798041647096.jpg' },
+        7:  { id: 7,  judul: 'Cyber Security',  kat: 'Cyber Security',        logo: 'https://i.ibb.co.com/C3M5GS9M/1798041652923.jpg' },
+        8:  { id: 8,  judul: 'Bug Hunter',      kat: 'Cyber Security',        logo: 'https://i.ibb.co.com/ZzkvjZd7/1798042468293.jpg' },
+        9:  { id: 9,  judul: 'Bot WhatsApp',    kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/N6HzRCjs/1798042929064.jpg' },
+        10: { id: 10, judul: 'Bot Discord',     kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/3mTyFN6b/1798043150455.jpg' },
+        11: { id: 11, judul: 'Bot Telegram',    kat: 'Bot WA, Discord, Tele', logo: 'https://i.ibb.co.com/MkXdkGcc/1798042933567.jpg' }
+      };
+
+      let bukuAktif = 0;
+      let hal = [];
+      let n = 0;
+
+      // ---- Toast Notification ----
+      let csToastTimer = null;
+      function showToast(msg) {
+        const el = $('cs-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(csToastTimer);
+        csToastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      // ---- Universal Copy Helper (iframe safe) ----
+      function copyText(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg || 'Tersalin ✓');
+        } catch (err) {
+          showToast('Gagal menyalin');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ---- 1. Animasi Masuk (#intro-overlay) tepat 5 detik ----
+      const introOverlay = $('intro-overlay');
+      const introCountdown = $('introCountdown');
+      let introClosed = false;
+      let sisaDetik = 5;
+      let introTimer = null;
+      let countdownInterval = null;
+
+      function tutupIntro() {
+        if (introClosed || !introOverlay) return;
+        introClosed = true;
+        if (introTimer) clearTimeout(introTimer);
+        if (countdownInterval) clearInterval(countdownInterval);
+        introOverlay.classList.add('exit');
+        setTimeout(() => {
+          introOverlay.style.display = 'none';
+        }, 680);
+      }
+
+      if (introOverlay) {
+        introOverlay.addEventListener('click', e => e.stopPropagation());
+      }
+      $('skipIntroBtn')?.addEventListener('click', e => {
+        e.stopPropagation();
+        tutupIntro();
+      });
+
+      countdownInterval = setInterval(() => {
+        sisaDetik -= 1;
+        if (introCountdown) {
+          introCountdown.textContent = sisaDetik > 0
+            ? `Masuk otomatis dalam ${sisaDetik} detik`
+            : 'Membuka rak buku...';
+        }
+        if (sisaDetik <= 0) clearInterval(countdownInterval);
+      }, 1000);
+      introTimer = setTimeout(tutupIntro, 5000);
+
+      // ---- 2. Riwayat Baca (localStorage) ----
+      function ambilRiwayat() {
+        try {
+          const raw = localStorage.getItem(KEY_RIWAYAT);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function catatRiwayat(idx) {
+        const info = metaBuku[idx];
+        if (!info) return;
+        try {
+          localStorage.setItem(KEY_TERAKHIR, String(idx));
+          const list = ambilRiwayat().filter(item => item.id !== idx);
+          list.unshift({ id: info.id, judul: info.judul, logo: info.logo, waktu: Date.now() });
+          localStorage.setItem(KEY_RIWAYAT, JSON.stringify(list.slice(0, 20)));
+        } catch (e) {}
+      }
+
+      function formatWaktu(ts) {
+        try {
+          return new Date(ts).toLocaleString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return 'Baru saja';
+        }
+      }
+
+      function renderRiwayat() {
+        const list = ambilRiwayat();
+        const wadah = $('riwayatList');
+        const kosong = $('riwayatKosong');
+        const btnHapus = $('hapusRiwayatBtn');
+        if (!wadah || !kosong || !btnHapus) return;
+        wadah.innerHTML = '';
+
+        if (!list.length) {
+          kosong.hidden = false;
+          btnHapus.hidden = true;
+          return;
+        }
+
+        kosong.hidden = true;
+        btnHapus.hidden = false;
+
+        list.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'riwayat-item';
+          el.innerHTML = `
+            <div class="riwayat-logo">
+              <img src="${item.logo}" alt="${item.judul}" />
+            </div>
+            <div class="riwayat-meta">
+              <h3 class="riwayat-judul">${item.judul}</h3>
+              <p class="riwayat-waktu">Terakhir dibuka: ${formatWaktu(item.waktu)}</p>
+            </div>
+            <button type="button" class="btn-buka-lagi">Buka lagi</button>
+          `;
+          el.querySelector('.btn-buka-lagi')?.addEventListener('click', () => bukaBuku(item.id));
+          wadah.append(el);
+        });
+      }
+
+      // ---- 3. Navigasi Tab ----
+      function setTab(tab) {
+        Object.entries(views).forEach(([k, el]) => {
+          if (el) el.classList.toggle('active', k === tab);
+        });
+        document.querySelectorAll('#bottom-nav button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        if (tab === 'riwayat') renderRiwayat();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // ---- 4. Pembaca Buku ----
+      function pilih(k) {
+        if (!bukuEls[k]) return false;
+        bukuAktif = k;
+        bukuEls.forEach((b, i) => (b.hidden = i !== k));
+        hal = [...bukuEls[k].querySelectorAll('.hal')];
+        const info = metaBuku[k];
+        if (info) {
+          if ($('readerTitle')) $('readerTitle').textContent = info.judul;
+          if ($('readerSub')) $('readerSub').textContent = info.kat;
+          if ($('readerLogo') && info.logo) $('readerLogo').src = info.logo;
+        }
+        return true;
+      }
+
+      function ke(x) {
+        if (!hal.length) return;
+        n = Math.max(0, Math.min(hal.length - 1, x));
+        hal.forEach((h, i) => h.classList.toggle('active-page', i === n));
+        if ($('no')) $('no').textContent = (n + 1) + ' / ' + hal.length;
+        if ($('mundur')) $('mundur').disabled = n === 0;
+        if ($('maju')) $('maju').disabled = n === hal.length - 1;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function bukaBuku(k) {
+        if (!pilih(k)) return;
+        catatRiwayat(k);
+        setTab('main');
+        ke(1);
+      }
+
+      // Bangun Daftar Isi otomatis dari [data-j]
+      bukuEls.forEach(b => {
+        const wadahIsi = b.querySelector('.isi');
+        if (!wadahIsi) return;
+        let c = 0;
+        [...b.querySelectorAll('.hal')].forEach((s, i) => {
+          if (s.dataset.j) {
+            const t = document.createElement('button');
+            t.type = 'button';
+            t.textContent = ++c + '. ' + s.dataset.j;
+            t.addEventListener('click', () => ke(i));
+            wadahIsi.append(t);
+          }
+        });
+      });
+
+      // Tombol Salin di setiap blok kode (<pre>)
+      document.querySelectorAll('#buku pre').forEach(pre => {
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'salin';
+        btn.textContent = '📋 Salin';
+        btn.addEventListener('click', () => {
+          copyText(pre.textContent, 'Kode disalin ✓');
+          btn.textContent = 'Tersalin ✓';
+          setTimeout(() => (btn.textContent = '📋 Salin'), 1600);
+        });
+        wrap.appendChild(btn);
+      });
+
+      // Klik kartu balok buku & kartu khusus
+      $('gridRak')?.addEventListener('click', e => {
+        const copyDom = e.target.closest('[data-copy-domain]');
+        if (copyDom) {
+          e.stopPropagation();
+          copyText(copyDom.dataset.copyDomain, 'Link domain disalin ✓');
+          return;
+        }
+        const special = e.target.closest('[data-special]');
+        if (special) {
+          const target = special.dataset.special;
+          setTab(target);
+          if (target === 'cslib') csRenderChapter(csCurrentIndex);
+          return;
+        }
+        const card = e.target.closest('[data-b]');
+        if (!card) return;
+        bukaBuku(+card.dataset.b);
+      });
+
+      // Filter Pills
+      document.querySelectorAll('#filterPills [data-f]').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const kat = pill.dataset.f;
+          document.querySelectorAll('#filterPills [data-f]').forEach(el => el.classList.toggle('active', el === pill));
+          document.querySelectorAll('#gridRak .kartu').forEach(card => {
+            card.hidden = kat !== 'semua' && card.dataset.kat !== kat;
+          });
+        });
+      });
+
+      // Bottom Navigation Bar
+      document.querySelectorAll('#bottom-nav [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          if (tab === 'main') {
+            let terakhir = bukuAktif;
+            try {
+              const s = localStorage.getItem(KEY_TERAKHIR);
+              if (s !== null && bukuEls[+s]) terakhir = +s;
+            } catch (e) {}
+            if (pilih(terakhir)) {
+              setTab('main');
+              ke(n === 0 ? 1 : n);
+            }
+          } else {
+            setTab(tab);
+          }
+        });
+      });
+
+      // Kontrol Reader & Riwayat
+      $('tutup')?.addEventListener('click', () => setTab('home'));
+      $('btnDaftarIsi')?.addEventListener('click', () => ke(1));
+      $('mundur')?.addEventListener('click', () => ke(n - 1));
+      $('maju')?.addEventListener('click', () => ke(n + 1));
+      $('hapusRiwayatBtn')?.addEventListener('click', () => {
+        try { localStorage.removeItem(KEY_RIWAYAT); } catch (e) {}
+        renderRiwayat();
+        showToast('Riwayat dihapus');
+      });
+      $('keHomeDariRiwayat')?.addEventListener('click', () => setTab('home'));
+      document.querySelectorAll('[data-back-rak="true"]').forEach(btn => {
+        btn.addEventListener('click', () => setTab('home'));
+      });
+
+      window.addEventListener('keydown', e => {
+        if (!views.main || !views.main.classList.contains('active')) return;
+        if (e.key === 'ArrowRight') ke(n + 1);
+        if (e.key === 'ArrowLeft') ke(n - 1);
+      });
+
+      // ---- 5. Cyber Security Library 30 Bab ----
+      const csChapters = [
+        { id:1, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"shield", readTime:"10 menit baca", title:"Bab 1: Pengantar Cyber Security & CIA Triad", analogy:"Bayangkan brankas bank: <strong>Confidentiality</strong> kode rahasia, <strong>Integrity</strong> segel anti-rusak, dan <strong>Availability</strong> brankas siap dibuka saat dibutuhkan.", full:`<p><strong>Cyber Security</strong> melindungi sistem, jaringan, dan data digital. Tiga pilar utamanya adalah <strong>CIA Triad</strong>.</p><ul><li><strong>Confidentiality:</strong> Enkripsi AES/TLS, MFA, kontrol akses.</li><li><strong>Integrity:</strong> Hash <code>SHA-256</code> &amp; digital signature.</li><li><strong>Availability:</strong> Backup rutin, redundansi, mitigasi DDoS.</li></ul><div class="callout warn"><div class="callout-title">Etika &amp; Hukum</div><p>Semua materi digunakan untuk edukasi, pertahanan, dan pengujian berizin.</p></div>`, summary:`<div class="inti-card"><h3>Inti CIA Triad</h3><ul><li><strong>Confidentiality:</strong> Rahasia (enkripsi + MFA).</li><li><strong>Integrity:</strong> Utuh (SHA-256).</li><li><strong>Availability:</strong> Selalu siap (backup).</li></ul></div>` },
+        { id:2, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"network", readTime:"10 menit baca", title:"Bab 2: Dasar Jaringan, IP & DNS", analogy:"<strong>IP Address</strong> adalah alamat rumah lengkap, sedangkan <strong>DNS</strong> adalah buku kontak yang menerjemahkan nama domain ke IP.", full:`<p>Gunakan perintah berikut untuk mengecek IP dan resolusi DNS:</p><div class="code-wrap"><div class="code-header"><span>bash</span><button class="btn-copy" type="button">Salin</button></div><pre><code>ip a\nnslookup example.com\ndig example.com A +short</code></pre></div><p><strong>Port Kritis:</strong> <code>22</code> SSH, <code>53</code> DNS, <code>80/443</code> HTTP/HTTPS, <code>445</code> SMB, <code>3389</code> RDP.</p>`, summary:`<div class="inti-card"><h3>Inti IP &amp; DNS</h3><ul><li>IP = alamat mesin; DNS = penerjemah domain ke IP.</li><li>Tutup port berbahaya (<code>23</code>, <code>445</code>) dari internet publik.</li></ul></div>` },
+        { id:3, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"layers", readTime:"11 menit baca", title:"Bab 3: Model OSI & TCP/IP Handshake", analogy:"Seperti mengirim surat: menulis isi (<strong>Application</strong>) hingga kurir mengantar lewat jalan raya (<strong>Physical</strong>).", full:`<p>Model <strong>OSI 7 Layer</strong> memetakan lokasi masalah dan serangan.</p><h2>TCP 3-Way Handshake</h2><ol><li><strong>SYN:</strong> Klien meminta koneksi.</li><li><strong>SYN-ACK:</strong> Server menyetujui.</li><li><strong>ACK:</strong> Klien mengonfirmasi.</li></ol>`, summary:`<div class="inti-card"><h3>Inti OSI &amp; TCP</h3><ul><li>Handshake: <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>.</li><li>Layer 7 = HTTP/DNS, Layer 4 = TCP/UDP, Layer 3 = IP.</li></ul></div>` },
+        { id:4, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"terminal", readTime:"11 menit baca", title:"Bab 4: Linux Fundamentals untuk Security", analogy:"Terminal Linux seperti ruang kemudi pesawat: lebih cepat dan presisi untuk mengelola server.", full:`<div class="code-wrap"><div class="code-header"><span>bash — Audit Cepat</span><button class="btn-copy" type="button">Salin</button></div><pre><code>grep -i "Failed password" /var/log/auth.log | tail -n 10\nss -tulnp\nfind / -perm -4000 -type f 2&gt;/dev/null</code></pre></div>`, summary:`<div class="inti-card"><h3>Perintah Wajib Linux</h3><ul><li><code>/var/log/auth.log</code> — log login SSH &amp; sudo.</li><li><code>ss -tulnp</code> — daftar port listening.</li></ul></div>` },
+        { id:5, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"server", readTime:"10 menit baca", title:"Bab 5: Windows Security & Registry", analogy:"<strong>Windows Registry</strong> mencatat aplikasi apa saja yang otomatis menyala saat komputer hidup.", full:`<div class="code-wrap"><div class="code-header"><span>powershell</span><button class="btn-copy" type="button">Salin</button></div><pre><code>Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 10\nGet-LocalUser | Where-Object {$_.Enabled -eq $true}</code></pre></div>`, summary:`<div class="inti-card"><h3>Inti Windows Security</h3><ul><li>Event ID <code>4625</code> = gagal login.</li><li>Audit Registry autorun keys.</li></ul></div>` },
+        { id:6, part:"VOL 1: PEMULA (FOUNDATIONS)", accent:"#2563EB", scene:"lock", readTime:"11 menit baca", title:"Bab 6: Kriptografi Dasar", analogy:"<strong>Symmetric</strong> = satu kunci sama, <strong>Asymmetric</strong> = gembok publik &amp; kunci privat, <strong>Hash</strong> = sidik jari unik.", full:`<ul><li><strong>Symmetric:</strong> <code>AES-256-GCM</code></li><li><strong>Asymmetric:</strong> <code>RSA/ECC</code></li><li><strong>Hash:</strong> <code>SHA-256</code>, <code>Argon2id</code></li></ul><div class="code-wrap"><div class="code-header"><span>bash</span><button class="btn-copy" type="button">Salin</button></div><pre><code>sha256sum dokumen.pdf</code></pre></div>`, summary:`<div class="inti-card"><h3>Inti Kriptografi</h3><p>Data besar → AES-256-GCM • Tukar kunci → RSA/ECC • Password → Argon2id.</p></div>` },
+        { id:7, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"firewall", readTime:"11 menit baca", title:"Bab 7: Firewall, IDS/IPS & Segmentasi", analogy:"<strong>Firewall</strong> adalah gerbang depan, <strong>DMZ</strong> pos tamu, dan <strong>IDS/IPS</strong> satpam pemantau.", full:`<ul><li><strong>Firewall:</strong> Saring trafik IP/port.</li><li><strong>IDS:</strong> Alarm pasif.</li><li><strong>IPS:</strong> Blokir aktif otomatis.</li></ul>`, summary:`<div class="inti-card"><h3>Pertahanan Jaringan</h3><p>Pisahkan server publik di DMZ. IDS = deteksi, IPS = blokir.</p></div>` },
+        { id:8, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"packet", readTime:"10 menit baca", title:"Bab 8: HTTP/HTTPS, Cookie & Session", analogy:"<strong>Cookie Session</strong> seperti gelang tiket konser agar tidak perlu login ulang.", full:`<div class="code-wrap"><div class="code-header"><span>http</span><button class="btn-copy" type="button">Salin</button></div><pre><code>Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax</code></pre></div>`, summary:`<div class="inti-card"><h3>Cookie Flags Wajib</h3><p><code>Secure</code>, <code>HttpOnly</code>, dan <code>SameSite</code>.</p></div>` },
+        { id:9, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"terminal", readTime:"13 menit baca", title:"Bab 9: OWASP Top 10: SQLi & XSS", analogy:"<strong>SQLi</strong> = koki menjalankan perintah aneh di catatan pesanan. <strong>XSS</strong> = skrip jebakan di papan pengumuman.", full:`<p>Mitigasi SQLi dengan <strong>Prepared Statement</strong>. Mitigasi XSS dengan output encoding dan <code>Content-Security-Policy</code>.</p>`, summary:`<div class="inti-card"><h3>Mitigasi SQLi &amp; XSS</h3><p>SQLi → Prepared Statement • XSS → Escape + CSP + HttpOnly.</p></div>` },
+        { id:10, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"shield", readTime:"12 menit baca", title:"Bab 10: OWASP Top 10: CSRF, SSRF & IDOR", analogy:"<strong>IDOR</strong> = ganti nomor kamar di URL dan pintu orang lain terbuka.", full:`<ul><li><strong>CSRF:</strong> Token + SameSite.</li><li><strong>SSRF:</strong> Allowlist domain.</li><li><strong>IDOR:</strong> Cek otorisasi di server.</li></ul>`, summary:`<div class="inti-card"><h3>Inti CSRF, SSRF, IDOR</h3><p>Selalu validasi kepemilikan data dan token di sisi server.</p></div>` },
+        { id:11, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"lock", readTime:"11 menit baca", title:"Bab 11: Keamanan API & JWT Token", analogy:"<strong>JWT</strong> seperti paspor bertanda tangan digital.", full:`<p>Tolak <code>alg: none</code>, gunakan secret kuat, atur <code>exp</code> singkat, dan jangan simpan data rahasia di payload Base64.</p>`, summary:`<div class="inti-card"><h3>Checklist API &amp; JWT</h3><p>Validasi signature • <code>exp</code> singkat • Rate limiting.</p></div>` },
+        { id:12, part:"VOL 2: MENENGAH (PRACTICAL)", accent:"#059669", scene:"radar", readTime:"12 menit baca", title:"Bab 12: Blue Team, Log & SIEM", analogy:"Seperti ruang kontrol CCTV pusat untuk memantau seluruh server.", full:`<p>SIEM populer: <strong>Wazuh</strong>, <strong>Splunk</strong>, <strong>Elastic Security</strong>.</p>`, summary:`<div class="inti-card"><h3>Alur SOC</h3><p>Log → SIEM → Korelasi → Alert → Triage → Containment.</p></div>` },
+        { id:13, part:"VOL 3: LANJUTAN", accent:"#D97706", scene:"server", readTime:"12 menit baca", title:"Bab 13: Active Directory Architecture", analogy:"<strong>AD</strong> adalah sistem kartu akses pusat seluruh gedung kantor.", full:`<p>Terapkan <em>Tiered Admin Model</em> untuk melindungi Domain Controller.</p>`, summary:`<div class="inti-card"><h3>Inti AD</h3><p>Domain Controller adalah jantung autentikasi Windows korporat.</p></div>` },
+        { id:14, part:"VOL 3: LANJUTAN", accent:"#D97706", scene:"lock", readTime:"12 menit baca", title:"Bab 14: Kerberoasting & Pass-the-Hash", analogy:"<strong>Pass-the-Hash</strong> memakai cetakan sidik jari curian tanpa tahu PIN asli.", full:`<p>Mitigasi: gunakan <strong>gMSA</strong>, password panjang acak, dan grup <em>Protected Users</em>.</p>`, summary:`<div class="inti-card"><h3>Mitigasi AD</h3><p>Ganti akun service ke gMSA dan batasi NTLM.</p></div>` },
+        { id:15, part:"VOL 3: LANJUTAN", accent:"#D97706", scene:"magnify", readTime:"13 menit baca", title:"Bab 15: Reverse Engineering", analogy:"Membongkar jam tangan tanpa menyalakannya untuk melihat cara kerja roda gigi.", full:`<p>Gunakan <code>strings</code>, <code>file</code>, <code>objdump</code>, atau <strong>Ghidra</strong> untuk analisis statis.</p>`, summary:`<div class="inti-card"><h3>Static Analysis</h3><p><code>strings</code>, <code>sha256sum</code>, dan Ghidra.</p></div>` },
+        { id:16, part:"VOL 3: LANJUTAN", accent:"#D97706", scene:"magnify", readTime:"12 menit baca", title:"Bab 16: Malware Analysis & YARA Rules", analogy:"<strong>YARA</strong> seperti daftar ciri pelaku yang ditempel di pos satpam.", full:`<div class="code-wrap"><div class="code-header"><span>yara</span><button class="btn-copy" type="button">Salin</button></div><pre><code>rule Suspicious_Macro {\n  strings:\n    $a = "AutoOpen" nocase\n  condition:\n    $a\n}</code></pre></div>`, summary:`<div class="inti-card"><h3>Static vs Dynamic</h3><p>Static tanpa run • Dynamic di VM sandbox terisolasi.</p></div>` },
+        { id:17, part:"VOL 3: LANJUTAN", accent:"#D97706", scene:"layers", readTime:"13 menit baca", title:"Bab 17: Memory Corruption & Buffer Overflow", analogy:"Air yang meluap dari gelas kecil dan membasahi meja di sebelahnya.", full:`<p>Mitigasi: <strong>Stack Canary</strong>, <strong>DEP/NX</strong>, <strong>ASLR</strong>, atau bahasa <em>memory-safe</em> (Rust/Go).</p>`, summary:`<div class="inti-card"><h3>Memory Safety</h3><p>Aktifkan Canary + DEP + ASLR.</p></div>` },
+        { id:18, part:"VOL 4: AHLI", accent:"#7C3AED", scene:"cloud", readTime:"12 menit baca", title:"Bab 18: Cloud Security (IAM, S3 & Container)", analogy:"Mengunci pintu apartemen sendiri sementara pengelola menjaga gedung.", full:`<p>Terapkan <strong>Least Privilege IAM</strong>, tutup akses publik bucket S3, dan jalankan container sebagai <em>non-root</em>.</p>`, summary:`<div class="inti-card"><h3>Inti Cloud</h3><p>Shared Responsibility • IAM ketat • Blokir public bucket.</p></div>` },
+        { id:19, part:"VOL 4: AHLI", accent:"#7C3AED", scene:"layers", readTime:"11 menit baca", title:"Bab 19: DevSecOps, SAST/DAST & CI/CD", analogy:"Memeriksa rem mobil di jalur perakitan sebelum dikirim ke jalan raya.", full:`<p>Gabungkan <strong>SAST</strong> (Semgrep), <strong>DAST</strong>, dan <strong>SCA</strong> (Trivy) di pipeline CI/CD.</p>`, summary:`<div class="inti-card"><h3>Shift-Left</h3><p>Otomatiskan scan kode &amp; container di CI/CD.</p></div>` },
+        { id:20, part:"VOL 4: AHLI", accent:"#7C3AED", scene:"shield", readTime:"12 menit baca", title:"Bab 20: Incident Response & Sertifikasi", analogy:"Pemadam kebakaran: siapkan alat, isolasi ruangan, padamkan, pulihkan, evaluasi.", full:`<p>NIST IR: Preparation → Detection → Containment → Eradication → Recovery → Lessons Learned.</p>`, summary:`<div class="inti-card"><h3>Sertifikasi</h3><p>Security+/eJPT → CySA+/PNPT → OSCP/CISSP.</p></div>` },
+        { id:21, part:"VOL 5: ETHICAL HACKING", accent:"#BE123C", scene:"shield", readTime:"11 menit baca", title:"Bab 21: Metodologi & Rules of Engagement", analogy:"Izin tertulis sebelum memeriksa keamanan bank.", full:`<p>Wajib memiliki <strong>RoE &amp; Scope tertulis</strong> sebelum pengujian.</p>`, summary:`<div class="inti-card"><h3>Wajib Legal</h3><p>Selalu patuhi scope &amp; jadwal tertulis.</p></div>` },
+        { id:22, part:"VOL 5: ETHICAL HACKING", accent:"#BE123C", scene:"radar", readTime:"11 menit baca", title:"Bab 22: Passive & Active Recon (OSINT)", analogy:"Passive = lihat dari Google Maps. Active = datang &amp; mengetuk pintu.", full:`<div class="code-wrap"><div class="code-header"><span>bash</span><button class="btn-copy" type="button">Salin</button></div><pre><code>whois target-lab.local\ndig target-lab.local ANY +short</code></pre></div>`, summary:`<div class="inti-card"><h3>OSINT</h3><p>Passive (WHOIS, crt.sh) vs Active (wajib izin).</p></div>` },
+        { id:23, part:"VOL 5: ETHICAL HACKING", accent:"#BE123C", scene:"network", readTime:"12 menit baca", title:"Bab 23: Network Scanning & Enumeration", analogy:"Mengetuk setiap pintu di koridor hotel untuk melihat mana yang terbuka.", full:`<div class="code-wrap"><div class="code-header"><span>bash</span><button class="btn-copy" type="button">Salin</button></div><pre><code>nmap -sV -sC -p 22,80,443 target-lab.local</code></pre></div>`, summary:`<div class="inti-card"><h3>Nmap</h3><p><code>-sV</code> versi service • <code>-sC</code> skrip default.</p></div>` },
+        { id:24, part:"VOL 5: ETHICAL HACKING", accent:"#BE123C", scene:"terminal", readTime:"12 menit baca", title:"Bab 24: Exploitation Concept", analogy:"Menekan gagang pintu darurat secara hati-hati untuk membuktikan kerusakan.", full:`<p>Validasi celah secara minimal (PoC aman) tanpa merusak data.</p>`, summary:`<div class="inti-card"><h3>Prinsip Validasi</h3><p>PoC minimal, hindari DoS, catat bukti.</p></div>` },
+        { id:25, part:"VOL 5: ETHICAL HACKING", accent:"#BE123C", scene:"server", readTime:"11 menit baca", title:"Bab 25: Privilege Escalation & Reporting", analogy:"Memberi tahu pemilik gedung cara mengunci jendela &amp; tangga menuju brankas.", full:`<p>Nilai utama pentest adalah laporan remediasi lengkap dengan skor <strong>CVSS</strong>.</p>`, summary:`<div class="inti-card"><h3>Laporan</h3><p>Executive Summary → CVSS → Dampak → Rekomendasi.</p></div>` },
+        { id:26, part:"VOL 6: ATTACKER MINDSET", accent:"#475569", scene:"matrix", readTime:"11 menit baca", title:"Bab 26: Profil Threat Actor", analogy:"Dari anak iseng (Script Kiddie) hingga tim elite (APT).", full:`<p>Script Kiddie, Hacktivist, Cybercriminal, Insider Threat, dan APT.</p>`, summary:`<div class="inti-card"><h3>5 Actor</h3><p>Kenali motivasi untuk menentukan prioritas pertahanan.</p></div>` },
+        { id:27, part:"VOL 6: ATTACKER MINDSET", accent:"#475569", scene:"matrix", readTime:"12 menit baca", title:"Bab 27: Cyber Kill Chain & MITRE ATT&CK", analogy:"Memutus satu langkah saja dari 7 fase serangan menggagalkan misi penyerang.", full:`<p>Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives.</p>`, summary:`<div class="inti-card"><h3>Putus Rantai</h3><p>Filter email → Patching → Egress filter C2.</p></div>` },
+        { id:28, part:"VOL 6: ATTACKER MINDSET", accent:"#475569", scene:"packet", readTime:"11 menit baca", title:"Bab 28: Social Engineering & Phishing", analogy:"Penipu yang menyamar sebagai kurir agar kamu membukakan pintu sendiri.", full:`<p>Pertahanan terbaik: <strong>MFA tahan phishing</strong> &amp; verifikasi kanal terpisah.</p>`, summary:`<div class="inti-card"><h3>Pertahanan Manusia</h3><p>Waspadai urgensi palsu, aktifkan MFA.</p></div>` },
+        { id:29, part:"VOL 6: ATTACKER MINDSET", accent:"#475569", scene:"network", readTime:"12 menit baca", title:"Bab 29: Lateral Movement & Persistence", analogy:"Penyusup yang menyembunyikan kunci duplikat dan memakai seragam karyawan.", full:`<p>Pantau <em>process lineage</em>, PowerShell tidak wajar, dan koneksi antar-host abnormal.</p>`, summary:`<div class="inti-card"><h3>Fokus Deteksi</h3><p>Autorun baru &amp; perilaku Living off the Land.</p></div>` },
+        { id:30, part:"VOL 6: ATTACKER MINDSET", accent:"#475569", scene:"radar", readTime:"12 menit baca", title:"Bab 30: Defense Evasion & Detection", analogy:"Pasang alarm di sekitar harta utama agar setiap gerakan meninggalkan jejak.", full:`<p>Fokus pada <strong>deteksi perilaku</strong> (behavior-based) + Zero Trust.</p><div class="callout tip"><div class="callout-title">Penutup</div><p>Selamat menyelesaikan 30 bab Cyber Security Library!</p></div>`, summary:`<div class="inti-card"><h3>Mindset Defender</h3><p>Behavior-based detection + segmentasi + backup teruji.</p></div>` }
+      ];
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function csRenderCanvas(canvas, ch) {
+        const W = 800, H = 450;
+        const dpr = Math.min(window.devicePixelRatio || 2, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const accent = ch.accent || '#2563EB';
+        ctx.fillStyle = '#121215';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        for (let gx = 40; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 40; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        ctx.fillStyle = '#0A0A0A';
+        ctx.fillRect(0, 0, W, 38);
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, 0, 12, 38);
+        ctx.fillStyle = '#F2F0EB';
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('FIG. ' + String(ch.id).padStart(2, '0') + ' • ' + ch.part, 24, 24);
+        ctx.save();
+        ctx.translate(0, 18);
+        if (ch.scene === 'shield') {
+          ctx.beginPath(); ctx.moveTo(400, 100); ctx.lineTo(495, 135); ctx.quadraticCurveTo(495, 255, 400, 325); ctx.quadraticCurveTo(305, 255, 305, 135); ctx.closePath();
+          ctx.fillStyle = accent; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#F2F0EB'; ctx.stroke();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(368, 215); ctx.lineTo(392, 239); ctx.lineTo(436, 187); ctx.stroke();
+        } else if (ch.scene === 'terminal') {
+          ctx.fillStyle = '#18181B'; drawRoundRect(ctx, 130, 80, 540, 270, 8); ctx.fill();
+          ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#10B981'; ctx.font = 'bold 15px monospace'; ctx.fillText('$ whoami && ss -tulnp', 160, 145);
+          ctx.fillStyle = '#F2F0EB'; ctx.fillText('root • tcp LISTEN 0.0.0.0:443', 160, 185);
+          ctx.fillStyle = '#FACC15'; ctx.fillText('[OK] Audit selesai • Aman', 160, 230);
+        } else if (ch.scene === 'lock') {
+          ctx.strokeStyle = '#D4D4D8'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(400, 165, 55, Math.PI, 0, false); ctx.stroke();
+          ctx.fillStyle = accent; drawRoundRect(ctx, 315, 175, 170, 145, 12); ctx.fill();
+          ctx.strokeStyle = '#F2F0EB'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#0A0A0A'; ctx.beginPath(); ctx.arc(400, 235, 18, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(391, 245, 18, 36);
+        } else {
+          const nodes = [[140,150,'CLIENT'],[400,220,'GATEWAY'],[660,150,'APP'],[660,290,'DATA']];
+          ctx.strokeStyle = accent; ctx.lineWidth = 4;
+          [[0,1],[1,2],[1,3]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(nodes[a][0],nodes[a][1]);ctx.lineTo(nodes[b][0],nodes[b][1]);ctx.stroke();});
+          nodes.forEach(([x,y,l],i)=>{ctx.fillStyle=i===1?accent:'#1E1E22';drawRoundRect(ctx,x-60,y-24,120,48,8);ctx.fill();ctx.strokeStyle='#F2F0EB';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#FFFFFF';ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillText(l,x,y+5);});
+        }
+        ctx.restore();
+      }
+
+      const CS_KEYS = { last:'cslib_last_v1', bm:'cslib_bm_v1', mode:'cslib_mode_v1', font:'cslib_font_v1' };
+      let csCurrentIndex = parseInt(localStorage.getItem(CS_KEYS.last) || '0', 10);
+      if (isNaN(csCurrentIndex) || csCurrentIndex < 0 || csCurrentIndex >= csChapters.length) csCurrentIndex = 0;
+      let csBookmarks = [];
+      try { csBookmarks = JSON.parse(localStorage.getItem(CS_KEYS.bm) || '[]'); } catch (e) {}
+      let csMode = localStorage.getItem(CS_KEYS.mode) === 'inti' ? 'inti' : 'lengkap';
+      let csFontSize = parseInt(localStorage.getItem(CS_KEYS.font) || '15', 10);
+      if (isNaN(csFontSize) || csFontSize < 13 || csFontSize > 22) csFontSize = 15;
+      document.documentElement.style.setProperty('--cs-font-size', csFontSize + 'px');
+
+      function csToggleSidebar(open) {
+        $('cs-sidebar')?.classList.toggle('open', open);
+        $('cs-backdrop')?.classList.toggle('open', open);
+      }
+
+      function csRenderTOC(filter) {
+        const list = $('cs-toc-list');
+        if (!list) return;
+        const q = (filter || '').trim().toLowerCase();
+        let html = '', lastPart = '';
+        csChapters.forEach((ch, idx) => {
+          if (q && !ch.title.toLowerCase().includes(q) && !ch.part.toLowerCase().includes(q)) return;
+          if (ch.part !== lastPart) { html += `<div class="cs-toc-part">${ch.part}</div>`; lastPart = ch.part; }
+          const active = idx === csCurrentIndex ? 'active' : '';
+          const bm = csBookmarks.includes(ch.id) ? '<span class="cs-toc-bm">★</span>' : '';
+          html += `<button type="button" class="cs-toc-item ${active}" data-cs-idx="${idx}"><span class="cs-toc-num">${String(ch.id).padStart(2,'0')}</span><span class="cs-toc-title">${ch.title.replace(/^Bab \d+:\s*/, '')}</span>${bm}</button>`;
+        });
+        list.innerHTML = html;
+        list.querySelectorAll('[data-cs-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            csRenderChapter(+btn.dataset.csIdx);
+            csToggleSidebar(false);
+          });
+        });
+      }
+
+      function csRenderChapter(idx) {
+        if (idx < 0 || idx >= csChapters.length) return;
+        csCurrentIndex = idx;
+        try { localStorage.setItem(CS_KEYS.last, String(idx)); } catch (e) {}
+        const ch = csChapters[idx];
+        const isInti = csMode === 'inti';
+        $('cs-tab-lengkap')?.classList.toggle('active', !isInti);
+        $('cs-tab-inti')?.classList.toggle('active', isInti);
+        if ($('cs-mode-note')) $('cs-mode-note').textContent = isInti ? 'Menampilkan ilustrasi, analogi & poin inti.' : 'Menampilkan ilustrasi, analogi, materi lengkap & kode.';
+        const art = $('cs-article');
+        if (art) {
+          art.innerHTML = `
+            <span class="cs-part-badge">${ch.part}</span>
+            <h1>${ch.title}<span class="cs-mode-pill ${isInti ? 'is-inti' : ''}">${isInti ? 'INTI' : 'LENGKAP'}</span></h1>
+            <div class="cs-meta"><span>BAB ${ch.id} / ${csChapters.length}</span><span>${isInti ? 'MODE INTI' : ch.readTime.toUpperCase()}</span></div>
+            <div class="cs-visual-card">
+              <div class="cs-visual-head"><span>ILUSTRASI TEKNIS (CANVAS 2X DPI)</span><span>BAB ${String(ch.id).padStart(2,'0')}</span></div>
+              <div class="cs-canvas-wrap"><canvas id="cs-chapter-canvas"></canvas></div>
+              <div class="cs-analogy"><strong class="lbl">ANALOGI SEDERHANA</strong>${ch.analogy}</div>
+            </div>
+            ${isInti ? ch.summary : ch.full}
+          `;
+          const cvs = $('cs-chapter-canvas');
+          if (cvs) csRenderCanvas(cvs, ch);
+          art.querySelectorAll('.btn-copy').forEach(btn => {
+            btn.addEventListener('click', () => copyText(btn.closest('.code-wrap').querySelector('code').innerText, 'Kode disalin ✓'));
+          });
+        }
+        if ($('cs-crumb')) $('cs-crumb').textContent = ch.title;
+        const pct = Math.round(((idx + 1) / csChapters.length) * 100);
+        if ($('cs-progress-text')) $('cs-progress-text').textContent = `${idx + 1} / ${csChapters.length} (${pct}%)`;
+        if ($('cs-progress-fill')) $('cs-progress-fill').style.width = pct + '%';
+        $('cs-bookmark')?.classList.toggle('bookmarked', csBookmarks.includes(ch.id));
+        if ($('cs-prev')) $('cs-prev').disabled = idx === 0;
+        if ($('cs-next')) $('cs-next').disabled = idx === csChapters.length - 1;
+        if ($('cs-prev-title')) $('cs-prev-title').textContent = idx > 0 ? csChapters[idx - 1].title : 'Awal Buku';
+        if ($('cs-next-title')) $('cs-next-title').textContent = idx < csChapters.length - 1 ? csChapters[idx + 1].title : 'Selesai';
+        csRenderTOC($('cs-toc-search')?.value || '');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      $('cs-back-shelf')?.addEventListener('click', () => { csToggleSidebar(false); setTab('home'); });
+      $('cs-mobile-menu')?.addEventListener('click', () => csToggleSidebar(true));
+      $('cs-backdrop')?.addEventListener('click', () => csToggleSidebar(false));
+      $('cs-tab-lengkap')?.addEventListener('click', () => { csMode = 'lengkap'; localStorage.setItem(CS_KEYS.mode, csMode); csRenderChapter(csCurrentIndex); });
+      $('cs-tab-inti')?.addEventListener('click', () => { csMode = 'inti'; localStorage.setItem(CS_KEYS.mode, csMode); csRenderChapter(csCurrentIndex); });
+      $('cs-toc-search')?.addEventListener('input', e => csRenderTOC(e.target.value));
+      $('cs-font-dec')?.addEventListener('click', () => { csFontSize = Math.max(13, csFontSize - 1); document.documentElement.style.setProperty('--cs-font-size', csFontSize + 'px'); localStorage.setItem(CS_KEYS.font, String(csFontSize)); showToast('Teks: ' + csFontSize + 'px'); });
+      $('cs-font-inc')?.addEventListener('click', () => { csFontSize = Math.min(22, csFontSize + 1); document.documentElement.style.setProperty('--cs-font-size', csFontSize + 'px'); localStorage.setItem(CS_KEYS.font, String(csFontSize)); showToast('Teks: ' + csFontSize + 'px'); });
+      $('cs-bookmark')?.addEventListener('click', () => {
+        const id = csChapters[csCurrentIndex].id;
+        const pos = csBookmarks.indexOf(id);
+        if (pos >= 0) { csBookmarks.splice(pos, 1); showToast('Bookmark dihapus'); }
+        else { csBookmarks.push(id); showToast('Disimpan ke bookmark ★'); }
+        localStorage.setItem(CS_KEYS.bm, JSON.stringify(csBookmarks));
+        $('cs-bookmark')?.classList.toggle('bookmarked', csBookmarks.includes(id));
+        csRenderTOC($('cs-toc-search')?.value || '');
+      });
+      $('cs-prev')?.addEventListener('click', () => csRenderChapter(csCurrentIndex - 1));
+      $('cs-next')?.addEventListener('click', () => csRenderChapter(csCurrentIndex + 1));
+
+      // ---- 6. TOOL 01: CEK LINK AMAN ----
+      function csAnalyzeUrl() {
+        const raw = ($('cs-url-input')?.value || '').trim();
+        if (!raw) return showToast('Masukkan URL terlebih dahulu');
+        let parsed;
+        try { parsed = new URL(/^https?:\/\//i.test(raw) ? raw : 'http://' + raw); } catch (e) { return showToast('Format URL tidak valid'); }
+        const host = parsed.hostname.toLowerCase();
+        const path = parsed.pathname.toLowerCase();
+        const full = parsed.href.toLowerCase();
+        const checks = [];
+        let score = 0;
+        const add = (label, pts, level) => { score += pts; checks.push({ label, pts, level }); };
+        if (parsed.protocol === 'https:') add('Menggunakan HTTPS terenkripsi', 0, 'safe');
+        else add('Tidak menggunakan HTTPS (HTTP tidak terenkripsi)', 20, 'warn');
+        const isIP = /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+        if (isIP) add('Host menggunakan alamat IP mentah, bukan domain', 25, 'danger');
+        if (host.includes('xn--')) add('Terdeteksi Punycode (xn--) — potensi homograph', 25, 'danger');
+        if (raw.includes('@')) add('Terdapat simbol "@" — trik mengaburkan domain', 25, 'danger');
+        const parts = host.split('.').filter(Boolean);
+        if (!isIP && parts.length >= 4) add(`Terlalu banyak subdomain (${parts.length - 2})`, 15, 'warn');
+        if (parsed.href.length > 75) add(`URL sangat panjang (${parsed.href.length} karakter)`, 10, 'warn');
+        const kw = ['login','verify','bank','dana','free','hadiah','update','password','akun','secure'].filter(k => full.includes(k));
+        if (kw.length) add('Kata kunci sensitif: ' + kw.join(', '), Math.min(25, kw.length * 8), 'warn');
+        const badTld = ['.xyz','.top','.click','.tk','.ml','.zip'].find(t => host.endsWith(t));
+        if (badTld) add('TLD berisiko tinggi: ' + badTld, 20, 'danger');
+        const badExt = ['.apk','.exe','.bat','.scr'].find(x => path.endsWith(x));
+        if (badExt) add('File executable berbahaya: ' + badExt, 30, 'danger');
+        score = Math.min(100, Math.max(0, score));
+        let v = 'AMAN', cls = '', col = '#10B981', desc = 'Tidak ditemukan indikator phishing mencolok.';
+        if (score >= 60) { v = 'BERBAHAYA'; cls = 'danger'; col = '#EF4444'; desc = 'Risiko tinggi! Hindari membuka tautan ini.'; }
+        else if (score >= 25) { v = 'WASPADA'; cls = 'warn'; col = '#FACC15'; desc = 'Ada indikasi mencurigakan. Cek ulang domain asli.'; }
+        $('cs-url-result').style.display = 'block';
+        $('cs-url-score').textContent = String(score);
+        $('cs-url-badge').textContent = v;
+        $('cs-url-badge').className = 'url-badge ' + cls;
+        $('cs-url-desc').textContent = desc;
+        $('cs-url-meter').style.width = score + '%';
+        $('cs-url-meter').style.background = col;
+        $('cs-url-parts').innerHTML =
+          `<div class="url-part-card"><small>Protocol</small><strong>${parsed.protocol}</strong></div>` +
+          `<div class="url-part-card"><small>Hostname</small><strong>${parsed.hostname}</strong></div>` +
+          `<div class="url-part-card"><small>Path</small><strong>${parsed.pathname || '/'}</strong></div>` +
+          `<div class="url-part-card"><small>Query</small><strong>${parsed.search || '(tidak ada)'}</strong></div>`;
+        $('cs-url-flags').innerHTML = checks.map(c =>
+          `<li class="url-flag-item ${c.level === 'danger' ? 'danger' : (c.level === 'warn' ? 'warn' : '')}"><span>${c.label}</span><span class="url-flag-tag">${c.pts > 0 ? '+' + c.pts : 'OK'}</span></li>`
+        ).join('');
+      }
+      $('cs-btn-scan-url')?.addEventListener('click', csAnalyzeUrl);
+      $('cs-url-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') csAnalyzeUrl(); });
+      document.querySelectorAll('[data-url-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $('cs-url-input').value = btn.dataset.urlSample;
+          csAnalyzeUrl();
+        });
+      });
+
+      // ---- 7. TOOL 02: TARIK HTML ----
+      const csSetHtmlStatus = (msg, err) => {
+        const el = $('cs-html-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'tool-status show' + (err ? ' err' : '');
+      };
+      const csUpdateHtml = code => {
+        $('cs-html-output').value = code;
+        $('cs-html-lines').textContent = String(code ? code.split(/\r\n|\r|\n/).length : 0);
+        $('cs-html-chars').textContent = String(code.length);
+        $('cs-html-size').textContent = (code.length / 1024).toFixed(2) + ' KB';
+      };
+      $('cs-html-tab-fetch')?.addEventListener('click', function() {
+        this.classList.add('active'); $('cs-html-tab-paste').classList.remove('active');
+        $('cs-html-fetch-panel').style.display = 'block'; $('cs-html-paste-panel').style.display = 'none';
+      });
+      $('cs-html-tab-paste')?.addEventListener('click', function() {
+        this.classList.add('active'); $('cs-html-tab-fetch').classList.remove('active');
+        $('cs-html-fetch-panel').style.display = 'none'; $('cs-html-paste-panel').style.display = 'block';
+      });
+      $('cs-btn-load-paste')?.addEventListener('click', () => {
+        const raw = $('cs-html-paste').value;
+        if (!raw.trim()) return csSetHtmlStatus('Tempel kode HTML terlebih dahulu.', true);
+        csUpdateHtml(raw); csSetHtmlStatus('HTML manual berhasil dimuat.', false);
+      });
+      $('cs-btn-fetch-html')?.addEventListener('click', async () => {
+        let target = ($('cs-html-url').value || '').trim();
+        if (!target) return csSetHtmlStatus('Masukkan URL target.', true);
+        if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
+        const useProxy = $('cs-html-proxy').checked;
+        csSetHtmlStatus('Mengambil HTML dari ' + target + '...', false);
+        try {
+          const r = await fetch(target);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          csUpdateHtml(await r.text()); csSetHtmlStatus('Berhasil menarik HTML langsung.', false);
+        } catch (e) {
+          if (!useProxy) return csSetHtmlStatus('Diblokir CORS. Aktifkan proxy atau gunakan tab Paste Manual.', true);
+          try {
+            const p = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(target));
+            if (!p.ok) throw new Error('Proxy ' + p.status);
+            csUpdateHtml(await p.text()); csSetHtmlStatus('Berhasil menarik HTML via CORS proxy.', false);
+          } catch (e2) {
+            csSetHtmlStatus('Gagal menarik HTML. Gunakan tab Paste Manual.', true);
+          }
+        }
+      });
+      $('cs-btn-copy-html')?.addEventListener('click', () => {
+        const v = $('cs-html-output').value;
+        if (!v) return showToast('Belum ada kode HTML');
+        copyText(v, 'Kode HTML disalin ✓');
+      });
+      $('cs-btn-dl-html')?.addEventListener('click', () => {
+        const v = $('cs-html-output').value;
+        if (!v) return showToast('Belum ada kode HTML');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([v], { type: 'text/html;charset=utf-8' }));
+        a.download = 'hasil_tarik.html'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast('Mengunduh hasil_tarik.html');
+      });
+      $('cs-btn-inspect-html')?.addEventListener('click', () => {
+        const v = $('cs-html-output').value;
+        if (!v) return showToast('Belum ada kode HTML');
+        const cnt = re => (v.match(re) || []).length;
+        $('cs-html-inspect-panel').style.display = 'block';
+        $('cs-html-tags').innerHTML =
+          `<div class="tag-stat-box"><strong>${cnt(/<script\b/gi)}</strong><span>&lt;script&gt;</span></div>` +
+          `<div class="tag-stat-box"><strong>${cnt(/<iframe\b/gi)}</strong><span>&lt;iframe&gt;</span></div>` +
+          `<div class="tag-stat-box"><strong>${cnt(/<form\b/gi)}</strong><span>&lt;form&gt;</span></div>` +
+          `<div class="tag-stat-box"><strong>${cnt(/<a\b/gi)}</strong><span>&lt;a&gt;</span></div>` +
+          `<div class="tag-stat-box"><strong>${cnt(/<img\b/gi)}</strong><span>&lt;img&gt;</span></div>` +
+          `<div class="tag-stat-box"><strong>${cnt(/\bon(click|error|load|submit)\s*=/gi)}</strong><span>Inline Event</span></div>`;
+      });
+      $('cs-btn-preview-html')?.addEventListener('click', () => {
+        const v = $('cs-html-output').value;
+        if (!v) return showToast('Belum ada kode HTML');
+        $('cs-html-sandbox-panel').style.display = 'block';
+        $('cs-html-frame').srcdoc = v;
+      });
+
+      // ---- 8. TOOL 03: NOKOS & TEMP SMS ----
+      const csNokosSites = [
+        { name:'MyTempSMS', url:'https://id.mytempsms.com', tags:['+62 Indonesia','Tanpa Daftar'], hasId:true, noReg:true, desc:'Nomor sementara publik gratis dari puluhan negara termasuk +62.' },
+        { name:'SMSOnline', url:'https://smsonline.cloud', tags:['+62 Indonesia','Tanpa Daftar'], hasId:true, noReg:true, desc:'Nomor publik gratis dari 40+ negara termasuk Indonesia (+62).' },
+        { name:'Temp Number', url:'https://temp-number.com', tags:['Global','Tanpa Daftar'], hasId:false, noReg:true, desc:'Gratis tanpa registrasi dari 20+ negara, diperbarui harian.' },
+        { name:'Receive-SMSS', url:'https://receive-smss.com', tags:['Global','Tanpa Daftar'], hasId:false, noReg:true, desc:'Penerima SMS online gratis tanpa pendaftaran.' },
+        { name:'VeePN Online SMS', url:'https://veepn.com/id/online-sms', tags:['Global','Tanpa Daftar'], hasId:false, noReg:true, desc:'Nomor sementara gratis untuk menerima SMS anonim.' },
+        { name:'Tiger SMS', url:'https://tiger-sms.com/id/free', tags:['Global','Gratis Publik'], hasId:false, noReg:false, desc:'Pilihan nomor virtual publik gratis untuk verifikasi SMS online.' }
+      ];
+      function csRenderNokos(filter) {
+        const grid = $('cs-nokos-grid');
+        if (!grid) return;
+        const list = csNokosSites.filter(s => filter === 'id' ? s.hasId : (filter === 'noreg' ? s.noReg : true));
+        grid.innerHTML = list.map(s => `
+          <article class="nokos-card">
+            <div>
+              <h3>${s.name}</h3>
+              <div class="nokos-tags">${s.tags.map(t => `<span class="nokos-tag ${t.includes('+62') ? 'is-id' : ''}">${t}</span>`).join('')}</div>
+              <p>${s.desc}</p>
+            </div>
+            <div class="nokos-actions">
+              <a class="nokos-link-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">Buka Situs ↗</a>
+              <button type="button" class="tool-btn-sec" data-nokos-copy="${s.url}">Salin Link</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-nokos-copy]').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.nokosCopy, 'Link disalin ✓'));
+        });
+      }
+      document.querySelectorAll('[data-nokos-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-nokos-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          csRenderNokos(btn.dataset.nokosFilter);
+        });
+      });
+      csRenderNokos('all');
+
+      // Inisialisasi awal
+      pilih(0);
+      ke(1);
+      setTab('home');
+    });
+  </script>
+</body>
+</html>
