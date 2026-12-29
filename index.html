@@ -1,0 +1,2039 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RAK BUKU PANDUAN BY FASH — Edisi 50 Halaman Full</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6EB;
+      --ink: #111111;
+      --white: #FFFFFF;
+      --paper: #FFFDF7;
+      --yellow: #FFD23F;
+      --red: #FF4D4D;
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --purple: #A855F7;
+      --orange: #F97316;
+      --teal: #14B8A6;
+      --pink: #EC4899;
+      --sampul: #22C55E;
+      --shadow: 4px 4px 0 #111111;
+      --shadow-lg: 6px 6px 0 #111111;
+      --nav-h: 74px;
+      --reader-font: 15.5px;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#11111118 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font: 600 15px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, a.btn-link, .kartu, .pill-btn, .tool-chip, .r-btn, .r-tab, .jump-cell {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+    }
+
+    button:active:not(:disabled),
+    a.btn-link:active,
+    .pill-btn:active,
+    .tool-chip:active,
+    .r-btn:active:not(:disabled),
+    .jump-cell:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111 !important;
+    }
+
+    /* ================= SPLASH SCREEN (NOT FULL-SCREEN, UNCROPPED CONTAIN) ================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#11111120 1.8px, transparent 1.8px);
+      background-size: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px 16px max(28px, env(safe-area-inset-bottom, 28px));
+      pointer-events: auto;
+      opacity: 1;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #intro-overlay.exit {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-hero-card {
+      width: min(88vw, 340px);
+      background: var(--white);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 8px 8px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-hero-img {
+      width: 100%;
+      max-height: 46vh;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: var(--bg-cream);
+      display: block;
+    }
+
+    #skipIntroBtn {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top, 16px));
+      right: 16px;
+      z-index: 10001;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font: 700 14px/1 "Fredoka", sans-serif;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .intro-bottom-box {
+      width: min(88vw, 340px);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 6px 6px 0 var(--ink);
+      text-align: center;
+    }
+
+    .intro-title {
+      margin: 0 0 8px;
+      font: 700 17px/1.15 "Fredoka", sans-serif;
+    }
+
+    .intro-progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .intro-progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--yellow), var(--red), var(--purple));
+      animation: fillFiveSec 5s linear forwards;
+    }
+
+    @keyframes fillFiveSec {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    #introCountdown {
+      margin: 8px 0 0;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+    }
+
+    /* ================= STRICT ISOLATED ON-DEMAND VIEWS ================= */
+    .view-panel {
+      display: none;
+      padding: 18px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .rak-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      margin: 0 0 2px;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rak-title {
+      margin: 0;
+      font: 700 clamp(1.6rem, 5.5vw, 2.3rem)/1.08 "Fredoka", sans-serif;
+    }
+
+    .rak-sub {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: #27272a;
+    }
+
+    /* ================= FILTER PILLS ================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding: 4px 2px 12px;
+      margin-bottom: 10px;
+    }
+
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: var(--yellow); }
+
+    .pill-count {
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    /* ================= LEGO CARDS GRID ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+      padding-top: 12px;
+    }
+
+    .kartu {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--sampul);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+    }
+
+    .kartu[hidden] { display: none; }
+
+    .studs {
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stud {
+      flex: 1;
+      height: 11px;
+      background: var(--sampul);
+      border: 3px solid var(--ink);
+      border-bottom: none;
+      border-radius: 7px 7px 0 0;
+    }
+
+    .kartu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ikon-box {
+      width: 58px;
+      height: 58px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .ikon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font: 700 10.5px/1.1 "Fredoka", sans-serif;
+      white-space: nowrap;
+    }
+
+    .kat-chip {
+      align-self: flex-start;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font: 700 10.5px/1.3 "Fredoka", sans-serif;
+      margin-bottom: 7px;
+    }
+
+    .kartu-judul {
+      margin: 0 0 6px;
+      font: 700 clamp(1.02rem, 3.6vw, 1.25rem)/1.18 "Fredoka", sans-serif;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: inline-block;
+    }
+
+    .kartu-desk {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 7px 9px;
+      flex: 1;
+    }
+
+    .kartu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2.5px solid var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-sec, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 7px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 11px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .btn-primary, .btn-link { background: var(--yellow); }
+    .btn-sec { background: var(--white); }
+    .btn-danger { background: var(--red); color: var(--white); }
+
+    .hal-badge {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font: 700 11px/1 "Fredoka", sans-serif;
+    }
+
+    /* ================= ISOLATED MAIN LAUNCHER & ON-DEMAND TOOL MODAL ================= */
+    .main-launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .launcher-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .launcher-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #tool-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(17, 17, 17, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    #tool-modal.open { display: flex; }
+
+    .tool-modal-panel {
+      width: min(720px, 96vw);
+      max-height: 88vh;
+      background: var(--bg-cream);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tool-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--yellow);
+      border-bottom: 3px solid var(--ink);
+      font: 700 16px/1.2 "Fredoka", sans-serif;
+    }
+
+    .tool-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .tool-pane { display: none; }
+    .tool-pane.active { display: block; }
+
+    .tool-box {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .tool-label {
+      display: block;
+      font: 700 13px/1.2 "Fredoka", sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-input, .tool-textarea {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 13px;
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      font: 600 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      outline: none;
+    }
+
+    .tool-textarea {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 7px;
+      margin-top: 10px;
+      padding-bottom: 4px;
+    }
+
+    .tool-chip {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: var(--bg-cream);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font: 700 11.5px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+    }
+
+    .score-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-cream);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .score-big {
+      min-width: 92px;
+      text-align: center;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      font: 700 2rem/1 "Fredoka", sans-serif;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .flag-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .flag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #DCFCE7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flag-item.warn { background: #FEF08A; }
+    .flag-item.danger { background: #FEE2E2; }
+
+    .nokos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .nokos-card {
+      background: var(--bg-cream);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nokos-num {
+      font: 700 1rem/1.2 ui-monospace, monospace;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .sms-inbox {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    /* ================= 50-PAGE READER MODAL ================= */
+    #reader-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: var(--bg-cream);
+      background-image: radial-gradient(#11111114 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #reader-modal.open { display: flex; }
+
+    .reader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--yellow);
+      border-bottom: 3px solid var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .reader-top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reader-book-name {
+      font: 700 15px/1.15 "Fredoka", sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .r-btn {
+      min-height: 38px;
+      padding: 6px 11px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .r-btn.active, .r-btn.bookmarked {
+      background: var(--ink);
+      color: var(--yellow);
+    }
+
+    .r-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .reader-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--white);
+      border-bottom: 3px solid var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .mode-switch { display: inline-flex; gap: 6px; }
+
+    .r-tab {
+      min-height: 36px;
+      padding: 6px 12px;
+      background: var(--bg-cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      cursor: pointer;
+    }
+
+    .r-tab.active {
+      background: var(--green);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .reader-search {
+      flex: 1;
+      min-width: 150px;
+      max-width: 280px;
+      padding: 7px 11px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      background: var(--bg-cream);
+      font: 600 13px/1.2 "Plus Jakarta Sans", sans-serif;
+      outline: none;
+    }
+
+    .reader-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .reader-article {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-lg);
+      font-size: var(--reader-font);
+    }
+
+    .page-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cat-pill {
+      background: var(--purple);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+    }
+
+    .page-counter-pill {
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font: 700 11.5px/1.2 "Fredoka", sans-serif;
+    }
+
+    .reader-article h1 {
+      margin: 0 0 12px;
+      font: 700 clamp(1.3rem, 4.2vw, 1.85rem)/1.2 "Fredoka", sans-serif;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 10px;
+    }
+
+    .canvas-card {
+      background: #141418;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .canvas-card-head {
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 7px 12px;
+      font: 700 11px/1.2 "Fredoka", sans-serif;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .canvas-card canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .analogi-box {
+      background: #FEF08A;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .analogi-box strong {
+      display: block;
+      font: 700 12px/1.2 "Fredoka", sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .detail-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .detail-card.green { background: #DCFCE7; }
+    .detail-card.blue { background: #DBEAFE; }
+    .detail-card h3 { margin: 0 0 8px; font: 700 14.5px/1.2 "Fredoka", sans-serif; }
+    .detail-card p { margin: 0 0 8px; }
+    .detail-card p:last-child { margin-bottom: 0; }
+    .detail-card ul, .detail-card ol { margin: 6px 0 0; padding-left: 20px; }
+    .detail-card li { margin-bottom: 5px; }
+
+    .code-wrap {
+      margin: 14px 0;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #18181B;
+      box-shadow: var(--shadow);
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #27272A;
+      color: #F4F4F5;
+      font: 700 11.5px/1 "Fredoka", sans-serif;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: #F4F4F5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      line-height: 1.5;
+    }
+
+    .reader-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--white);
+      border-top: 3px solid var(--ink);
+    }
+
+    .page-select {
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      background: var(--bg-cream);
+      font: 700 12.5px/1 "Fredoka", sans-serif;
+      max-width: 160px;
+    }
+
+    /* Jump Grid 1-50 */
+    #jump-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #jump-overlay.open { display: flex; }
+
+    .jump-panel {
+      width: min(560px, 95vw);
+      max-height: 82vh;
+      background: var(--bg-cream);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .jump-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--yellow);
+      border-bottom: 3px solid var(--ink);
+      font: 700 15px/1.2 "Fredoka", sans-serif;
+    }
+
+    .jump-grid {
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 8px;
+    }
+
+    .jump-cell {
+      min-height: 44px;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .jump-cell.active { background: var(--green); }
+    .jump-cell.bm { border-color: var(--red); background: #FEF08A; }
+
+    /* ================= RIWAYAT & INFO ================= */
+    .riwayat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .info-stat {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-stat strong { display: block; font: 700 1.45rem/1.1 "Fredoka", sans-serif; }
+
+    /* ================= BOTTOM NAVIGATION BAR ================= */
+    #bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1500;
+      background: var(--bg-cream);
+      border-top: 3px solid var(--ink);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #bottom-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      font: 700 12px/1 "Fredoka", sans-serif;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    #bottom-nav button .ico { font-size: 18px; line-height: 1; }
+    #bottom-nav button.active[data-tab="home"] { background: var(--yellow); }
+    #bottom-nav button.active[data-tab="main"] { background: var(--green); }
+    #bottom-nav button.active[data-tab="riwayat"] { background: var(--blue); color: var(--white); }
+    #bottom-nav button.active[data-tab="info"] { background: var(--purple); color: var(--white); }
+
+    /* ================= TOAST ================= */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom, 0px));
+      right: 16px;
+      z-index: 3000;
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2.5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font: 700 13px/1 "Fredoka", sans-serif;
+      box-shadow: 4px 4px 0 var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 560px) {
+      .grid { gap: 22px 10px; }
+      .kartu { padding: 11px; }
+      .ikon-box { width: 48px; height: 48px; font-size: 24px; }
+      .badge { font-size: 9.5px; padding: 3px 7px; }
+      .reader-article { padding: 16px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. FRAMED SPLASH SCREEN (NOT FULL-SCREEN, OBJECT-FIT: CONTAIN) -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Animasi Masuk Rak Buku">
+    <button id="skipIntroBtn" type="button">Lewati →</button>
+    <div class="intro-hero-card">
+      <img
+        class="intro-hero-img"
+        src="https://i.ibb.co.com/Qvn0tFW1/1798546825147.jpg"
+        alt="Rak Buku Panduan by Fash"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFD23F/111111?text=RAK+BUKU+BY+FASH';"
+      />
+    </div>
+    <div class="intro-bottom-box">
+      <p class="intro-title">RAK BUKU PANDUAN BY FASH</p>
+      <div class="intro-progress-track">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <p id="introCountdown" aria-live="polite">Masuk otomatis dalam 5 detik</p>
+    </div>
+  </div>
+
+  <!-- 2. HOME VIEW: ONLY HEADER, FILTER PILLS & ISOLATED BOOK CARDS -->
+  <section id="view-home" class="view-panel active" aria-label="Beranda Rak Buku">
+    <div class="container">
+      <header class="rak-header">
+        <div>
+          <p class="kicker">Neo-Brutalism LEGO • 50 Halaman Full</p>
+          <h1 class="rak-title">RAK BUKU PANDUAN BY FASH</h1>
+          <p class="rak-sub">Oleh <b>fashnotdeveloper</b> • Klik kartu untuk membuka fitur/pembaca terpisah.</p>
+        </div>
+      </header>
+
+      <div class="filter-pills" id="filterPills" role="tablist">
+        <button type="button" class="pill-btn active" data-f="semua">Semua buku <span class="pill-count">17</span></button>
+        <button type="button" class="pill-btn" data-f="coding">Coding + Deploy <span class="pill-count">5</span></button>
+        <button type="button" class="pill-btn" data-f="ai">Cuan dari AI <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="cyber">Cyber Security <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="bot">Bot WA/Tele/Discord <span class="pill-count">3</span></button>
+        <button type="button" class="pill-btn" data-f="tools">Tools Keamanan <span class="pill-count">3</span></button>
+      </div>
+
+      <div class="grid" id="gridRak">
+        <!-- Domain Free 1 Tahun -->
+        <div class="kartu" data-kat="coding" style="--sampul:#14B8A6">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#CCFBF1;">🌐</div>
+            <span class="badge">🎁 GRATIS 1 THN</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Domain Free 1 Tahun</h2>
+          <p class="kartu-desk">Domain free 1 tahun untuk proyek web, portofolio, dan eksperimen deploy.</p>
+          <div class="kartu-foot">
+            <a class="btn-link" href="https://localhost.cc/invite/qjipm" target="_blank" rel="noopener noreferrer">Buka Link ↗</a>
+            <button type="button" class="btn-sec" data-copy="https://localhost.cc/invite/qjipm" data-msg="Link domain disalin ✓">Salin Link</button>
+          </div>
+        </div>
+
+        <!-- Cyber Security Library -->
+        <div class="kartu" data-kat="cyber" style="--sampul:#A855F7">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#F3E8FF;"><img src="https://i.ibb.co.com/sv5VfmWG/20261229164830039.jpg" alt="Cyber Security Library" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🔐';" /></div>
+            <span class="badge">🔥 50 HALAMAN</span>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Cyber Security Library</h2>
+          <p class="kartu-desk">50 bab lengkap dari CIA Triad, DNS, OWASP, HTTP Header hingga Bug Hunting.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Cyber Security Library" data-start-page="24">Buka</button>
+          </div>
+        </div>
+
+        <!-- Panduan Ngoding Full -->
+        <div class="kartu" data-kat="coding" style="--sampul:#22C55E">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#DCFCE7;"><img src="https://i.ibb.co.com/bRJBQ52R/1798041641666.jpg" alt="Panduan Ngoding Full" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='💻';" /></div>
+            <span class="badge">👑 UTAMA</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Ngoding Full</h2>
+          <p class="kartu-desk">HTML5, CSS Grid, Neo-Brutalism, JavaScript ES6, DOM &amp; localStorage.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Panduan Ngoding Full" data-start-page="0">Buka</button>
+          </div>
+        </div>
+
+        <!-- Panduan Deploy Web -->
+        <div class="kartu" data-kat="coding" style="--sampul:#3B82F6">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#DBEAFE;"><img src="https://i.ibb.co.com/j9s2rfgD/1798041643952.jpg" alt="Panduan Deploy Web" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🚀';" /></div>
+            <span class="badge">ONLINE</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Panduan Deploy Web</h2>
+          <p class="kartu-desk">Git, GitHub Pages, Vercel, Netlify, Custom Domain &amp; konfigurasi DNS.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Panduan Deploy Web" data-start-page="10">Buka</button>
+          </div>
+        </div>
+
+        <!-- Portofolio Web Pro -->
+        <div class="kartu" data-kat="coding" style="--sampul:#EC4899">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FCE7F3;"><img src="https://i.ibb.co.com/spT8dBcF/1798041669047.jpg" alt="Portofolio Web Pro" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🎨';" /></div>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Portofolio Web Pro</h2>
+          <p class="kartu-desk">Rancang web personal yang cepat, responsif, dan menarik klien.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Portofolio Web Pro" data-start-page="2">Buka</button>
+          </div>
+        </div>
+
+        <!-- Prompt Web Lengkap -->
+        <div class="kartu" data-kat="coding" style="--sampul:#FFD23F">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FEF9C3;"><img src="https://i.ibb.co.com/39q9Lfyy/1798041647096.jpg" alt="Prompt Web Lengkap" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='✨';" /></div>
+            <span class="badge">PROMPT</span>
+          </div>
+          <span class="kat-chip">Coding + Deploy</span>
+          <h2 class="kartu-judul">Prompt Web Lengkap</h2>
+          <p class="kartu-desk">Kumpulan prompt membuat CBT, kasir, landing page &amp; portofolio.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Prompt Web Lengkap" data-start-page="16">Buka</button>
+          </div>
+        </div>
+
+        <!-- Cuan dari AI -->
+        <div class="kartu" data-kat="ai" style="--sampul:#F97316">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FFEDD5;"><img src="https://i.ibb.co.com/RkKmgyW9/1798041630193.jpg" alt="Cuan dari AI &amp; Jasa" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🤖';" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Cuan dari AI &amp; Jasa</h2>
+          <p class="kartu-desk">Monetisasi skill AI untuk jasa web, konten, template &amp; otomasi.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Cuan dari AI &amp; Jasa" data-start-page="17">Buka</button>
+          </div>
+        </div>
+
+        <!-- AI Video Cuan -->
+        <div class="kartu" data-kat="ai" style="--sampul:#EC4899">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FCE7F3;"><img src="https://i.ibb.co.com/mVPcXcR3/1798041658581.jpg" alt="AI Video Cuan" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🎬';" /></div>
+            <span class="badge">VIDEO</span>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">AI Video Cuan</h2>
+          <p class="kartu-desk">Alur kerja video pendek berbasis AI: hook 3 detik, isi bernilai &amp; CTA.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="AI Video Cuan" data-start-page="21">Buka</button>
+          </div>
+        </div>
+
+        <!-- Cuan dari Lynk -->
+        <div class="kartu" data-kat="ai" style="--sampul:#FFD23F">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FEF08A;"><img src="https://i.ibb.co.com/x8BjFpLV/1798041674037.jpg" alt="Produk Digital Lynk.id" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='💰';" /></div>
+          </div>
+          <span class="kat-chip">Cuan dari AI</span>
+          <h2 class="kartu-judul">Produk Digital Lynk.id</h2>
+          <p class="kartu-desk">Jual e-book, source code, dan template digital secara etis &amp; rapi.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Produk Digital Lynk.id" data-start-page="20">Buka</button>
+          </div>
+        </div>
+
+        <!-- Cyber Security Dasar -->
+        <div class="kartu" data-kat="cyber" style="--sampul:#FF4D4D">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FEE2E2;"><img src="https://i.ibb.co.com/C3M5GS9M/1798041652923.jpg" alt="Cyber Security Dasar" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🛡️';" /></div>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Cyber Security Dasar</h2>
+          <p class="kartu-desk">Amankan akun, passkey, 2FA, hash file, dan privasi digital.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Cyber Security Dasar" data-start-page="25">Buka</button>
+          </div>
+        </div>
+
+        <!-- Bug Hunter Etis -->
+        <div class="kartu" data-kat="cyber" style="--sampul:#F97316">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FFEDD5;"><img src="https://i.ibb.co.com/ZzkvjZd7/1798042468293.jpg" alt="Bug Hunter Etis" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🐞';" /></div>
+            <span class="badge">ETIS</span>
+          </div>
+          <span class="kat-chip">Cyber Security</span>
+          <h2 class="kartu-judul">Bug Hunter Etis</h2>
+          <p class="kartu-desk">Metodologi bug bounty legal, recon, XSS/SQLi defensif &amp; laporan.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Bug Hunter Etis" data-start-page="36">Buka</button>
+          </div>
+        </div>
+
+        <!-- Bot WA -->
+        <div class="kartu" data-kat="bot" style="--sampul:#22C55E">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#DCFCE7;"><img src="https://i.ibb.co.com/N6HzRCjs/1798042929064.jpg" alt="Bot WhatsApp Baileys" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='💬';" /></div>
+          </div>
+          <span class="kat-chip">Bot WA/Tele/Discord</span>
+          <h2 class="kartu-judul">Bot WhatsApp Baileys</h2>
+          <p class="kartu-desk">Bangun bot WA Node.js dari Termux HP maupun PC sampai online.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Bot WhatsApp Baileys" data-start-page="40">Buka</button>
+          </div>
+        </div>
+
+        <!-- Bot Tele -->
+        <div class="kartu" data-kat="bot" style="--sampul:#3B82F6">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#DBEAFE;"><img src="https://i.ibb.co.com/MkXdkGcc/1798042933567.jpg" alt="Bot Telegram API" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='✈️';" /></div>
+          </div>
+          <span class="kat-chip">Bot WA/Tele/Discord</span>
+          <h2 class="kartu-judul">Bot Telegram API</h2>
+          <p class="kartu-desk">BotFather, webhook, inline keyboard &amp; deployment Python/Node.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Bot Telegram API" data-start-page="43">Buka</button>
+          </div>
+        </div>
+
+        <!-- Bot Discord -->
+        <div class="kartu" data-kat="bot" style="--sampul:#A855F7">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#F3E8FF;"><img src="https://i.ibb.co.com/3mTyFN6b/1798043150455.jpg" alt="Bot Discord.js" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🎮';" /></div>
+          </div>
+          <span class="kat-chip">Bot WA/Tele/Discord</span>
+          <h2 class="kartu-judul">Bot Discord.js</h2>
+          <p class="kartu-desk">Slash command, moderasi server, dan manajemen izin bot.</p>
+          <div class="kartu-foot">
+            <span class="hal-badge">50 Hal</span>
+            <button type="button" class="btn-primary" data-open-book="Bot Discord.js" data-start-page="46">Buka</button>
+          </div>
+        </div>
+
+        <!-- Tool 01: Cek Link Aman -->
+        <div class="kartu" data-kat="tools" style="--sampul:#F97316">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#FFEDD5;"><img src="https://i.ibb.co.com/chDqzt6q/20261229165031235.jpg" alt="Cek Link Aman" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🔍';" /></div>
+            <span class="badge">TOOL 01</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Cek Link Aman</h2>
+          <p class="kartu-desk">Analisis heuristik HTTPS, IP mentah, kata kunci phishing &amp; skor 0–100.</p>
+          <div class="kartu-foot">
+            <button type="button" class="btn-primary" data-open-tool="url">Buka Tool</button>
+          </div>
+        </div>
+
+        <!-- Tool 02: Tarik HTML -->
+        <div class="kartu" data-kat="tools" style="--sampul:#14B8A6">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#CCFBF1;"><img src="https://i.ibb.co.com/7FRBGLD/20261229165008783.jpg" alt="Tarik HTML" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🕸️';" /></div>
+            <span class="badge">TOOL 02</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Tarik HTML</h2>
+          <p class="kartu-desk">Simulasi fetch &amp; inspeksi struktur HTML lengkap dengan tombol Salin Kode.</p>
+          <div class="kartu-foot">
+            <button type="button" class="btn-primary" data-open-tool="html">Buka Tool</button>
+          </div>
+        </div>
+
+        <!-- Tool 03: Nokos & Temp SMS -->
+        <div class="kartu" data-kat="tools" style="--sampul:#3B82F6">
+          <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+          <div class="kartu-top">
+            <div class="ikon-box" style="background:#DBEAFE;"><img src="https://i.ibb.co.com/dw3D0T2g/20261229165048523.jpg" alt="Nokos &amp; Temp SMS" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='📱';" /></div>
+            <span class="badge">TOOL 03</span>
+          </div>
+          <span class="kat-chip">Tools Keamanan</span>
+          <h2 class="kartu-judul">Nokos &amp; Temp SMS</h2>
+          <p class="kartu-desk">Daftar nomor virtual demo edukasi OTP + refresh kotak masuk simulasi.</p>
+          <div class="kartu-foot">
+            <button type="button" class="btn-primary" data-open-tool="nokos">Buka Tool</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN VIEW: SEPARATED LAUNCHER CARDS (TOOLS OPEN IN MODAL ON CLICK) -->
+  <section id="view-main" class="view-panel" aria-label="Menu Utama Tools">
+    <div class="container">
+      <header class="rak-header">
+        <div>
+          <p class="kicker">Akses Terpisah</p>
+          <h1 class="rak-title">Menu Utama</h1>
+          <p class="rak-sub">Pilih salah satu tool di bawah untuk membukanya secara terpisah.</p>
+        </div>
+        <button type="button" class="btn-primary" data-open-book="Panduan Lengkap 50 Halaman" data-start-page="0">📖 Reader 50 Hal</button>
+      </header>
+
+      <div class="main-launcher-grid">
+        <div class="launcher-card">
+          <div class="launcher-head">
+            <div class="ikon-box" style="background:#FFEDD5;"><img src="https://i.ibb.co.com/chDqzt6q/20261229165031235.jpg" alt="Cek Link Aman" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🔍';" /></div>
+            <div>
+              <h2 style="margin:0;font:700 1.15rem/1.2 Fredoka,sans-serif;">Cek Link Aman</h2>
+              <small style="color:#52525b;">Skor heuristik phishing 0–100</small>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" data-open-tool="url">Buka Cek Link Aman</button>
+        </div>
+
+        <div class="launcher-card">
+          <div class="launcher-head">
+            <div class="ikon-box" style="background:#CCFBF1;"><img src="https://i.ibb.co.com/7FRBGLD/20261229165008783.jpg" alt="Tarik HTML" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='🕸️';" /></div>
+            <div>
+              <h2 style="margin:0;font:700 1.15rem/1.2 Fredoka,sans-serif;">Tarik HTML</h2>
+              <small style="color:#52525b;">Inspeksi &amp; salin struktur HTML</small>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" data-open-tool="html">Buka Tarik HTML</button>
+        </div>
+
+        <div class="launcher-card">
+          <div class="launcher-head">
+            <div class="ikon-box" style="background:#DBEAFE;"><img src="https://i.ibb.co.com/dw3D0T2g/20261229165048523.jpg" alt="Nokos &amp; Temp SMS" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.textContent='📱';" /></div>
+            <div>
+              <h2 style="margin:0;font:700 1.15rem/1.2 Fredoka,sans-serif;">Nokos &amp; Temp SMS</h2>
+              <small style="color:#52525b;">Simulasi OTP edukasi</small>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" data-open-tool="nokos">Buka Nokos &amp; Temp SMS</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RIWAYAT VIEW -->
+  <section id="view-riwayat" class="view-panel" aria-label="Riwayat Baca">
+    <div class="container">
+      <header class="rak-header">
+        <div>
+          <p class="kicker">Tersimpan di localStorage</p>
+          <h1 class="rak-title">Riwayat Baca</h1>
+          <p class="rak-sub">Lanjutkan halaman terakhir dari 50 bab yang kamu baca.</p>
+        </div>
+        <button type="button" class="btn-sec btn-danger" id="btnClearHistory">🗑️ Hapus Riwayat</button>
+      </header>
+      <div id="riwayatList"></div>
+    </div>
+  </section>
+
+  <!-- 5. INFO VIEW -->
+  <section id="view-info" class="view-panel" aria-label="Informasi Aplikasi">
+    <div class="container">
+      <header class="rak-header">
+        <div>
+          <p class="kicker">Tentang Aplikasi</p>
+          <h1 class="rak-title">Info Rak Buku</h1>
+          <p class="rak-sub">Ringkasan fitur dan panduan penggunaan aplikasi.</p>
+        </div>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-stat" style="background:#DCFCE7"><strong>50 Bab</strong><span>Full Lengkap &amp; Inti</span></div>
+        <div class="info-stat" style="background:#FEF08A"><strong>Canvas 2x</strong><span>Ilustrasi Dinamis</span></div>
+        <div class="info-stat" style="background:#DBEAFE"><strong>3 Tools</strong><span>Modal Terpisah</span></div>
+        <div class="info-stat" style="background:#FFE4E6"><strong>100%</strong><span>Mobile-First LEGO</span></div>
+      </div>
+
+      <div class="tool-box" style="background:#FEF08A">
+        <h2 style="margin:0 0 8px;font:700 1.2rem/1.2 Fredoka,sans-serif;">RAK BUKU PANDUAN BY FASH</h2>
+        <p style="margin:0 0 8px;font-size:14px;">Disusun oleh <b>fashnotdeveloper</b>. Setiap modul dan tool dibuka terpisah hanya saat diklik.</p>
+        <p style="margin:0;font-size:13.5px;">Gunakan seluruh materi keamanan siber secara <b>etis, legal, dan bertanggung jawab</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ON-DEMAND TOOL MODAL (ONLY ONE TOOL SHOWN WHEN CLICKED) -->
+  <div id="tool-modal" role="dialog" aria-modal="true" aria-label="Tool Keamanan">
+    <div class="tool-modal-panel">
+      <div class="tool-modal-head">
+        <span id="toolModalTitle">Tool Keamanan</span>
+        <button type="button" class="r-btn" id="closeToolModal">Tutup ✕</button>
+      </div>
+      <div class="tool-modal-body">
+        <div id="pane-url" class="tool-pane">
+          <div class="tool-box">
+            <label class="tool-label" for="urlInput">Analisis Heuristik URL (0–100)</label>
+            <div class="tool-row">
+              <input id="urlInput" class="tool-input" type="text" placeholder="https://contoh.com/login" />
+              <button type="button" class="btn-primary" id="btnScanUrl">Analisis</button>
+            </div>
+            <div class="tool-chips">
+              <button type="button" class="tool-chip" data-sample="https://www.wikipedia.org/wiki/Computer_security">Contoh Aman</button>
+              <button type="button" class="tool-chip" data-sample="http://login-dana-hadiah.verify.xyz/claim?free=1">Contoh Phishing</button>
+              <button type="button" class="tool-chip" data-sample="http://192.168.1.9/update.apk">Contoh IP + APK</button>
+            </div>
+            <div id="urlResultBox" style="display:none;">
+              <div class="score-card">
+                <div class="score-big" id="urlScoreVal">100</div>
+                <div style="flex:1;min-width:180px;">
+                  <strong id="urlVerdictText" style="font:700 15px/1.2 Fredoka,sans-serif;">AMAN</strong>
+                  <p id="urlDescText" style="margin:4px 0 0;font-size:13px;"></p>
+                  <div class="meter-track"><div class="meter-fill" id="urlMeterFill"></div></div>
+                </div>
+              </div>
+              <ul class="flag-list" id="urlFlagList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-html" class="tool-pane">
+          <div class="tool-box">
+            <label class="tool-label" for="htmlUrlInput">Tarik &amp; Inspeksi Struktur HTML</label>
+            <div class="tool-row" style="margin-bottom:10px;">
+              <input id="htmlUrlInput" class="tool-input" type="text" placeholder="https://example.com" />
+              <button type="button" class="btn-primary" id="btnFetchHtml">Tarik HTML</button>
+              <button type="button" class="btn-sec" id="btnCopyHtml">Salin Kode</button>
+            </div>
+            <textarea id="htmlOutput" class="tool-textarea" placeholder="Struktur HTML hasil simulasi / fetch akan tampil di sini..."></textarea>
+            <p id="htmlStatus" style="margin:8px 0 0;font:700 12.5px/1.2 Fredoka,sans-serif;"></p>
+          </div>
+        </div>
+
+        <div id="pane-nokos" class="tool-pane">
+          <div class="tool-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="tool-label" style="margin:0;">Nokos &amp; Temp SMS (Demo Edukasi OTP)</span>
+              <button type="button" class="btn-primary" id="btnRefreshSms">🔄 Refresh</button>
+            </div>
+            <p style="margin:0 0 12px;font-size:13px;background:#FEE2E2;border:2px solid #111;border-radius:10px;padding:8px 10px;"><b>Catatan:</b> Simulasi edukasi saja. Jangan gunakan untuk akun bank atau 2FA utama.</p>
+            <div class="nokos-grid" id="nokosGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 50-PAGE READER MODAL -->
+  <div id="reader-modal" role="dialog" aria-modal="true" aria-label="Pembaca 50 Halaman Lengkap">
+    <div class="reader-top">
+      <div class="reader-top-left">
+        <button type="button" class="r-btn" id="rClose">← Rak</button>
+        <div class="reader-book-name" id="rBookTitle">Panduan Lengkap 50 Halaman</div>
+      </div>
+      <div class="reader-top-actions">
+        <button type="button" class="r-btn" id="rFontDec" title="Perkecil font">A-</button>
+        <button type="button" class="r-btn" id="rFontInc" title="Perbesar font">A+</button>
+        <button type="button" class="r-btn" id="rBookmark" title="Bookmark halaman">☆</button>
+        <button type="button" class="r-btn" id="rOpenJump">Grid 1–50</button>
+      </div>
+    </div>
+
+    <div class="reader-subbar">
+      <div class="mode-switch">
+        <button type="button" class="r-tab active" id="rModeLengkap">LENGKAP</button>
+        <button type="button" class="r-tab" id="rModeInti">INTI</button>
+      </div>
+      <input type="search" id="rSearch" class="reader-search" placeholder="Cari bab (mis. DNS, XSS, Bot)..." />
+    </div>
+
+    <div class="reader-body" id="readerBody">
+      <article class="reader-article" id="readerArticle"></article>
+    </div>
+
+    <div class="reader-bottom">
+      <button type="button" class="r-btn" id="rPrev">← Sebelumnya</button>
+      <select id="rPageSelect" class="page-select" aria-label="Lompat halaman 1 sampai 50"></select>
+      <button type="button" class="r-btn" id="rNext">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- JUMP GRID 1-50 -->
+  <div id="jump-overlay" role="dialog" aria-modal="true" aria-label="Lompat Halaman 1 sampai 50">
+    <div class="jump-panel">
+      <div class="jump-head">
+        <span>Pilih Halaman (1–50)</span>
+        <button type="button" class="r-btn" id="rCloseJump">Tutup ✕</button>
+      </div>
+      <div class="jump-grid" id="jumpGrid"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav id="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button type="button" data-tab="home" class="active"><span class="ico">🏠</span><span>Home</span></button>
+      <button type="button" data-tab="main"><span class="ico">🛠️</span><span>Main</span></button>
+      <button type="button" data-tab="riwayat"><span class="ico">🕒</span><span>Riwayat</span></button>
+      <button type="button" data-tab="info"><span class="ico">ℹ️</span><span>Info</span></button>
+    </div>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = id => document.getElementById(id);
+
+      const STORAGE_HISTORY = 'fash_history_50_v1';
+      const STORAGE_BM = 'fash_bm_50_v1';
+      const STORAGE_FONT = 'fash_font_50_v1';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = $('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+      }
+
+      function copyText(text, msg = 'Tersalin ✓') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (err) {
+          showToast('Gagal menyalin');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Splash screen 5s framed
+      const intro = $('intro-overlay');
+      const countdownEl = $('introCountdown');
+      let introDone = false;
+      let secLeft = 5;
+
+      function closeIntro() {
+        if (introDone || !intro) return;
+        introDone = true;
+        clearInterval(cdInterval);
+        clearTimeout(cdTimeout);
+        intro.classList.add('exit');
+        setTimeout(() => { intro.style.display = 'none'; }, 580);
+      }
+
+      $('skipIntroBtn')?.addEventListener('click', closeIntro);
+      const cdInterval = setInterval(() => {
+        secLeft -= 1;
+        if (countdownEl) {
+          countdownEl.textContent = secLeft > 0 ? `Masuk otomatis dalam ${secLeft} detik` : 'Membuka rak buku...';
+        }
+        if (secLeft <= 0) clearInterval(cdInterval);
+      }, 1000);
+      const cdTimeout = setTimeout(closeIntro, 5000);
+
+      // Isolated Tab Navigation
+      const views = {
+        home: $('view-home'),
+        main: $('view-main'),
+        riwayat: $('view-riwayat'),
+        info: $('view-info')
+      };
+
+      function switchTab(tab) {
+        Object.entries(views).forEach(([k, el]) => {
+          if (el) el.classList.toggle('active', k === tab);
+        });
+        document.querySelectorAll('#bottom-nav button').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (tab === 'riwayat') renderHistory();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('#bottom-nav button').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Category Filter Pills
+      document.querySelectorAll('#filterPills .pill-btn').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const f = pill.dataset.f;
+          document.querySelectorAll('#filterPills .pill-btn').forEach(p => p.classList.toggle('active', p === pill));
+          document.querySelectorAll('#gridRak .kartu').forEach(c => {
+            c.hidden = f !== 'semua' && c.dataset.kat !== f;
+          });
+        });
+      });
+
+      document.addEventListener('click', e => {
+        const cp = e.target.closest('[data-copy]');
+        if (cp) copyText(cp.dataset.copy, cp.dataset.msg || 'Tersalin ✓');
+      });
+
+      // On-Demand Tool Modal (1 tool at a time)
+      const toolTitles = {
+        url: '🔍 Tool 01 — Cek Link Aman',
+        html: '🕸️ Tool 02 — Tarik HTML',
+        nokos: '📱 Tool 03 — Nokos & Temp SMS'
+      };
+
+      function openToolModal(toolKey) {
+        if (!toolTitles[toolKey]) return;
+        $('toolModalTitle').textContent = toolTitles[toolKey];
+        document.querySelectorAll('.tool-pane').forEach(p => p.classList.remove('active'));
+        $('pane-' + toolKey)?.classList.add('active');
+        $('tool-modal').classList.add('open');
+      }
+
+      document.querySelectorAll('[data-open-tool]').forEach(btn => {
+        btn.addEventListener('click', () => openToolModal(btn.dataset.openTool));
+      });
+      $('closeToolModal')?.addEventListener('click', () => $('tool-modal').classList.remove('open'));
+      $('tool-modal')?.addEventListener('click', e => {
+        if (e.target.id === 'tool-modal') $('tool-modal').classList.remove('open');
+      });
+
+      // 50-Page Topics Engine
+      const TOPICS_50 = [
+        { cat:'Coding Web', color:'#22C55E', title:'Fondasi Web & Cara Kerja Browser', analogy:'Browser itu seperti juru masak yang membaca resep (HTML), menata piring (CSS), dan menyalakan kompor otomatis (JavaScript).', code:'<!DOCTYPE html>\n<html lang="id">\n  <head><meta charset="UTF-8"><title>Web Pertama</title></head>\n  <body><h1>Halo Dunia!</h1></body>\n</html>' },
+        { cat:'Coding Web', color:'#22C55E', title:'HTML5 Semantik & Aksesibilitas', analogy:'Tag semantik seperti papan nama ruangan di rumah: tamu langsung tahu mana ruang tamu, dapur, dan kamar.', code:'<header><nav>Menu</nav></header>\n<main><article><h2>Judul</h2></article></main>\n<footer>© 2026</footer>' },
+        { cat:'Coding Web', color:'#22C55E', title:'Formulir, Input & Validasi HTML', analogy:'Formulir web mirip formulir pendaftaran di meja resepsionis yang memastikan nomor HP dan email sudah diisi benar.', code:'<form>\n  <input type="email" required placeholder="Email aktif" />\n  <button type="submit">Kirim</button>\n</form>' },
+        { cat:'Coding Web', color:'#22C55E', title:'CSS Box Model & Reset Dasar', analogy:'Setiap elemen web adalah kotak kado: isi (content), bantalan (padding), bungkus (border), dan jarak antar kado (margin).', code:'* { box-sizing: border-box; }\n.kartu { padding: 16px; border: 3px solid #111; margin: 12px 0; }' },
+        { cat:'Coding Web', color:'#22C55E', title:'CSS Flexbox untuk Baris & Kolom', analogy:'Flexbox seperti rak mainan yang bisa merapikan balok otomatis ke tengah, rata kiri-kanan, atau turun ke baris baru.', code:'.baris { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }' },
+        { cat:'Coding Web', color:'#22C55E', title:'CSS Grid Layout Responsif', analogy:'CSS Grid seperti lantai keramik berpeta: kita bebas menentukan berapa kolom yang tampil di HP maupun PC.', code:'.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}' },
+        { cat:'Coding Web', color:'#22C55E', title:'Gaya Neo-Brutalism Balok LEGO', analogy:'Neo-Brutalism memberi garis tepi hitam tegas dan bayangan padat sehingga tombol terlihat seperti balok mainan fisik.', code:'.lego-btn {\n  background: #FFD23F;\n  border: 3px solid #111;\n  box-shadow: 4px 4px 0 #111;\n}\n.lego-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }' },
+        { cat:'Coding Web', color:'#22C55E', title:'JavaScript ES6: Variabel & Fungsi', analogy:'Variabel adalah laci berlabel untuk menyimpan data, sedangkan fungsi adalah mesin pembuat jus yang bisa dipakai berulang.', code:'const nama = "Fash";\nconst sapa = (orang) => `Halo, ${orang}!`;\nconsole.log(sapa(nama));' },
+        { cat:'Coding Web', color:'#22C55E', title:'Manipulasi DOM & Event Click', analogy:'DOM adalah remote control yang membuat JavaScript bisa mengganti teks, warna, atau isi halaman saat tombol ditekan.', code:'const btn = document.querySelector("#tombol");\nbtn.addEventListener("click", () => {\n  btn.textContent = "Sudah Ditekan!";\n});' },
+        { cat:'Coding Web', color:'#22C55E', title:'Penyimpanan Lokal (localStorage)', analogy:'localStorage seperti buku catatan pribadi di dalam browser yang tidak hilang meskipun halaman di-refresh.', code:'localStorage.setItem("skor", "95");\nconst skor = localStorage.getItem("skor");\nconsole.log("Skor tersimpan:", skor);' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'Dasar Git & Version Control', analogy:'Git adalah mesin waktu yang menyimpan snapshot kode di setiap tahap agar bisa kembali jika terjadi kesalahan.', code:'git init\ngit add .\ngit commit -m "Rilis versi pertama"' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'Upload Proyek ke GitHub', analogy:'GitHub adalah lemari arsip cloud tempat kode kita disimpan aman dan bisa diakses dari perangkat mana saja.', code:'git branch -M main\ngit remote add origin https://github.com/user/proyek.git\ngit push -u origin main' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'Deploy Cepat di Vercel', analogy:'Vercel seperti kurir kilat yang mengambil kode dari GitHub lalu langsung menayangkannya ke seluruh dunia.', code:'npm i -g vercel\nvercel\nvercel --prod' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'Deploy Statis di Netlify', analogy:'Netlify memungkinkan kamu menaruh folder HTML/CSS/JS cukup dengan drag-and-drop hingga langsung online.', code:'netlify deploy --dir=. --prod' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'Custom Domain & Record DNS (A/CNAME)', analogy:'DNS adalah buku telepon internet yang menerjemahkan nama domain mudah diingat menjadi alamat IP server.', code:'A     @     76.76.21.21\nCNAME www   cname.vercel-dns.com' },
+        { cat:'Deploy & DNS', color:'#3B82F6', title:'SSL/HTTPS & Optimasi Performa', analogy:'HTTPS adalah amplop tersegel yang memastikan tidak ada orang di tengah jalan yang membaca data pengunjung.', code:'curl -I https://domainmu.com | grep -i "strict-transport"' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Struktur Prompt Web yang Presisi', analogy:'Memberi prompt ke AI seperti memesan kue ke koki: semakin jelas rasa, ukuran, dan hiasannya, semakin akurat hasilnya.', code:'Buat web kasir UMKM single-file HTML, tema Neo-Brutalism,\nresponsif HP/PC, pakai localStorage, tanpa library berat.' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Membangun Jasa Landing Page UMKM', analogy:'Banyak toko lokal punya produk bagus tetapi belum punya etalase online yang rapi dan cepat dibuka dari HP.', code:'Paket Jasa: 1. Halaman Utama + 2. Katalog + 3. Tombol WA\nEstimasi: 2–3 hari kerja' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Membuat Aplikasi CBT & Kuis Interaktif', analogy:'Sekolah dan bimbel membutuhkan latihan ujian yang langsung menghitung nilai secara otomatis di browser.', code:'const skor = Math.round((benar / totalSoal) * 100);\nconsole.log(`Nilai akhir: ${skor}`);' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Riset Niche Produk Digital', analogy:'Jual payung saat hujan: cari masalah spesifik yang sering dialami pelajar, freelancer, atau pemilik warung.', code:'Checklist Validasi:\n[x] Masalah nyata\n[x] Bisa diselesaikan template\n[x] Harga terjangkau' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Jualan E-book & Template di Lynk.id', analogy:'Lynk.id berperan seperti etalase digital otomatis yang mengurus pembayaran dan pengiriman link unduhan.', code:'Judul: Kit Landing Page UMKM\nIsi: index.html + Panduan PDF\nBonus: Update gratis' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Alur Kerja Video Pendek Berbasis AI', analogy:'Gunakan struktur 3 detik hook, 20 detik isi bernilai, dan 7 detik ajakan bertindak agar penonton betah.', code:'[00-03s] Hook masalah\n[03-23s] Solusi cepat\n[23-30s] CTA simpan/ikuti' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Menghitung Harga Jasa secara Realistis', analogy:'Harga jasa harus menutup waktu kerja, biaya alat, dan nilai manfaat yang diterima klien.', code:'const harga = (jamKerja * tarifPerJam) + biayaTools;\nconsole.log("Penawaran:", harga);' },
+        { cat:'Cuan & AI', color:'#F97316', title:'Portofolio & Etika Penggunaan AI', analogy:'Selalu jujur, periksa ulang hasil AI, dan jangan pernah mengambil karya orang lain tanpa izin.', code:'Review Checklist:\n- Cek akurasi fakta\n- Uji di layar HP\n- Hapus komentar debugging' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Pengantar Cyber Security & CIA Triad', analogy:'Brankas bank punya kode rahasia (Confidentiality), segel utuh (Integrity), dan selalu siap dibuka pemiliknya (Availability).', code:'sha256sum dokumen_penting.pdf' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Keamanan Akun, Passkey & 2FA', analogy:'Password adalah kunci pintu depan, sedangkan 2FA adalah sidik jari tambahan sebelum masuk ke ruang dalam.', code:'Tips: Gunakan Password Manager + Authenticator App (TOTP)' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Dasar Jaringan, IP Address & Port', analogy:'IP adalah alamat gedung apartemen, sedangkan Port adalah nomor kamar yang dituju paket data.', code:'ss -tulnp\n# Cek port 22 (SSH), 80 (HTTP), 443 (HTTPS)' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Model OSI & TCP 3-Way Handshake', analogy:'Sebelum mengobrol di telepon, kedua pihak menyapa (SYN), menjawab (SYN-ACK), lalu mulai bicara (ACK).', code:'Client --[SYN]--> Server\nClient <--[SYN-ACK]-- Server\nClient --[ACK]--> Server' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Perintah Linux untuk Audit Cepat', analogy:'Terminal Linux adalah senter terang untuk memeriksa siapa saja yang mencoba masuk ke server.', code:'grep -i "Failed password" /var/log/auth.log | tail -n 10' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Kriptografi: Enkripsi vs Hashing', analogy:'Enkripsi bisa dibuka kembali dengan kunci, sedangkan hash adalah sidik jari satu arah.', code:'echo -n "rahasia123" | sha256sum' },
+        { cat:'Cyber Security', color:'#A855F7', title:'HTTP Security Headers Wajib', analogy:'Security headers adalah rambu keamanan di pintu browser yang melarang situs dimuat di iframe penipu.', code:'X-Frame-Options: DENY\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Cookie Flags: HttpOnly, Secure, SameSite', analogy:'Cookie Flags seperti gelang tiket konser yang anti-palsu dan tidak bisa diambil skrip asing.', code:'Set-Cookie: sid=xyz789; HttpOnly; Secure; SameSite=Lax' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Mencegah Cross-Site Scripting (XSS)', analogy:'XSS terjadi jika papan pengumuman menerima tulisan berkode berbahaya. Solusinya: tampilkan sebagai teks biasa.', code:'// Aman:\nel.textContent = inputPengguna;' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Mencegah SQL Injection (Defensif)', analogy:'Prepared Statement memisahkan resep koki dari catatan pesanan tamu sehingga database tidak bisa ditipu.', code:'const [rows] = await db.execute(\n  "SELECT id, nama FROM users WHERE email = ?",\n  [emailInput]\n);' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Mencegah CSRF, SSRF & IDOR', analogy:'Selalu pastikan petugas keamanan mengecek apakah nomor kamar di URL benar-benar milik tamu yang login.', code:'if (pesanan.userId !== req.user.id) {\n  return res.status(403).json({ error: "Akses ditolak" });\n}' },
+        { cat:'Cyber Security', color:'#A855F7', title:'Keamanan API, JWT & Rate Limiting', analogy:'Rate limiting seperti antrean loket agar satu orang tidak bisa memborong ribuan tiket dalam satu detik.', code:'jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });' },
+        { cat:'Bug Hunting', color:'#FF4D4D', title:'Aturan Main & Scope Bug Bounty', analogy:'Bug hunter etis selalu bekerja dengan surat izin resmi (scope) layaknya inspektur keselamatan gedung.', code:'Wajib Cek:\n1. Domain in-scope\n2. Dilarang DoS\n3. Jaga data pengguna' },
+        { cat:'Bug Hunting', color:'#FF4D4D', title:'Passive & Active Reconnaissance', analogy:'Passive recon melihat peta gedung dari luar, sedangkan active recon mengetuk pintu yang diizinkan.', code:'whois example.com\ndig example.com A +short' },
+        { cat:'Bug Hunting', color:'#FF4D4D', title:'Log Analysis & Incident Response', analogy:'Tim SOC membaca CCTV log untuk mendeteksi, mengisolasi, memulihkan, dan mengevaluasi insiden.', code:'NIST IR:\nPreparation -> Detection -> Containment -> Recovery' },
+        { cat:'Bug Hunting', color:'#FF4D4D', title:'Menulis Laporan Bug yang Profesional', analogy:'Laporan yang baik memberi tahu di mana pintunya rusak, dampaknya, dan cara paling cepat memperbaikinya.', code:'Judul: IDOR pada Endpoint /api/profil\nSeverity: High\nRekomendasi: Cek kepemilikan req.user.id di server.' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Persiapan Node.js di Termux HP & PC', analogy:'Node.js adalah mesin penggerak yang menjalankan script bot di luar browser.', code:'pkg update && pkg install nodejs git -y\nnode -v' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Instalasi Library Baileys (Bot WA)', analogy:'Baileys menghubungkan script Node.js ke WhatsApp Web secara langsung.', code:'mkdir bot-wa && cd bot-wa\nnpm init -y\nnpm install @whiskeysockets/baileys pino' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Struktur Command & Balasan Bot WA', analogy:'Seperti resepsionis pintar: jika pesan dimulai dengan ".menu", bot langsung membalas daftar fitur.', code:'if (text === ".ping") {\n  await sock.sendMessage(jid, { text: "Pong! Bot aktif." });\n}' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Membuat Bot Telegram di @BotFather', analogy:'@BotFather adalah kantor registrasi resmi Telegram untuk mendapatkan token bot.', code:'# Kirim pesan ke @BotFather:\n/newbot\n# Simpan TOKEN ke file .env' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Bot Telegram Dasar dengan Python', analogy:'Library python-telegram-bot membuat kita bisa menangani perintah /start hanya dalam beberapa baris.', code:'from telegram.ext import Application, CommandHandler\nasync def start(update, ctx):\n    await update.message.reply_text("Halo dari Bot!")' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Inline Keyboard & Webhook Telegram', analogy:'Inline keyboard memberi tombol langsung di dalam chat sehingga pengguna tidak perlu mengetik manual.', code:'{"reply_markup":{"inline_keyboard":[[{"text":"Buka Web","url":"https://example.com"}]]}}' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Menyiapkan Bot Discord.js', analogy:'Discord Developer Portal adalah ruang kontrol untuk membuat akun bot dan mengatur izin (Intents).', code:'mkdir bot-dc && cd bot-dc\nnpm init -y\nnpm install discord.js dotenv' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Membuat Slash Command di Discord', analogy:'Slash command (/) muncul sebagai menu otomatis sehingga mudah digunakan oleh anggota server.', code:'client.on("interactionCreate", async (i) => {\n  if (i.commandName === "info") await i.reply("Bot aktif 24 jam!");\n});' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Menjaga Keamanan Token Bot (.env)', analogy:'Token bot adalah kunci rumah. Simpan di file .env dan jangan pernah di-upload ke repositori publik.', code:'# .gitignore\nnode_modules/\n.env\nsession/' },
+        { cat:'Bot Otomasi', color:'#14B8A6', title:'Menjalankan Bot 24 Jam dengan PM2', analogy:'PM2 seperti penjaga malam yang otomatis menghidupkan ulang bot jika tiba-tiba berhenti.', code:'npm i -g pm2\npm2 start index.js --name bot-utama\npm2 save' }
+      ];
+
+      let curBook = 'Rak Buku Panduan';
+      let curPage = 0;
+      let curMode = 'lengkap';
+      let fontPx = parseInt(localStorage.getItem(STORAGE_FONT) || '15', 10);
+      if (isNaN(fontPx) || fontPx < 13 || fontPx > 22) fontPx = 15;
+      document.documentElement.style.setProperty('--reader-font', fontPx + 'px');
+
+      let bookmarks = [];
+      try { bookmarks = JSON.parse(localStorage.getItem(STORAGE_BM) || '[]'); } catch (e) {}
+
+      function getHistory() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]'); } catch (e) { return []; }
+      }
+      function saveHistory(bookName, pageIdx) {
+        try {
+          const item = { book: bookName, page: pageIdx, title: TOPICS_50[pageIdx].title, time: Date.now() };
+          const list = getHistory().filter(x => x.book !== bookName || x.page !== pageIdx);
+          list.unshift(item);
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list.slice(0, 20)));
+        } catch (e) {}
+      }
+      function renderHistory() {
+        const list = getHistory();
+        const box = $('riwayatList');
+        if (!box) return;
+        if (!list.length) {
+          box.innerHTML = `<div class="tool-box" style="text-align:center"><p style="margin:0">Belum ada riwayat baca. Klik salah satu buku untuk membuka pembaca 50 halaman.</p></div>`;
+          return;
+        }
+        box.innerHTML = list.map(it => {
+          const dt = new Date(it.time).toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+          return `<div class="riwayat-item">
+            <div style="min-width:0;flex:1;">
+              <strong style="font:700 15px/1.2 Fredoka,sans-serif;display:block;">${it.book} — Hal ${it.page + 1}/50</strong>
+              <span style="font-size:12.5px;color:#52525b;">${it.title} • ${dt}</span>
+            </div>
+            <button type="button" class="btn-primary" data-resume-book="${it.book}" data-resume-page="${it.page}">Lanjutkan</button>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-resume-book]').forEach(btn => {
+          btn.addEventListener('click', () => openReader(btn.dataset.resumeBook, +btn.dataset.resumePage));
+        });
+      }
+      $('btnClearHistory')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_HISTORY);
+        renderHistory();
+        showToast('Riwayat dihapus');
+      });
+
+      function drawPageCanvas(canvas, topic, idx) {
+        const W = 800, H = 450;
+        const dpr = Math.min(window.devicePixelRatio || 2, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = '#121218';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 1;
+        for (let x = 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        ctx.fillStyle = '#09090B';
+        ctx.fillRect(0, 0, W, 42);
+        ctx.fillStyle = topic.color;
+        ctx.fillRect(0, 0, 14, 42);
+        ctx.fillStyle = '#FAF6EB';
+        ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`HAL ${String(idx + 1).padStart(2, '0')} / 50  •  ${topic.cat.toUpperCase()}`, 26, 26);
+
+        const labels = ['KONSEP', 'PRAKTIK', 'EVALUASI'];
+        const xs = [130, 330, 530];
+        ctx.strokeStyle = topic.color;
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(250, 220); ctx.lineTo(550, 220); ctx.stroke();
+
+        xs.forEach((bx, i) => {
+          ctx.fillStyle = i === 1 ? topic.color : '#27272A';
+          ctx.fillRect(bx + 18, 152, 32, 14);
+          ctx.fillRect(bx + 90, 152, 32, 14);
+          ctx.fillRect(bx, 166, 140, 108);
+          ctx.strokeStyle = '#FAF6EB';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(bx, 166, 140, 108);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(labels[i], bx + 70, 226);
+        });
+
+        ctx.fillStyle = '#FFD23F';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(topic.title.slice(0, 48), 400, 365);
+      }
+
+      const sel = $('rPageSelect');
+      if (sel) {
+        sel.innerHTML = TOPICS_50.map((t, i) => `<option value="${i}">Hal ${i + 1}: ${t.title.slice(0, 20)}</option>`).join('');
+        sel.addEventListener('change', () => renderPage(+sel.value));
+      }
+
+      function renderJumpGrid() {
+        const g = $('jumpGrid');
+        if (!g) return;
+        g.innerHTML = TOPICS_50.map((t, i) => {
+          const cls = ['jump-cell', i === curPage ? 'active' : '', bookmarks.includes(i) ? 'bm' : ''].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-jp="${i}">${i + 1}${bookmarks.includes(i) ? '★' : ''}</button>`;
+        }).join('');
+        g.querySelectorAll('[data-jp]').forEach(b => {
+          b.addEventListener('click', () => {
+            renderPage(+b.dataset.jp);
+            $('jump-overlay')?.classList.remove('open');
+          });
+        });
+      }
+
+      function renderPage(idx) {
+        if (idx < 0 || idx >= TOPICS_50.length) return;
+        curPage = idx;
+        const t = TOPICS_50[idx];
+        const isInti = curMode === 'inti';
+
+        $('rBookTitle').textContent = `${curBook} (${idx + 1}/50)`;
+        $('rModeLengkap').classList.toggle('active', !isInti);
+        $('rModeInti').classList.toggle('active', isInti);
+        $('rBookmark').textContent = bookmarks.includes(idx) ? '★' : '☆';
+        $('rBookmark').classList.toggle('bookmarked', bookmarks.includes(idx));
+        $('rPrev').disabled = idx === 0;
+        $('rNext').disabled = idx === TOPICS_50.length - 1;
+        if (sel) sel.value = String(idx);
+
+        const bodyHtml = isInti
+          ? `<div class="detail-card green"><h3>⚡ Ringkasan Inti — Halaman ${idx + 1}</h3><ul><li><strong>Topik:</strong> ${t.title} (${t.cat}).</li><li><strong>Konsep:</strong> Pahami analogi lalu uji kode praktis.</li></ul></div>`
+          : `<div class="detail-card"><h3>📘 Penjelasan Mendalam</h3><p>Halaman <b>${idx + 1} dari 50</b> membahas <b>${t.title}</b> pada jalur <b>${t.cat}</b>.</p></div><div class="detail-card blue"><h3>🧪 Langkah Teknis</h3><ol><li>Buat folder latihan khusus.</li><li>Salin contoh kode ke editor.</li><li>Uji di HP dan PC.</li></ol></div><div class="detail-card green"><h3>✅ Checklist</h3><ul><li>Responsif di layar HP.</li><li>Jangan simpan rahasia di repo publik.</li></ul></div>`;
+
+        const escCode = t.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        $('readerArticle').innerHTML = `
+          <div class="page-meta-row">
+            <span class="cat-pill">${t.cat}</span>
+            <span class="page-counter-pill">HALAMAN ${idx + 1} / 50 • ${isInti ? 'MODE INTI' : 'MODE LENGKAP'}</span>
+          </div>
+          <h1>${idx + 1}. ${t.title}</h1>
+          <div class="canvas-card">
+            <div class="canvas-card-head"><span>ILUSTRASI CANVAS 2X DPI</span><span>FIG. ${String(idx + 1).padStart(2, '0')}</span></div>
+            <canvas id="pageCanvas"></canvas>
+          </div>
+          <div class="analogi-box"><strong>💡 Analogi Dunia Nyata</strong>${t.analogy}</div>
+          ${bodyHtml}
+          <div class="code-wrap">
+            <div class="code-head"><span>Kode / Perintah Praktis</span><button type="button" class="r-btn" id="rCopyCode" style="min-height:30px;padding:4px 10px;">📋 Salin</button></div>
+            <pre><code>${escCode}</code></pre>
+          </div>
+        `;
+
+        const cvs = $('pageCanvas');
+        if (cvs) drawPageCanvas(cvs, t, idx);
+        $('rCopyCode')?.addEventListener('click', () => copyText(t.code, 'Kode disalin ✓'));
+        $('readerBody').scrollTop = 0;
+        saveHistory(curBook, idx);
+      }
+
+      function openReader(bookName, startPage = 0) {
+        curBook = bookName || 'Rak Buku Panduan';
+        $('reader-modal').classList.add('open');
+        renderPage(startPage);
+      }
+
+      document.querySelectorAll('[data-open-book]').forEach(btn => {
+        btn.addEventListener('click', () => openReader(btn.dataset.openBook, parseInt(btn.dataset.startPage || '0', 10)));
+      });
+
+      $('rClose')?.addEventListener('click', () => $('reader-modal').classList.remove('open'));
+      $('rPrev')?.addEventListener('click', () => renderPage(curPage - 1));
+      $('rNext')?.addEventListener('click', () => renderPage(curPage + 1));
+      $('rModeLengkap')?.addEventListener('click', () => { curMode = 'lengkap'; renderPage(curPage); });
+      $('rModeInti')?.addEventListener('click', () => { curMode = 'inti'; renderPage(curPage); });
+      $('rFontDec')?.addEventListener('click', () => {
+        fontPx = Math.max(13, fontPx - 1);
+        document.documentElement.style.setProperty('--reader-font', fontPx + 'px');
+        localStorage.setItem(STORAGE_FONT, String(fontPx));
+        showToast(`Ukuran font: ${fontPx}px`);
+      });
+      $('rFontInc')?.addEventListener('click', () => {
+        fontPx = Math.min(22, fontPx + 1);
+        document.documentElement.style.setProperty('--reader-font', fontPx + 'px');
+        localStorage.setItem(STORAGE_FONT, String(fontPx));
+        showToast(`Ukuran font: ${fontPx}px`);
+      });
+      $('rBookmark')?.addEventListener('click', () => {
+        const p = bookmarks.indexOf(curPage);
+        if (p >= 0) { bookmarks.splice(p, 1); showToast('Bookmark dihapus'); }
+        else { bookmarks.push(curPage); showToast(`Halaman ${curPage + 1} di-bookmark ★`); }
+        localStorage.setItem(STORAGE_BM, JSON.stringify(bookmarks));
+        renderPage(curPage);
+      });
+      $('rOpenJump')?.addEventListener('click', () => { renderJumpGrid(); $('jump-overlay').classList.add('open'); });
+      $('rCloseJump')?.addEventListener('click', () => $('jump-overlay').classList.remove('open'));
+      $('jump-overlay')?.addEventListener('click', e => { if (e.target.id === 'jump-overlay') $('jump-overlay').classList.remove('open'); });
+      $('rSearch')?.addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) return;
+        const found = TOPICS_50.findIndex(t => t.title.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q));
+        if (found >= 0) renderPage(found);
+      });
+
+      // Tool 01: Cek Link Aman
+      function scanUrl() {
+        const raw = ($('urlInput').value || '').trim();
+        if (!raw) return showToast('Masukkan URL terlebih dahulu');
+        let u;
+        try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'http://' + raw); } catch (e) { return showToast('Format URL tidak valid'); }
+        let score = 100;
+        const flags = [];
+        const add = (text, pen, cls) => { score -= pen; flags.push({ text, pen, cls }); };
+        if (u.protocol === 'https:') add('Protokol HTTPS terenkripsi', 0, '');
+        else add('Tidak memakai HTTPS', 25, 'warn');
+        if (/^(\d{1,3}\.){3}\d{1,3}$/.test(u.hostname)) add('Alamat IP mentah', 30, 'danger');
+        if (u.href.length > 70) add(`URL panjang (${u.href.length} karakter)`, 15, 'warn');
+        const kw = ['login','verify','hadiah','free','dana','bank','password','update'].filter(k => u.href.toLowerCase().includes(k));
+        if (kw.length) add('Kata kunci sensitif: ' + kw.join(', '), Math.min(35, kw.length * 10), 'warn');
+        if (['.xyz','.top','.tk','.click'].some(x => u.hostname.endsWith(x))) add('Ekstensi domain berisiko', 20, 'danger');
+        if (u.pathname.endsWith('.apk') || u.pathname.endsWith('.exe')) add('Tautan langsung file aplikasi', 30, 'danger');
+
+        score = Math.max(0, Math.min(100, score));
+        $('urlResultBox').style.display = 'block';
+        $('urlScoreVal').textContent = String(score);
+        const fill = $('urlMeterFill');
+        fill.style.width = score + '%';
+        if (score >= 75) { fill.style.background = '#22C55E'; $('urlVerdictText').textContent = 'AMAN'; $('urlDescText').textContent = 'Tidak ada indikasi phishing mencolok.'; }
+        else if (score >= 45) { fill.style.background = '#FFD23F'; $('urlVerdictText').textContent = 'WASPADA'; $('urlDescText').textContent = 'Periksa keaslian domain sebelum login.'; }
+        else { fill.style.background = '#FF4D4D'; $('urlVerdictText').textContent = 'BERBAHAYA'; $('urlDescText').textContent = 'Risiko phishing tinggi!'; }
+        $('urlFlagList').innerHTML = flags.map(f => `<li class="flag-item ${f.cls}"><span>${f.text}</span><span>${f.pen ? '-' + f.pen : 'OK'}</span></li>`).join('');
+      }
+      $('btnScanUrl')?.addEventListener('click', scanUrl);
+      document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => { $('urlInput').value = b.dataset.sample; scanUrl(); }));
+
+      // Tool 02: Tarik HTML
+      $('btnFetchHtml')?.addEventListener('click', async () => {
+        let target = ($('htmlUrlInput').value || '').trim() || 'https://example.com';
+        if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
+        $('htmlStatus').textContent = 'Mengambil HTML dari ' + target + '...';
+        try {
+          const res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(target));
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          $('htmlOutput').value = await res.text();
+          $('htmlStatus').textContent = 'Berhasil menarik HTML asli.';
+        } catch (e) {
+          $('htmlOutput').value = `<!DOCTYPE html>\n<html lang="id">\n<head><meta charset="UTF-8"><title>Simulasi - ${target}</title></head>\n<body><h1>Contoh Struktur HTML</h1><p>Mode simulasi edukasi (CORS dibatasi).</p></body>\n</html>`;
+          $('htmlStatus').textContent = 'Mode simulasi aktif.';
+        }
+      });
+      $('btnCopyHtml')?.addEventListener('click', () => {
+        const v = $('htmlOutput').value;
+        if (!v) return showToast('Belum ada kode HTML');
+        copyText(v, 'Kode HTML disalin ✓');
+      });
+
+      // Tool 03: Nokos & Temp SMS
+      const nokosList = [
+        { country: 'Indonesia (+62)', num: '+62 812-0000-4821' },
+        { country: 'USA (+1)', num: '+1 (415) 555-0194' },
+        { country: 'UK (+44)', num: '+44 7700 900077' }
+      ];
+      function renderNokos() {
+        const otp = () => Math.floor(100000 + Math.random() * 900000);
+        $('nokosGrid').innerHTML = nokosList.map(n => `
+          <div class="nokos-card">
+            <strong style="font:700 13px/1 Fredoka,sans-serif;color:#7C3AED;">${n.country}</strong>
+            <div class="nokos-num">${n.num}</div>
+            <div class="sms-inbox"><b>Kotak Masuk Demo:</b><br/>Kode OTP edukasi: <b>${otp()}</b></div>
+            <button type="button" class="btn-primary" data-copy="${n.num}" data-msg="Nomor demo disalin ✓">Salin Nomor</button>
+          </div>
+        `).join('');
+      }
+      $('btnRefreshSms')?.addEventListener('click', () => { renderNokos(); showToast('Kotak masuk diperbarui 🔄'); });
+      renderNokos();
+    });
+  </script>
+</body>
+</html>
